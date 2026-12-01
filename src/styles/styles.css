@@ -1,21 +1,13 @@
 @import url(reset.css);
 
-h1,
-h2,
-h3 {
-  font-family: bitcount-grid-single-square, sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-html h2 {
-  font-size: 2vw;
-}
-
+/*-------START FONTS--------*/
 .jacquarda-bastarda-9-regular {
   font-family: "Jacquarda Bastarda 9", serif;
   font-weight: 400;
   font-style: normal;
 }
+
+/*--------GLOBAL VARIABLE FOR HTML PAGE-----------*/
 html * {
   box-sizing: border-box;
 }
@@ -30,15 +22,27 @@ html {
   box-sizing: border-box;
 }
 
+h1,
+h2,
+h3 {
+  font-family: bitcount-grid-single-square, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+html h2 {
+  font-size: 2vw;
+}
+
+/*------HTML LIGHT MODE----*/
+
 html.light-mode {
   --bg-color: white;
   --text-color: #0005d0;
 }
 
-a,
-button {
-  cursor: none;
-}
+/*------END: HTML LIGHT MODE----*/
+
+/*------CUSTOM CURSOR-----*/
 
 #customCursor {
   position: fixed;
@@ -53,13 +57,6 @@ button {
   z-index: 9999;
   transform: translate(-2.3125rem, -1.25rem);
 }
-
-@media (hover: none) {
-  #customCursor {
-    display: none;
-  }
-}
-
 .cursor-trail {
   position: fixed;
   top: 0;
@@ -69,6 +66,21 @@ button {
   pointer-events: none;
   z-index: 9998;
 }
+
+a,
+button {
+  cursor: none;
+}
+
+/* MOBILE CUSTOM CURSOR */
+@media (hover: none) {
+  #customCursor {
+    display: none;
+  }
+}
+/*------END: CUSTOM CURSOR-----*/
+
+/*-----CUSTOM BACKGROUNDS-----*/
 
 #ditherCanvas {
   position: fixed;
@@ -105,12 +117,15 @@ button {
   --text-color: #0005d0;
   color: var(--text-color);
 }
+
+/*-----END: CUSTOM BACKGROUNDS-----*/
+
 body {
   width: 75%;
   margin: 0 auto;
 }
 
-nav {
+NAV BAR nav {
   backdrop-filter: blur(10px);
   background-color: transparent;
   display: flex;
@@ -176,13 +191,11 @@ nav ul li button:hover {
   letter-spacing: 0.04em;
   padding: 0.25rem 0;
 }
-/* plain text; underlined while the menu is open */
 .menu-button:hover,
 .menu-button[aria-expanded="true"] {
   text-decoration: underline;
   text-decoration-color: var(--text-color);
 }
-/* bow home link + theme toggle outside the dropdown: phones only too */
 .nav-home,
 .nav-controls {
   display: none;
@@ -234,7 +247,7 @@ main.about-main {
 .about-bio {
   flex: 1;
   min-width: 0;
-  max-width: 34rem; /* narrower column: the bio runs longer instead of wider */
+  max-width: 34rem;
   color: var(--text-color);
   align-items: center;
 }
@@ -253,11 +266,9 @@ main.about-main {
 .about-bio ul {
   font-size: 0.875rem;
   line-height: 1.25;
-  padding-left: 1.5rem; /* indents the links in from the bio text */
+  padding-left: 1.5rem;
 }
 
-/* links in the link list and in the bio paragraphs: plain text,
-   underlined on hover */
 .about-bio ul a,
 .about-bio p a {
   color: var(--text-color);
@@ -279,8 +290,6 @@ main.about-main {
   height: auto;
 }
 
-/* about photo <-> ascii version: both sit in the same square and cross-fade.
-   the one leaving blurs + shrinks a touch, the one arriving sharpens in */
 .headshot-toggle {
   position: relative;
   display: block;
@@ -289,7 +298,7 @@ main.about-main {
   border: none;
   background: transparent;
   color: inherit;
-  -webkit-tap-highlight-color: transparent; /* no grey flash on tap (phones) */
+  -webkit-tap-highlight-color: transparent;
 }
 .headshot-toggle:focus-visible {
   outline: 3px solid var(--text-color);
@@ -311,7 +320,6 @@ main.about-main {
   transform: scale(1.04);
   pointer-events: none;
 }
-/* the shared .ascii-profile size rules are for the home page; here it fills the square */
 .headshot-ascii .ascii-profile {
   width: 100%;
   height: 100%;
@@ -326,7 +334,6 @@ main.about-main {
   filter: none;
   transform: none;
 }
-/* "see me in binary code!" bubble: floats up over the top of the picture */
 .headshot-hint {
   position: absolute;
   top: 0.75rem;
@@ -347,7 +354,6 @@ main.about-main {
     opacity 0.2s ease,
     transform 0.2s ease;
 }
-/* little tail pointing down at the picture */
 .headshot-hint::after {
   content: "";
   position: absolute;
@@ -364,27 +370,6 @@ main.about-main {
 .headshot-toggle:focus-visible .headshot-hint {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-/* touch screens can't hover, so the bubble just stays up */
-@media (hover: none) {
-  .headshot-hint {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .headshot-hint {
-    transform: translate(-50%, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .headshot-photo,
-  .headshot-ascii {
-    transition: opacity 0.3s ease; /* plain fade, no zoom or blur */
-    filter: none !important;
-    transform: none !important;
-  }
 }
 
 .status {
@@ -737,148 +722,6 @@ main.about-main {
   }
 }
 
-/* phones: one card per row */
-@media (max-width: 700px) {
-  /* more room on phones; raise or lower to taste */
-  body {
-    width: 90%;
-  }
-
-  /* nav: links hide behind the "menu" button and drop down when it's tapped */
-  /* bow on the left, theme toggle + menu on the right */
-  nav {
-    position: relative;
-    z-index: 10; /* dropdown sits above the page content */
-    justify-content: space-between;
-    padding: 1rem 0;
-  }
-  .menu-button,
-  .nav-home {
-    display: block;
-  }
-  .nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  /* the bow and toggle are already shown, so leave them out of the dropdown */
-  nav ul li.nav-home-item,
-  nav ul li.nav-theme-item {
-    display: none;
-  }
-  /* dropdown opens under the menu button, lined up on the right */
-  nav ul {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 60%;
-    padding: 0.5rem 0;
-    font-size: 20px;
-    background-color: var(--bg-color);
-    border: 1px solid var(--text-color);
-    box-shadow: 10px 20px 10px rgba(0, 0, 0, 0.244);
-  }
-  nav ul.is-open {
-    display: flex;
-  }
-  nav ul li a,
-  nav ul li button {
-    display: block;
-    padding: 0.5rem 1rem;
-    font-size: inherit;
-  }
-
-  /* home page: ascii art shrinks with the screen so it never overflows */
-  .stars-border {
-    overflow: hidden;
-  }
-
-  .stars-border pre {
-    font-size: 2vw;
-  }
-  /* about as big as it gets: the drawing is ~75 characters wide,
-     so 1.9vw fills most of the 90% page width without overflowing */
-  .home-content pre {
-    font-size: 1.9vw;
-  }
-  /* tags boxes */
-
-  .tags {
-    display: flex;
-    gap: 0.625rem;
-    padding: 0 0.5rem;
-    flex-wrap: wrap;
-  }
-  .tag {
-    border: 1.5px solid var(--text-color);
-    color: var(--text-color);
-    padding: 0.25rem 0.875rem;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-family: "Roboto Mono", monospace;
-  }
-
-  /* work + research cards go back to media on top, text below */
-  /* phones: media on top, title + tags underneath */
-  .project-card {
-    flex-direction: column;
-  }
-  .project-card-media {
-    flex: none;
-    width: 100%;
-    height: 200px;
-  }
-  .project-card-text h3 {
-    font-size: 20px;
-    overflow-wrap: anywhere; /* long words like DEHUMANIZATION can break */
-  }
-  /* smaller, tighter tags so more fit on each line */
-  .tags {
-    gap: 0.375rem;
-  }
-  .tag {
-    padding: 0.2rem 0.5rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.05em;
-  }
-
-  /* phones: matches the home intro on phones */
-  main.about-main {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-    align-self: center;
-  }
-  .about-headshot {
-    flex: none;
-    width: min(240px, 70%);
-    align-self: center;
-  }
-
-  /* play page: smaller folders and thumbnails so it all fits */
-  .play-folder {
-    width: 5rem;
-    font-size: 11px;
-  }
-  .play-window {
-    width: 95vw;
-  }
-  .play-web {
-    margin: 1rem;
-    --piece: 4.5rem;
-  }
-  .play-web-medium {
-    --piece: 6rem;
-  }
-  .play-web-large {
-    --piece: 12rem;
-  }
-}
-
 .work-intro {
   display: flex;
   align-items: center;
@@ -915,8 +758,158 @@ main.about-main {
   padding-top: 0.5rem;
   font-size: 2.5rem;
 }
-/* phones: stack the portrait above the text */
+
+/*---------mobile interface-------------- */
+
+@media (hover: none) {
+  .headshot-hint {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headshot-hint {
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headshot-photo,
+  .headshot-ascii {
+    transition: opacity 0.3s ease; /* plain fade, no zoom or blur */
+    filter: none !important;
+    transform: none !important;
+  }
+}
 @media (max-width: 700px) {
+  body {
+    width: 90%;
+  }
+
+  nav {
+    position: relative;
+    z-index: 10;
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+  .menu-button,
+  .nav-home {
+    display: block;
+  }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  nav ul li.nav-home-item,
+  nav ul li.nav-theme-item {
+    display: none;
+  }
+
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 60%;
+    padding: 0.5rem 0;
+    font-size: 20px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--text-color);
+    box-shadow: 10px 20px 10px rgba(0, 0, 0, 0.244);
+  }
+  nav ul.is-open {
+    display: flex;
+  }
+  nav ul li a,
+  nav ul li button {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: inherit;
+  }
+
+  .stars-border {
+    overflow: hidden;
+  }
+
+  .stars-border pre {
+    font-size: 2vw;
+  }
+
+  .home-content pre {
+    font-size: 1.9vw;
+  }
+  /* tags boxes */
+  .tags {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0 0.5rem;
+    flex-wrap: wrap;
+  }
+  .tag {
+    border: 1.5px solid var(--text-color);
+    color: var(--text-color);
+    padding: 0.25rem 0.875rem;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: "Roboto Mono", monospace;
+  }
+
+  .project-card {
+    flex-direction: column;
+  }
+  .project-card-media {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+  .project-card-text h3 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .tags {
+    gap: 0.375rem;
+  }
+  .tag {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+  }
+
+  main.about-main {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    align-self: center;
+  }
+  .about-headshot {
+    flex: none;
+    width: min(240px, 70%);
+    align-self: center;
+  }
+
+  .play-folder {
+    width: 5rem;
+    font-size: 11px;
+  }
+  .play-window {
+    width: 95vw;
+  }
+  .play-web {
+    margin: 1rem;
+    --piece: 4.5rem;
+  }
+  .play-web-medium {
+    --piece: 6rem;
+  }
+  .play-web-large {
+    --piece: 12rem;
+  }
   .work-intro {
     flex-direction: column;
     gap: 0.5rem;
@@ -942,9 +935,9 @@ main.about-main {
     width: min(240px, 70%);
   }
 }
-/* home intro: the line that types itself out (TypeText.jsx).
-   the ghost (full line, invisible) and the typed part share one grid cell,
-   so the ghost sets the size and nothing shifts while it types */
+
+/* ------------end of mobile interface----------*/
+
 .type-text {
   display: inline-grid;
 }
@@ -1251,7 +1244,9 @@ a.project-card {
   margin: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
 }
 .project-detail-step.is-active {
   opacity: 1;
