@@ -1157,6 +1157,18 @@ a.project-card {
   color: var(--bg-color);
 }
 
+/* a gallery title that opens its link (e.g. a workshop's slideshow) */
+.project-detail-title-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.project-detail-title-link:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  text-decoration: none;
+}
+
 /* process / reflection: text box on top, carousel underneath */
 .project-detail-section {
   margin-top: 2rem;

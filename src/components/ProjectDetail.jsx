@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { Media, altFor, useZoom } from "./PopupWindow.jsx";
+import { Media, altFor, mediaSrc, useZoom } from "./PopupWindow.jsx";
 import ModelViewer, { isModel } from "./ModelViewer.jsx";
 
 const asList = (value) => [].concat(value || []).filter(Boolean);
@@ -352,9 +352,18 @@ export default function ProjectDetail({ project }) {
   // "galleries": several, each { title, media, text (optional) }, and each
   // gets its own section with the title as its heading
   const gallery = { text: [], media: asList(project.gallery), stepOf: null };
+  // a gallery's "link" (or "link-1", "link-2"...) makes its title clickable:
+  // a web address, or a file in public/ like a slideshow pdf
+  const galleryLink = (g) => {
+    const key = Object.keys(g).find((k) => k === "link" || k.startsWith("link-"));
+    const url = key && asList(g[key])[0];
+    if (!url) return null;
+    return /^https?:\/\//i.test(url) ? url : mediaSrc(url);
+  };
   const galleries = asList(project.galleries).map((g) => [
     g.title || "gallery",
     { text: asList(g.text), media: asList(g.media), stepOf: null },
+    galleryLink(g),
   ]);
   const has = (s) => s.text.length > 0 || s.media.length > 0;
 
@@ -451,8 +460,22 @@ export default function ProjectDetail({ project }) {
               ["reflection", reflection],
               ["gallery", gallery],
               ...galleries,
-            ].map(
-              ([name, s]) =>
+            ].map(([name, s, href]) => {
+              const heading = href ? (
+                <h3>
+                  <a
+                    className="project-detail-title-link"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {name} ↗
+                  </a>
+                </h3>
+              ) : (
+                <h3>{name}</h3>
+              );
+              return (
                 has(s) &&
                 (s.stepOf && s.media.length > 0 ? (
                   <StepSection key={name} name={name} section={s} zoom={zoom} />
@@ -463,17 +486,18 @@ export default function ProjectDetail({ project }) {
                   >
                     {s.text.length > 0 && (
                       <div className="project-detail-box">
-                        <h3>{name}</h3>
+                        {heading}
                         <div className="project-detail-columns">
                           {paragraphs(s.text)}
                         </div>
                       </div>
                     )}
-                    {!s.text.length && <h3>{name}</h3>}
+                    {!s.text.length && heading}
                     <Carousel items={s.media} zoom={zoom} />
                   </section>
-                )),
-            )}
+                ))
+              );
+            })}
           </div>
         </article>
         {/* click a piece to see it big, click around it to go back */}

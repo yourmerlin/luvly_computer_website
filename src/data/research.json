@@ -9,6 +9,7 @@
     "galleries": [
       {
         "title": "workshop 1: electronic wizard hats & nfc wands",
+        "link-1": ["research_imgs/etextile_slideshow.pdf"],
         "media": [
           "research_imgs/wizard_etextile1.webp",
           "research_imgs/wizard_etextile2.webp",
@@ -17,6 +18,7 @@
       },
       {
         "title": "workshop 2: e-waste jewelry (intro to soldering)",
+        "link-2": ["research_imgs/ewasteJewelry_slideshow.pdf"],
         "media": [
           "research_imgs/e_waste_ws1.webp",
           "research_imgs/e_waste_ws2.webp",
@@ -39,7 +41,7 @@
     "title": "Cyblocks",
     "media": "research_imgs/cylab.webp",
     "status": "in-progress (private)",
-    "link": "",
+    "link": "https://cylabcyberautonomy.github.io/",
     "tags": ["ui/ux", "cybersecurity", "educational tool"],
     "description": "Lead UI/UX Researcher & Developer for Cyblocks, a project under CyLab (cybersecurity lab @ CMU). Designing an educational, block-based visual IDE that helps people learn and visualize how agentic multi-host red-teaming (AMR) systems are built. Modeling the tool on popular existing AMR systems, including ARTEMIS, Incalmo, CAI, and PentestGPT. I am building a clearer visualization tool for cybersecurity researchers while lowering the barrier to entry for newcomers learning about AMR systems."
   },
