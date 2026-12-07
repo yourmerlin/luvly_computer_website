@@ -1,5 +1,7 @@
 import Page from "../components/Page.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
+import InterestsGraph from "../components/InterestsGraph.jsx";
+import { RESEARCH_NODES, RESEARCH_EDGES } from "../data/researchGraph.js";
 import projects from "../data/research.json";
 import { useRestoreListScroll } from "../projectPath.js";
 
@@ -10,11 +12,13 @@ export default function Research() {
   return (
     <Page title="research">
       <section className="work-header">
-        <h2>research</h2>
-        <p>
-          my current research focuses on information law & policy, e-textiles,
-          and creating open-source tools to learn creative technology.
-        </p>
+        <InterestsGraph
+          className="research-graph"
+          nodes={RESEARCH_NODES}
+          edges={RESEARCH_EDGES}
+          viewBox="-3 12 406 206" // centered on the boxes (x 200)
+          label="my current research focuses on"
+        />
       </section>
       <main className="project-list">
         {projects.map((project) => (

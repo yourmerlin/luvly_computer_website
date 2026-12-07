@@ -108,6 +108,28 @@
       ]
     }
   },
+  {
+    "title": "then i <br/>",
+    "media": "work_imgs/then_i_break/thenibreak.gif",
+    "links": "",
+    "timeline": "1.5 Months (Nov 2026-Current)",
+    "tools": ["openGL", "c++", "3D model pipelines"],
+    "description": [
+      "a 3D scan of my body comes apart in real time, driven by my own heartbeat. the higher my pulse, the more i come undone ~ glitching, fracturing, breaking down like corrupted data. this is how burnout feels: constantly overwhelmed, barely holding together, betting i'll make it one more time."
+    ],
+    "context": {
+      "context_text": "",
+      "context_media": []
+    },
+    "process": {
+      "process_text": "",
+      "process_media": []
+    },
+    "reflection": {
+      "reflection_text": "",
+      "reflection_media": []
+    }
+  },
 
   {
     "title": "please, verify your identity",

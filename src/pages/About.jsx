@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import { Link } from "react-router";
 import Page from "../components/Page.jsx";
 import AsciiProfile from "../components/AsciiProfile.jsx";
+import InterestsGraph from "../components/InterestsGraph.jsx";
 import asset from "../asset.js";
 
 const LINKS = [
@@ -111,9 +112,8 @@ export default function About() {
               {ascii ? "see the real me!" : "see me in binary code!"}
             </span>
           </button>
-          <br />
-          <br />
-          <p>b.2004 based in california🡥</p>
+          <p className="interests-label">thinking about...</p>
+          <InterestsGraph />
         </section>
         <section className="about-bio">
           <h2>Merlin S. Enriquez</h2>

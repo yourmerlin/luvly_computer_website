@@ -1,15 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // types `text` out one letter at a time when the page loads, with a
 // blinking _ cursor at the end.
 // - speed: ms per letter, delay: ms to wait before it starts
+// - onDone: called once the last letter is showing
 // - people who turn on "reduce motion" just see the whole line right away
-export default function TypeText({ text, speed = 55, delay = 400 }) {
+export default function TypeText({ text, speed = 55, delay = 400, onDone }) {
   const [count, setCount] = useState(0); // how many letters are showing
+  // kept in a ref so a new onDone function doesn't restart the typing
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCount(text.length);
+      doneRef.current?.();
       return;
     }
     let shown = 0;
@@ -18,6 +23,7 @@ export default function TypeText({ text, speed = 55, delay = 400 }) {
       shown += 1;
       setCount(shown);
       if (shown < text.length) timer = setTimeout(next, speed);
+      else doneRef.current?.();
     }, delay);
     return () => clearTimeout(timer);
   }, [text, speed, delay]);

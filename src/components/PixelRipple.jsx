@@ -15,7 +15,7 @@ const MAX_RINGS = 10; // cap, for very fast clicking
 
 // clicks on these don't count as "the background"
 const NOT_BACKGROUND =
-  "a, button, input, textarea, select, label, summary, img, video, canvas, nav, .project-card, .play-backdrop";
+  "a, button, input, textarea, select, label, summary, img, video, canvas, nav, .project-card, .play-backdrop, .interests-graph";
 
 const easeOut = (t) => 1 - (1 - t) ** 3;
 

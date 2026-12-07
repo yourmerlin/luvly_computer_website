@@ -56,6 +56,7 @@ html.light-mode {
   pointer-events: none;
   z-index: 9999;
   transform: translate(-2.3125rem, -1.25rem);
+  will-change: transform; /* Cursor.jsx moves it with transform */
 }
 .cursor-trail {
   position: fixed;
@@ -290,6 +291,45 @@ main.about-main {
   height: auto;
 }
 
+/* node-graph of interests under the photo (InterestsGraph.jsx) */
+/* it's its own solid box: the pixel ripple (which sits behind the page)
+   can't show through it, and clicks inside it don't start a ripple
+   (.interests-graph is in NOT_BACKGROUND in PixelRipple.jsx) */
+.interests-label {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+.interests-graph {
+  position: relative;
+  isolation: isolate;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+.interests-graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden; /* nothing drawn outside the box */
+  font-family: "Roboto Mono", monospace;
+}
+/* the research page's graph sits centered under the heading */
+.research-graph {
+  width: min(440px, 100%);
+  margin: 1rem auto 0;
+}
+@media (max-width: 700px) {
+  /* the photo column is narrow on phones; let the graph break out of it
+     so the labels stay readable */
+  .interests-graph {
+    width: min(380px, 92vw);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 .headshot-toggle {
   position: relative;
   display: block;
@@ -404,6 +444,44 @@ main.about-main {
   gap: 1.5rem;
   padding: 2.5rem 0.5rem;
 }
+/* home page: on first load the cards wait for the tagline to type, then
+   fade up one by one (Home.jsx). --i is each card's place in the list,
+   for the stagger. */
+.card-reveal {
+  width: 100%;
+}
+/* the "explore my (hello world)" heading fades in first, then the cards */
+.cards-waiting .card-reveal,
+.scroll-hello.cards-waiting {
+  opacity: 0;
+  visibility: hidden; /* hidden cards can't be clicked or tabbed to */
+}
+.cards-revealing .card-reveal,
+.scroll-hello.cards-revealing {
+  animation: card-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.cards-revealing .card-reveal {
+  animation-delay: calc(400ms + var(--i) * 180ms);
+}
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cards-revealing .card-reveal,
+  .scroll-hello.cards-revealing {
+    animation-name: card-fade; /* just a fade, no sliding or blur */
+  }
+}
+@keyframes card-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .project-card {
   --bg-color: white;
   --text-color: #0005d0;
@@ -757,6 +835,26 @@ main.about-main {
 .scroll-hello h3 {
   padding-top: 0.5rem;
   font-size: 2.5rem;
+}
+/* the arrow bobs down and glows, over and over, so people know to scroll */
+.scroll-arrow {
+  animation: arrow-pulse 1.6s ease-in-out infinite;
+}
+@keyframes arrow-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow {
+    animation: none;
+  }
 }
 
 /*---------mobile interface-------------- */
