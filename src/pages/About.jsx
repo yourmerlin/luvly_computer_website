@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { Link } from "react-router";
 import Page from "../components/Page.jsx";
 import AsciiProfile from "../components/AsciiProfile.jsx";
@@ -9,11 +9,12 @@ const LINKS = [
   {
     label: "senrique[@]andrew[dot]cmu[dot]edu",
     href: "mailto:senrique@andrew.cmu.edu",
+    copy: "senrique@andrew.cmu.edu", // clicking copies this instead of opening mail
   },
   { label: "linkedin", href: "https://www.linkedin.com/in/senrique/" },
   {
     label: "resume",
-    href: asset("enriquez_resume_2027.pdf"),
+    href: asset("merlinEnriquez_Resume_2027.pdf"),
   },
   { label: "github", href: "https://github.com/yourmerlin" },
   { label: "instagram", href: "https://www.instagram.com/luvlycomputer/" },
@@ -58,6 +59,34 @@ const CV = [
     ],
   },
 ];
+
+// a link that copies text (an email address) when clicked, and says
+// "copied!" for a moment. if the browser won't allow copying, it falls back
+// to opening the link (mailto: opens their mail app).
+function CopyLink({ link }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(null);
+  const copy = async (event) => {
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText(link.copy);
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = link.href;
+    }
+  };
+  return (
+    <a href={link.href} onClick={copy} title="click to copy">
+      🡥 {copied ? "copied!" : link.label}
+      {/* screen readers hear that it was copied */}
+      <span className="visually-hidden" aria-live="polite">
+        {copied ? "email address copied" : ""}
+      </span>
+    </a>
+  );
+}
 
 export default function About() {
   const [ascii, setAscii] = useState(false); // showing the 0s-and-1s version?
@@ -171,7 +200,11 @@ export default function About() {
           <ul>
             {LINKS.map((link) => (
               <li key={link.label}>
-                <a href={link.href}>🡥 {link.label}</a>
+                {link.copy ? (
+                  <CopyLink link={link} />
+                ) : (
+                  <a href={link.href}>🡥 {link.label}</a>
+                )}
               </li>
             ))}
           </ul>
