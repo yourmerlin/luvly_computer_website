@@ -111,12 +111,34 @@
   {
     "title": "then i <br/>",
     "media": "work_imgs/then_i_break/full_game.webp",
-    "links": "",
+    "links": ["https://github.com/yourmerlin/glitchbending_sensory"],
     "timeline": "1.5 Months (Nov 2026-Current)",
-    "tools": ["openGL", "c++", "3D model pipelines"],
-    "description": [
-      "a 3D scan of my body comes apart in real time, driven by my own heartbeat. the higher my pulse, the more i come undone ~ glitching, fracturing, breaking down like corrupted data. this is how burnout feels: constantly overwhelmed, barely holding together, betting i'll make it one more time."
+    "tools": [
+      "openGL",
+      "c++",
+      "3D model pipelines",
+      "data visualization",
+      "figma",
+      "ui/ux",
+      "interactive game"
     ],
+    "description": {
+      "description_text": [
+        "an interactive installation and data visualization about stress and burnout. my live heart rate destroys a 3D scan of my body apart in real time. the higher my pulse, the more i come undone ~ glitching, fracturing, breaking down like corrupted data. this is how burnout feels: constantly overwhelmed, barely holding together, betting i'll make it one more time."
+      ],
+      "description_media": [
+        "work_imgs/then_i_break/full_game.webp",
+        "work_imgs/then_i_break/game_2.png"
+      ]
+    },
+    "interactive": {
+      "title": "data visualization",
+      "text": [
+        "the installation runs on a live heartbeat, but the visualization lets you look back through a whole day of mine. each box is one hour of my heart rate. pick an hour and press start to inspect it: spin the 3D scan from that hour and drag along the bpm graph to move through it."
+      ],
+      "src": "work_imgs/then_i_break/theni_visualization/index.html",
+      "label": "click to view + interact"
+    },
     "context": {
       "context_text": "",
       "context_media": []

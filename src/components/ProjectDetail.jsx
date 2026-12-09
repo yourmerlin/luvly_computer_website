@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Media, altFor, mediaSrc, useZoom } from "./PopupWindow.jsx";
 import ModelViewer, { isModel } from "./ModelViewer.jsx";
+import InteractivePiece from "./InteractivePiece.jsx";
 
 const asList = (value) => [].concat(value || []).filter(Boolean);
 
@@ -437,6 +438,12 @@ export default function ProjectDetail({ project }) {
                 </div>
               )}
             </div>
+
+            {/* an interactive piece (its own little site) people can open
+                and play with: "interactive" in the json */}
+            {project.interactive && (
+              <InteractivePiece piece={project.interactive} />
+            )}
 
             {/* row 3: context text | context media */}
             {has(context) && (
