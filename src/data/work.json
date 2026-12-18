@@ -49,68 +49,6 @@
     }
   },
   {
-    "title": "preserve.wardrobe",
-    "media": "work_imgs/preserve_wardrobe/node_connections.gif",
-    "links": "",
-    "github": "",
-    "timeline": "1.5 Months (Apr-May 2026)",
-    "tools": ["web dev", "react.js", "python", "ui/ux", "vite", "webGL"],
-    "description": {
-      "description_text": "A fashion search engine, digital closet, and community home all in one. Rooted in curation rather than overconsumption, it’s for those who love fashion beyond aesthetics. Inspired by 2000s outfit-generator games, Myspace, and early Pinterest, it brings the play of the old internet into a modern context, with node-based boards and an open sandbox for experimenting with your closet. ",
-      "description_media": [
-        "work_imgs/preserve_wardrobe/node_connections.gif",
-        "work_imgs/preserve_wardrobe/node_hover.gif",
-        "work_imgs/preserve_wardrobe/node_collections.gif",
-        "work_imgs/preserve_wardrobe/profile_interact.gif"
-      ]
-    },
-
-    "process": {
-      "process_steps": [
-        {
-          "text": "Research: I begin by researching old website design and 2000s outfit-generator games to find which UI/UX elements made the web feel playful.",
-          "media": [
-            "work_imgs/preserve_wardrobe/2000sOutfit.jpg",
-            "work_imgs/preserve_wardrobe/myspaceinspo.jpg"
-          ]
-        },
-        {
-          "text": "Sketch: I work quickly by sketching wireframes, focusing on how the system will look and how its parts will interact.",
-          "media": [
-            "work_imgs/preserve_wardrobe/Wireframes1.png",
-            "work_imgs/preserve_wardrobe/Wireframes2.png",
-            "work_imgs/preserve_wardrobe/Wireframes3.png"
-          ]
-        },
-        {
-          "text": "Iterate: I keep refining these sketches, testing ideas, cutting what doesn’t work, and redrawing until the interactions feel right. Because the sketches are quick, I can go through many versions without getting attached to any one.",
-          "media": [
-            "work_imgs/preserve_wardrobe/Wireframes4.png",
-            "work_imgs/preserve_wardrobe/Wireframes5.jpg",
-            "work_imgs/preserve_wardrobe/Wireframes6.jpg"
-          ]
-        },
-        {
-          "text": "Build: With my technical background, I can turn these sketches into working designs with ease. Building often shows new ideas, so I loop back to sketching as needed.",
-          "media": ["work_imgs/preserve_wardrobe/Wireframes7.jpg"]
-        }
-      ]
-    },
-    "reflection": {
-      "reflection_text": [
-        "Although this was a prototype, watching people test these interactions during our final showcase sparked a lot of joy! There were still issues with web scraping to pull images from websites, which was tedious, so it isn’t yet viable as a large-scale application.",
-        "Still, the core concepts came across to my audience. People enjoyed how experimental the interface was and felt it clearly communicated the app’s message. Overall, I want to keep iterating on this project and hopefully scale it to a larger context."
-      ],
-      "reflection_media": [
-        "work_imgs/preserve_wardrobe/reflection_preserve2.jpg",
-        "work_imgs/preserve_wardrobe/node_connections.gif",
-        "work_imgs/preserve_wardrobe/node_hover.gif",
-        "work_imgs/preserve_wardrobe/node_collections.gif",
-        "work_imgs/preserve_wardrobe/profile_interact.gif"
-      ]
-    }
-  },
-  {
     "title": "then i <br/>",
     "media": "work_imgs/then_i_break/reflection_imgs/thenibreak_live.gif",
     "models": {
@@ -243,6 +181,69 @@
         "work_imgs/then_i_break/reflection_imgs/live_screen2.png",
         "work_imgs/then_i_break/data-visualization.png",
         "work_imgs/then_i_break/data-visualization2.png"
+      ]
+    }
+  },
+
+  {
+    "title": "preserve.wardrobe",
+    "media": "work_imgs/preserve_wardrobe/node_connections.gif",
+    "links": "",
+    "github": "",
+    "timeline": "1.5 Months (Apr-May 2026)",
+    "tools": ["web dev", "react.js", "python", "ui/ux", "vite", "webGL"],
+    "description": {
+      "description_text": "A fashion search engine, digital closet, and community home all in one. Rooted in curation rather than overconsumption, it’s for those who love fashion beyond aesthetics. Inspired by 2000s outfit-generator games, Myspace, and early Pinterest, it brings the play of the old internet into a modern context, with node-based boards and an open sandbox for experimenting with your closet. ",
+      "description_media": [
+        "work_imgs/preserve_wardrobe/node_connections.gif",
+        "work_imgs/preserve_wardrobe/node_hover.gif",
+        "work_imgs/preserve_wardrobe/node_collections.gif",
+        "work_imgs/preserve_wardrobe/profile_interact.gif"
+      ]
+    },
+
+    "process": {
+      "process_steps": [
+        {
+          "text": "Research: I begin by researching old website design and 2000s outfit-generator games to find which UI/UX elements made the web feel playful.",
+          "media": [
+            "work_imgs/preserve_wardrobe/2000sOutfit.jpg",
+            "work_imgs/preserve_wardrobe/myspaceinspo.jpg"
+          ]
+        },
+        {
+          "text": "Sketch: I work quickly by sketching wireframes, focusing on how the system will look and how its parts will interact.",
+          "media": [
+            "work_imgs/preserve_wardrobe/Wireframes1.png",
+            "work_imgs/preserve_wardrobe/Wireframes2.png",
+            "work_imgs/preserve_wardrobe/Wireframes3.png"
+          ]
+        },
+        {
+          "text": "Iterate: I keep refining these sketches, testing ideas, cutting what doesn’t work, and redrawing until the interactions feel right. Because the sketches are quick, I can go through many versions without getting attached to any one.",
+          "media": [
+            "work_imgs/preserve_wardrobe/Wireframes4.png",
+            "work_imgs/preserve_wardrobe/Wireframes5.jpg",
+            "work_imgs/preserve_wardrobe/Wireframes6.jpg"
+          ]
+        },
+        {
+          "text": "Build: With my technical background, I can turn these sketches into working designs with ease. Building often shows new ideas, so I loop back to sketching as needed.",
+          "media": ["work_imgs/preserve_wardrobe/Wireframes7.jpg"]
+        }
+      ]
+    },
+    "reflection": {
+      "reflection_text": [
+        "Although this was a prototype, watching people test these interactions during our final showcase sparked a lot of joy! There were still issues with web scraping to pull images from websites, which was tedious, so it isn’t yet viable as a large-scale application.",
+        "Still, the core concepts came across to my audience. People enjoyed how experimental the interface was and felt it clearly communicated the app’s message. Overall, I want to keep iterating on this project and hopefully scale it to a larger context."
+      ],
+      "reflection_media": [
+        "work_imgs/preserve_wardrobe/reflection_preserve2.jpg",
+        "work_imgs/preserve_wardrobe/node_connections.gif",
+        "work_imgs/preserve_wardrobe/node_hover.gif",
+        "work_imgs/preserve_wardrobe/node_collections.gif",
+        "work_imgs/preserve_wardrobe/profile_interact.gif"
       ]
     }
   },
