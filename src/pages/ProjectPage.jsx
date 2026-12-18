@@ -4,7 +4,7 @@ import Page from "../components/Page.jsx";
 import ProjectDetail from "../components/ProjectDetail.jsx";
 import { slugFor } from "../projectPath.js";
 
-// one project's own page, e.g. /work/<slug> or /experiments/<slug>
+// one project's own page, e.g. /work/<slug> or /research/<slug>
 // (routes in App.jsx). projects: the json list to look the slug up in.
 // backTo / backLabel: the list page the "back" link returns to.
 export default function ProjectPage({ projects, backTo, backLabel }) {

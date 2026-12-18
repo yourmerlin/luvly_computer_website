@@ -10,8 +10,6 @@ import research from "./data/research.json";
 import Research from "./pages/Research.jsx";
 import About from "./pages/About.jsx";
 import Play from "./pages/Play.jsx";
-import Dreams from "./pages/Dreams.jsx";
-import Blogs from "./pages/Blogs.jsx";
 import Resources from "./pages/Resources.jsx";
 
 // old links like /work.html or /home.html still go to the right page
@@ -49,8 +47,6 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/research" element={<Research />} />
         <Route path="/play" element={<Play />} />
-        <Route path="/dreams" element={<Dreams />} />
-        <Route path="/blogs" element={<Blogs />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="*" element={<OldLinks />} />
       </Routes>

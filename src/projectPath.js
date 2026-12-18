@@ -2,7 +2,7 @@ import { useLayoutEffect } from "react";
 import { useNavigationType } from "react-router";
 
 // each project gets its own page at <base>/<slug>: work.json projects live
-// under /work, experiments.json under /experiments (see App.jsx).
+// under /work, research.json under /research (see App.jsx).
 // the slug comes from the title ("computers.json" -> "computers-json"),
 // unless the project sets its own "slug" in the json.
 export function slugFor(project) {
@@ -23,7 +23,7 @@ export const saveListScroll = () => {
   savedListScroll = window.scrollY;
 };
 
-// call on a list page (Home, Experiments): coming back from a project page
+// call on a list page (Home, Research): coming back from a project page
 // jumps to where the list was
 export function useRestoreListScroll() {
   const navigationType = useNavigationType();
