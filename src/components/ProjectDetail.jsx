@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Media, altFor, mediaSrc, useZoom } from "./PopupWindow.jsx";
 import ModelViewer, { isModel } from "./ModelViewer.jsx";
+import ModelGallery from "./ModelGallery.jsx";
 import InteractivePiece from "./InteractivePiece.jsx";
 
 const asList = (value) => [].concat(value || []).filter(Boolean);
@@ -132,14 +133,11 @@ function Carousel({ items, zoom, single = false, onChange }) {
   }, [n]);
 
   // scrolling in any direction (wheel up/down, trackpad up/down/sideways)
-  // moves the carousel one piece at a time while you're hovering it (the
-  // images, the side click areas or the dots), instead of scrolling the pop-up.
-  // down or right = next, up or left = back.
-  //
-  // the slide animation is done by hand (requestAnimationFrame) with snapping
-  // switched off while it runs. the browser's own smooth scroll got cancelled
-  // and snapped back when the wheel was over the images (inside the track),
-  // which is what made it feel stuck there.
+  // moves the carousel one piece at a time while you're hovering it, instead
+  // of scrolling the page. down or right = next, up or left = back.
+  // the glide is animated by hand (requestAnimationFrame) with snapping off,
+  // because the browser's own smooth scroll gets cancelled by snapping when
+  // the wheel is over the track.
   const carouselRef = useRef(null);
   useEffect(() => {
     const box = carouselRef.current;
@@ -179,7 +177,7 @@ function Carousel({ items, zoom, single = false, onChange }) {
           ? event.deltaX
           : event.deltaY;
       if (delta === 0) return;
-      event.preventDefault(); // keep the pop-up (and the track) from scrolling too
+      event.preventDefault(); // keep the page (and the track) from scrolling too
       // one wheel flick fires lots of events: only step once per 300ms
       const now = Date.now();
       if (now - lastStep < 300) return;
@@ -305,44 +303,57 @@ function Carousel({ items, zoom, single = false, onChange }) {
   );
 }
 
-// a section made of steps: only the text for the piece in the middle of the
-// carousel shows, and it swaps as you scroll through the pieces
-function StepSection({ name, section, zoom }) {
-  const [piece, setPiece] = useState(0);
-  const step = section.stepOf[piece] ?? 0;
+// one section of the write-up: the label on the left, the writing on the
+// right, and the section's pieces full width underneath
+function Section({ heading, children, media }) {
   return (
-    <section className="project-detail-section project-detail-stack">
-      {/* same columns as the description row, so the text lines up with it */}
-      <div className="project-detail-box project-detail-step-row">
-        <h3>{name}</h3>
-        {/* every step's text sits in the same spot and only the current one
-            is visible, so the box is always as tall as the longest step and
-            the carousel doesn't jump up and down while you scroll it */}
-        <div className="project-detail-steps" aria-live="polite">
-          {section.text.map((text, s) => (
-            <p
-              key={s}
-              className={
-                s === step ? "project-detail-step is-active" : "project-detail-step"
-              }
-              aria-hidden={s !== step}
-            >
-              {text}
-            </p>
-          ))}
-        </div>
+    <section className="project-detail-section">
+      <div className="project-detail-split">
+        {heading}
+        <div className="project-detail-text">{children}</div>
       </div>
-      <Carousel items={section.media} zoom={zoom} onChange={setPiece} />
+      {media}
     </section>
   );
 }
 
-// the write-up for one project, shown on its own page (pages/WorkProject.jsx)
+// a section made of steps: only the text for the piece in the middle of the
+// carousel shows, and it swaps as you scroll through the pieces
+function StepSection({ heading, section, zoom }) {
+  const [piece, setPiece] = useState(0);
+  const step = section.stepOf[piece] ?? 0;
+  return (
+    <Section
+      heading={heading}
+      media={<Carousel items={section.media} zoom={zoom} onChange={setPiece} />}
+    >
+      {/* every step's text sits in the same spot and only the current one
+          is visible, so the box is always as tall as the longest step and
+          the carousel doesn't jump up and down while you scroll it */}
+      <div className="project-detail-steps" aria-live="polite">
+        {section.text.map((text, s) => (
+          <p
+            key={s}
+            className={
+              s === step ? "project-detail-step is-active" : "project-detail-step"
+            }
+            aria-hidden={s !== step}
+          >
+            {text}
+          </p>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+// the write-up for one project, shown on its own page (pages/ProjectPage.jsx)
 export default function ProjectDetail({ project }) {
   const { zoom, zoomLayer } = useZoom([], { page: true });
   // work.json calls them "tools", experiments.json calls them "tags"
   const tools = asList(project.tools || project.tags);
-  // work.json calls it "links", research.json calls it "link"
+  // work.json calls it "links", research.json calls it "link".
+  // "github" (optional) adds a second button for the code
   const link = project.links || project.link;
   const description = readSection(project.description, "description");
 
@@ -377,7 +388,13 @@ export default function ProjectDetail({ project }) {
             {/* main media, full width on top */}
             {project.media && (
               <div className="project-detail-media project-detail-hero">
-                <Piece path={project.media} zoom={zoom} />
+                {/* "models" in the json: the picture opens a window of 3D
+                    models to flip through instead of zooming in */}
+                {project.models ? (
+                  <ModelGallery poster={project.media} gallery={project.models} />
+                ) : (
+                  <Piece path={project.media} zoom={zoom} />
+                )}
               </div>
             )}
             {/* row 1 (under the media): title | timeline | tools.
@@ -386,15 +403,29 @@ export default function ProjectDetail({ project }) {
               <div className="project-detail-box">
                 <span className="project-detail-label">title</span>
                 <h2>{project.title}</h2>
-                {link && (
-                  <a
-                    className="project-detail-link"
-                    href={fullUrl(link)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    visit the project ↗
-                  </a>
+                {(link || project.github) && (
+                  <div className="project-detail-links">
+                    {link && (
+                      <a
+                        className="project-detail-link"
+                        href={fullUrl(link)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        visit the project ↗
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        className="project-detail-link"
+                        href={fullUrl(project.github)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        view the code ↗
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
               {/* experiments have a status ("in-progress", "done")
@@ -426,48 +457,29 @@ export default function ProjectDetail({ project }) {
               </div>
             </header>
 
-            {/* row 2: main media | description + tools + link */}
-            <div className="project-detail-row">
-              <div className="project-detail-box project-detail-words">
-                <h3>description</h3>
-                {paragraphs(description.text)}
-              </div>
-              {description.media.length > 0 && (
-                <div className="project-detail-media">
-                  <Carousel items={description.media} zoom={zoom} single />
-                </div>
-              )}
-            </div>
-
-            {/* an interactive piece (its own little site) people can open
-                and play with: "interactive" in the json */}
-            {project.interactive && (
-              <InteractivePiece piece={project.interactive} />
-            )}
-
-            {/* row 3: context text | context media */}
-            {has(context) && (
-              <section className="project-detail-row project-detail-section">
-                <div className="project-detail-box project-detail-words">
-                  <h3>context</h3>
-                  {paragraphs(context.text)}
-                </div>
-                {context.media.length > 0 && (
-                  <div className="project-detail-media">
-                    <Carousel items={context.media} zoom={zoom} single />
-                  </div>
-                )}
-              </section>
-            )}
-
-            {/* process + reflection (+ an experiment's "gallery"): text on
-                top, carousel underneath */}
+            {/* each section: label | writing, then its pieces full width
+                underneath. description + context show one piece at a time,
+                process + reflection (+ galleries) three across */}
             {[
+              ["description", description, null, true],
+              ["context", context, null, true],
+              ["interactive"],
               ["process", process],
               ["reflection", reflection],
               ["gallery", gallery],
               ...galleries,
-            ].map(([name, s, href]) => {
+            ].map(([name, s, href, single]) => {
+              // an interactive piece (its own little site) people can open
+              // and play with: after the context, so the page explains how
+              // it works before you try it
+              if (name === "interactive") {
+                return (
+                  project.interactive && (
+                    <InteractivePiece key={name} piece={project.interactive} />
+                  )
+                );
+              }
+              if (!has(s)) return null;
               const heading = href ? (
                 <h3>
                   <a
@@ -482,27 +494,28 @@ export default function ProjectDetail({ project }) {
               ) : (
                 <h3>{name}</h3>
               );
-              return (
-                has(s) &&
-                (s.stepOf && s.media.length > 0 ? (
-                  <StepSection key={name} name={name} section={s} zoom={zoom} />
-                ) : (
-                  <section
+              if (s.stepOf && s.media.length > 0) {
+                return (
+                  <StepSection
                     key={name}
-                    className="project-detail-section project-detail-stack"
-                  >
-                    {s.text.length > 0 && (
-                      <div className="project-detail-box">
-                        {heading}
-                        <div className="project-detail-columns">
-                          {paragraphs(s.text)}
-                        </div>
-                      </div>
-                    )}
-                    {!s.text.length && heading}
-                    <Carousel items={s.media} zoom={zoom} />
-                  </section>
-                ))
+                    heading={heading}
+                    section={s}
+                    zoom={zoom}
+                  />
+                );
+              }
+              return (
+                <Section
+                  key={name}
+                  heading={heading}
+                  media={
+                    s.media.length > 0 && (
+                      <Carousel items={s.media} zoom={zoom} single={single} />
+                    )
+                  }
+                >
+                  {paragraphs(s.text)}
+                </Section>
               );
             })}
           </div>

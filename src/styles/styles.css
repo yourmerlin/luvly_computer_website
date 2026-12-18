@@ -1,10 +1,18 @@
 @import url(reset.css);
 
 /*-------START FONTS--------*/
-.jacquarda-bastarda-9-regular {
-  font-family: "Jacquarda Bastarda 9", serif;
-  font-weight: 400;
-  font-style: normal;
+/* Roboto Mono everywhere (html below), Inter for paragraphs so longer
+   text is easy to read, the pixel font for headings (h1-h3 below) */
+p {
+  font-family: "Inter", sans-serif;
+}
+/* short labels that happen to be <p>s stay monospace: statuses like
+   [in-progress], the timeline in a project's title row, small notes */
+p.status,
+.project-detail-header p,
+.interests-label,
+.model-viewer-loading {
+  font-family: "Roboto Mono", monospace;
 }
 
 /*--------GLOBAL VARIABLE FOR HTML PAGE-----------*/
@@ -940,7 +948,6 @@ main.about-main {
   .home-content pre {
     font-size: 1.9vw;
   }
-  /* tags boxes */
   .tags {
     display: flex;
     gap: 0.625rem;
@@ -1126,6 +1133,59 @@ main.about-main {
   }
 }
 
+/* home page cards (compact): stacked, title + tools on top, then the gif
+   across the whole card. the gif still scales to fit (no cropping), since
+   some gifs are wide and some are nearly square */
+.project-card-compact {
+  flex-direction: column;
+  align-items: stretch;
+}
+.project-card-compact .project-card-text {
+  order: -1; /* above the gif */
+  min-height: 0;
+}
+.project-card-compact .project-card-media img,
+.project-card-compact .project-card-media video {
+  border: none;
+}
+.project-card-compact .project-card-media {
+  flex: none;
+  width: 100%;
+  height: 450px;
+}
+@media (max-width: 700px) {
+  .project-card-compact .project-card-media {
+    height: 260px;
+  }
+}
+/* carousel (ProjectCard.jsx): the pieces sit in a row at full card
+   height; the row slides left while the card is hovered */
+.card-carousel {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.card-carousel-track {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  /* slow, eased in and out (gentle start and stop) */
+  transition: transform 3s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.project-card-compact .card-carousel-track img,
+.project-card-compact .card-carousel-track video {
+  flex: none;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  max-height: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-carousel-track {
+    transition: none;
+  }
+}
+
 /* card description: cut off after a few lines (with …) so every card stays the same size */
 .project-card-text .project-card-description {
   display: -webkit-box;
@@ -1135,11 +1195,9 @@ main.about-main {
   overflow: hidden;
 }
 
-/* home page: the big documentation pop-up (ProjectDetail.jsx) */
-/* layout follows the wireframe: title | timeline, media | description,
-   context | media, then process + reflection with carousels underneath */
-/* a project's own page (pages/WorkProject.jsx): the same white + blue
-   window look the pop-up had, but it scrolls with the page */
+/* a project's own page (ProjectPage.jsx + ProjectDetail.jsx):
+   title | timeline | tools, description | media, context, then process +
+   reflection with carousels underneath */
 .project-page-wrap {
   box-sizing: border-box;
   width: min(100%, 1400px);
@@ -1161,7 +1219,7 @@ main.about-main {
   border: 1px solid var(--text-color);
   box-shadow: 10px 20px 10px rgba(0, 0, 0, 0.244);
 }
-/* the card on the home page is a link now: no link colors or underline */
+/* home page cards are links: no link colors or underline */
 a.project-card {
   color: inherit;
   text-decoration: none;
@@ -1177,7 +1235,7 @@ a.project-card {
   margin-right: auto;
 }
 
-/* the content blocks (the boxes in the sketch were just wireframe, no border) */
+/* the content blocks */
 .project-detail-box {
   padding: 0.5rem 0;
 }
@@ -1203,8 +1261,6 @@ a.project-card {
   display: grid;
   grid-template-columns: 2fr 1fr 1.5fr;
   gap: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--text-color);
 }
 .project-detail-header .tags {
   padding: 0.25rem 0 0.75rem;
@@ -1225,10 +1281,6 @@ a.project-card {
   gap: 1rem;
   padding-top: 1rem;
 }
-/* context puts text first, media second */
-.project-detail-section.project-detail-row {
-  grid-template-columns: 1fr 1fr;
-}
 .project-detail-media {
   min-width: 0;
 }
@@ -1237,6 +1289,13 @@ a.project-card {
 }
 .project-detail-words .tags {
   padding: 0 0 0.75rem;
+}
+/* "visit the project" + "view the code" buttons, side by side
+   (they wrap onto two lines if the title column is narrow) */
+.project-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 /* the "visit" link drawn as a button with an arrow */
 .project-detail-link {
@@ -1267,21 +1326,23 @@ a.project-card {
   text-decoration: none;
 }
 
-/* process / reflection: text box on top, carousel underneath */
-.project-detail-section {
+/* each section (description, context, process, reflection...): a line on
+   top, the label on the left, the writing on the right, then the section's
+   pieces full width underneath */
+.project-detail-section,
+.interactive-piece {
   margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--text-color);
 }
-.project-detail-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.project-detail-split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
 }
-.project-detail-columns {
-  columns: 2;
-  column-gap: 2rem;
-}
-.project-detail-columns p {
-  break-inside: avoid;
+.project-detail-text {
+  min-width: 0;
 }
 /* 3D model you can spin (ModelViewer.jsx) */
 .model-viewer {
@@ -1304,8 +1365,8 @@ a.project-card {
   place-items: center;
   font-size: 12px;
 }
-/* the main media at the top of the pop-up is full width, so the model gets
-   a wide stage instead of a square */
+/* the main media at the top of a project page is full width, so the model
+   gets a wide stage instead of a square */
 .project-detail-hero .model-viewer model-viewer,
 .project-detail-hero .model-viewer-loading {
   aspect-ratio: 16 / 9;
@@ -1334,18 +1395,7 @@ a.project-card {
   color: var(--bg-color);
 }
 
-/* step text that swaps with the carousel: same columns as the description
-   row (.project-detail-row) so it's the same width as the description text */
-.project-detail-step-row {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  column-gap: 1rem;
-}
-.project-detail-step-row > * {
-  grid-column: 1;
-  min-width: 0;
-}
-/* all steps share one grid cell */
+/* step text that swaps with the carousel: all steps share one grid cell */
 .project-detail-steps {
   display: grid;
 }
@@ -1371,8 +1421,7 @@ a.project-card {
 /* every image/video is a button; hover shows the magnifier */
 .project-detail-piece {
   position: relative;
-  /* a button is inline by default, so it sat on the left like a word in a
-     line of text. block + auto side margins centers it in its column */
+  /* centered in its column (a button is inline by default) */
   display: block;
   margin-inline: auto;
   width: fit-content;
@@ -1403,13 +1452,16 @@ a.project-card {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 2rem;
+  padding: 1rem 2rem; /* the other 1rem top/bottom lives in the track */
 }
 .carousel-track {
   flex: 1;
   min-width: 0;
   display: flex;
   gap: 1rem;
+  /* a sideways-scrolling box also clips top and bottom, so leave room
+     inside it for the hover glow + scale on the pieces */
+  padding-block: 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -1508,9 +1560,8 @@ a.project-card {
   background-color: var(--text-color);
 }
 
-/* zoomed piece: the write-up stays visible behind it, dimmed */
-/* on a project page the zoomed piece covers the whole screen, with the
-   page showing through dimmed */
+/* zoomed piece on a project page: covers the whole screen, with the page
+   showing through dimmed */
 .play-zoom.play-zoom-page {
   --bg-color: white;
   --text-color: #0005d0;
@@ -1528,12 +1579,12 @@ a.project-card {
   }
   .project-detail-header,
   .project-detail-row,
-  .project-detail-section.project-detail-row,
-  .project-detail-step-row {
+  .project-detail-split {
     grid-template-columns: 1fr;
   }
-  .project-detail-columns {
-    columns: 1;
+  /* label straight above its writing */
+  .project-detail-split {
+    gap: 0;
   }
   .carousel-track {
     --slide-width: 80%;
@@ -1626,6 +1677,101 @@ a.project-card {
 .interactive-poster:hover,
 .interactive-poster:focus-within {
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* ------ 3D MODEL GALLERY (ModelGallery.jsx) ------ */
+/* the main picture: hover shows "click to see 3D models!" */
+.model-gallery-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+.model-gallery-poster img,
+.model-gallery-poster video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.model-gallery-poster:hover .interactive-poster-label,
+.model-gallery-poster:focus-visible .interactive-poster-label {
+  opacity: 1;
+}
+.model-gallery-poster:hover,
+.model-gallery-poster:focus-visible {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+/* the window: model in the middle, prev / caption / next, then the hours */
+.model-gallery {
+  color: #0005d0;
+}
+.model-gallery-stage {
+  flex: 1;
+  min-height: 0;
+  padding: 0.5rem 1rem 0;
+}
+.model-gallery-stage .model-viewer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.model-gallery-stage .model-viewer model-viewer,
+.model-gallery-stage .model-viewer-loading {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+  height: auto;
+}
+.model-gallery-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+}
+.model-gallery-caption {
+  padding: 0;
+  text-align: center;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.85rem;
+}
+.model-gallery-controls button,
+.model-gallery-picker button {
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid #0005d0;
+  background: transparent;
+  color: #0005d0;
+  font: inherit;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.model-gallery-controls button:hover,
+.model-gallery-picker button:hover,
+.model-gallery-picker button.is-active {
+  background-color: #0005d0;
+  color: white;
+}
+.model-gallery-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0 1rem 1rem;
+  list-style: none;
+}
+.model-gallery-picker button {
+  min-width: 2.25rem;
+  padding: 0.3rem 0.5rem;
+}
+html.model-gallery-open {
+  overflow: hidden;
 }
 
 /* the piece itself, full screen, above the nav */

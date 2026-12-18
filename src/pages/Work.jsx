@@ -19,7 +19,7 @@ export default function Work() {
           / web developer / n more!
         </h2>
         <p>
-          web dev, design, creative code, digital fabrication, fashion design, n
+          Web dev, design, creative code, digital fabrication, fashion design, n
           more!
         </p>
         <ul className="work-tabs">

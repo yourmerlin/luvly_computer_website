@@ -1,18 +1,110 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import asset from "../asset.js";
-import PopupWindow, { Media, altFor } from "./PopupWindow.jsx";
+import PopupWindow, { Media, altFor, mediaSrc } from "./PopupWindow.jsx";
 import { readSection } from "./ProjectDetail.jsx";
+import { isModel } from "./ModelViewer.jsx";
 import { projectPath, saveListScroll } from "../projectPath.js";
+
+const SLIDE_MS = 5500; // time between slides on a home card (includes the 3s slide)
+
+// one picture or video on a card (videos play on their own like gifs,
+// muted so browsers allow autoplay)
+function CardMedia({ path }) {
+  return /\.(webm|mp4)$/i.test(path) ? (
+    <video
+      src={mediaSrc(path)}
+      aria-label={altFor(path)}
+      autoPlay
+      muted
+      loop
+      playsInline
+    />
+  ) : (
+    <img src={mediaSrc(path)} alt={altFor(path)} />
+  );
+}
+
+// home cards: the main piece first, the reflection pieces lined up to its
+// right. while `playing` (the card is hovered or focused) the row slides
+// along one piece at a time, and slides back to the start when it stops.
+// no buttons, since the whole card is a link to the project page.
+function CardCarousel({ items, playing }) {
+  const boxRef = useRef(null);
+  const trackRef = useRef(null);
+  const [current, setCurrent] = useState(0);
+  const [offset, setOffset] = useState(0);
+
+  useEffect(() => {
+    if (!playing) {
+      setCurrent(0);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(
+      () => setCurrent((i) => (i + 1) % items.length),
+      SLIDE_MS,
+    );
+    return () => clearInterval(timer);
+  }, [items.length, playing]);
+
+  // slide so the current piece sits at the left edge, but never past the
+  // point where the last piece lines up with the right edge
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const track = trackRef.current;
+    const slide = track?.children[current];
+    if (!box || !slide) return;
+    const end = Math.max(0, track.scrollWidth - box.clientWidth);
+    setOffset(Math.min(slide.offsetLeft, end));
+  }, [current]);
+
+  return (
+    <div className="card-carousel" ref={boxRef}>
+      <div
+        className="card-carousel-track"
+        ref={trackRef}
+        style={{ transform: `translateX(${-offset}px)` }}
+      >
+        {items.map((path) => (
+          <CardMedia key={path} path={path} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // detailed: the card links to the project's own page (<base>/<slug>, e.g.
 // /work/computers-json). otherwise clicking it opens a small pop-up.
-export default function ProjectCard({ project, detailed = false, base = "/work" }) {
+// compact: just the picture, title and tools (the home page), no description
+export default function ProjectCard({
+  project,
+  detailed = false,
+  compact = false,
+  base = "/work",
+}) {
   // the card shows "thumbnail" if there is one (needed when "media" is a 3D
   // model, which can't be a card picture), otherwise "media"
   const cardMedia = project.thumbnail || project.media;
-  const isVideo = /\.(webm|mp4)$/i.test(cardMedia);
+  // compact (home) cards: the main piece, then the reflection pieces
+  const slides = compact
+    ? [
+        ...new Set([
+          cardMedia,
+          ...readSection(project.reflection, "reflection").media,
+        ]),
+      ].filter((path) => path && !isModel(path))
+    : [];
   const [open, setOpen] = useState(false);
+  // the carousel slides while the card is hovered or focused. phones can't
+  // hover, so there it just plays
+  const [hovered, setHovered] = useState(false);
+  const [canHover] = useState(() => window.matchMedia("(hover: hover)").matches);
+  const hoverProps = {
+    onMouseEnter: () => setHovered(true),
+    onMouseLeave: () => setHovered(false),
+    onFocus: () => setHovered(true),
+    onBlur: () => setHovered(false),
+  };
 
   // the description can be a string, a list of paragraphs, or
   // { description_text, description_media } in the json
@@ -29,22 +121,16 @@ export default function ProjectCard({ project, detailed = false, base = "/work" 
   const cardContents = (
     <>
         {/* media is optional: projects without an image yet just skip it */}
-        {cardMedia && (
+        {slides.length > 1 ? (
           <div className="project-card-media">
-            {isVideo ? (
-              // plays on its own like a gif (muted so browsers allow autoplay)
-              <video
-                src={asset(cardMedia)}
-                aria-label={altFor(cardMedia)}
-                autoPlay
-                muted
-                loop
-                playsInline
-              />
-            ) : (
-              <img src={asset(cardMedia)} alt={altFor(cardMedia)} />
-            )}
+            <CardCarousel items={slides} playing={hovered || !canHover} />
           </div>
+        ) : (
+          cardMedia && (
+            <div className="project-card-media">
+              <CardMedia path={cardMedia} />
+            </div>
+          )
         )}
 
         <div className="project-card-text">
@@ -62,7 +148,7 @@ export default function ProjectCard({ project, detailed = false, base = "/work" 
           )}
           {/* only the first few lines show here; the full write-up is on
               the project's page (or in the pop-up) */}
-          {paragraphs.length > 0 && (
+          {!compact && paragraphs.length > 0 && (
             <p className="project-card-description">{paragraphs.join(" ")}</p>
           )}
         </div>
@@ -74,10 +160,11 @@ export default function ProjectCard({ project, detailed = false, base = "/work" 
   if (detailed) {
     return (
       <Link
-        className="project-card"
+        className={compact ? "project-card project-card-compact" : "project-card"}
         to={projectPath(project, base)}
         aria-label={`open ${project.title}`}
         onClick={saveListScroll}
+        {...hoverProps}
       >
         {cardContents}
       </Link>

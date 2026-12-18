@@ -14,7 +14,7 @@ const LINKS = [
   { label: "linkedin", href: "https://www.linkedin.com/in/senrique/" },
   {
     label: "resume",
-    href: asset("merlinEnriquez_Resume_2027.pdf"),
+    href: asset("docs/resume.pdf"),
   },
   { label: "github", href: "https://github.com/yourmerlin" },
   { label: "instagram", href: "https://www.instagram.com/luvlycomputer/" },
@@ -126,7 +126,7 @@ export default function About() {
           >
             <img
               className="headshot-photo"
-              src={asset("me_wizard_profile.jpg")}
+              src={asset("main_imgs/me_wizard_profile.jpg")}
               alt="merlin smiling in a blue velvet wizard hat and cape covered in gold stars and moons, with a pearl necklace"
               width="800"
               height="800"
@@ -196,7 +196,6 @@ export default function About() {
           </p>
           <br />
 
-          {/* <p>&gt; always open to chat ❤</p> */}
           <ul>
             {LINKS.map((link) => (
               <li key={link.label}>

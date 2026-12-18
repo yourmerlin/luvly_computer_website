@@ -6,11 +6,7 @@ import AsciiProfile from "../components/AsciiProfile.jsx";
 import TypeText from "../components/TypeText.jsx";
 import projects from "../data/work.json";
 
-const TABS = ["all", "artsy", "techy", "design"];
 
-// the cards wait for the tagline to finish typing, then fade in, but only
-// the first time Home shows in a visit. coming back to it (e.g. the back
-// button from a project) shows them right away.
 let introPlayed = false;
 
 export default function Home() {
@@ -74,7 +70,7 @@ export default function Home() {
             key={project.title}
             style={{ "--i": Math.min(i, 8) }}
           >
-            <ProjectCard project={project} detailed />
+            <ProjectCard project={project} detailed compact />
           </div>
         ))}
       </main>

@@ -6,7 +6,7 @@ import ModelViewer, { isModel } from "./ModelViewer.jsx";
 import altText from "../data/alt.json";
 
 export const isVideo = (path) => /\.(webm|mp4)$/i.test(path);
-// some folder names have spaces ("digital art"), so encode them for the url
+// encode the path for the url, in case a file name has spaces
 export const mediaSrc = (path) => asset(encodeURI(path));
 
 // what screen readers say for a piece: written descriptions live in

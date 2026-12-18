@@ -209,7 +209,7 @@ export default function AsciiProfile({ active = true }) {
     }
 
     const img = new Image();
-    img.src = asset("me_wizard_profile.jpg");
+    img.src = asset("main_imgs/me_wizard_profile.jpg");
     Promise.all([img.decode(), document.fonts?.ready]).then(() => {
       if (cancelled) return;
       grid = sampleImage(img);

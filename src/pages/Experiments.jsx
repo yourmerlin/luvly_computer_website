@@ -10,8 +10,8 @@ export default function Experiments() {
         <div className="work-intro-text">
           <h2>my mad experiments</h2>
           <p>
-            {">"} testing out new technical mediums, documenting trials +
-            errors. some projects are kinda failures and flops
+            {">"} Testing out new technical mediums, documenting trials +
+            errors. Some projects are kinda failures and flops.
           </p>
         </div>
       </section>

@@ -4,6 +4,7 @@
     "media": "work_imgs/luvcomputer_imgs/merlin/low.glb",
     "thumbnail": "work_imgs/luvcomputer_imgs/computerarchive.gif",
     "links": "iluvmy.computer",
+    "github": "https://github.com/yourmerlin/computer_archive",
     "timeline": "2 weeks(October 2026)",
     "tools": [
       "web dev",
@@ -51,6 +52,7 @@
     "title": "preserve.wardrobe",
     "media": "work_imgs/preserve_wardrobe/node_connections.gif",
     "links": "",
+    "github": "",
     "timeline": "1.5 Months (Apr-May 2026)",
     "tools": ["web dev", "react.js", "python", "ui/ux", "vite", "webGL"],
     "description": {
@@ -110,8 +112,75 @@
   },
   {
     "title": "then i <br/>",
-    "media": "work_imgs/then_i_break/full_game.webp",
-    "links": ["https://github.com/yourmerlin/glitchbending_sensory"],
+    "media": "work_imgs/then_i_break/reflection_imgs/thenibreak_live.gif",
+    "models": {
+      "label": "click to see 3D models!",
+      "title": "3D models from the data visualization",
+      "items": [
+        {
+          "path": "work_imgs/then_i_break/models/hour_01.glb",
+          "name": "Hour 1",
+          "caption": "· 13:06 · avg 106.6 BPM · glitch 5%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_02.glb",
+          "name": "Hour 2",
+          "caption": "· 14:06 · avg 110.4 BPM · glitch 10%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_03.glb",
+          "name": "Hour 3",
+          "caption": "· 15:06 · avg 120.2 BPM · glitch 15%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_04.glb",
+          "name": "Hour 4",
+          "caption": "· 16:06 · avg 122.2 BPM · glitch 20%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_05.glb",
+          "name": "Hour 5",
+          "caption": "· 17:06 · avg 106.6 BPM · glitch 25%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_06.glb",
+          "name": "Hour 6",
+          "caption": "· 18:06 · avg 113.4 BPM · glitch 30%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_07.glb",
+          "name": "Hour 7",
+          "caption": "· 19:06 · avg 128 BPM · glitch 35%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_08.glb",
+          "name": "Hour 8",
+          "caption": "· 20:06 · avg 108.7 BPM · glitch 40%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_09.glb",
+          "name": "Hour 9",
+          "caption": "· 21:06 · avg 101.6 BPM · glitch 45%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_10.glb",
+          "name": "Hour 10",
+          "caption": "· 22:06 · avg 106 BPM · glitch 50%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_11.glb",
+          "name": "Hour 11",
+          "caption": "· 23:06 · avg 105.7 BPM · glitch 55%"
+        },
+        {
+          "path": "work_imgs/then_i_break/models/hour_12.glb",
+          "name": "Hour 12",
+          "caption": "· 00:06 · avg 108.1 BPM · glitch 57.5%"
+        }
+      ]
+    },
+    "links": "",
+    "github": "https://github.com/yourmerlin/Glitchbending_OBJs",
     "timeline": "1.5 Months (Nov 2026-Current)",
     "tools": [
       "openGL",
@@ -124,32 +193,57 @@
     ],
     "description": {
       "description_text": [
-        "an interactive installation and data visualization about stress and burnout. my live heart rate destroys a 3D scan of my body apart in real time. the higher my pulse, the more i come undone ~ glitching, fracturing, breaking down like corrupted data. this is how burnout feels: constantly overwhelmed, barely holding together, betting i'll make it one more time."
+        "An interactive installation and data visualization about stress and burnout. My live heart rate tears a 3D scan of my body apart in real time. The higher my pulse, the more I come undone ~ glitching, fracturing, breaking down like corrupted data. This is how burnout feels: constantly overwhelmed, barely holding together, betting I'll make it one more time."
       ],
       "description_media": [
-        "work_imgs/then_i_break/full_game.webp",
+        "work_imgs/then_i_break/reflection_imgs/full_game.webp",
         "work_imgs/then_i_break/game_2.png"
       ]
     },
     "interactive": {
       "title": "data visualization",
       "text": [
-        "the installation runs on a live heartbeat, but the visualization lets you look back through a whole day of mine. each box is one hour of my heart rate. pick an hour and press start to inspect it: spin the 3D scan from that hour and drag along the bpm graph to move through it."
+        "The installation runs on a live heartbeat, but the visualization lets you look back through a whole day of mine. Each box is one hour of my heart rate. Pick an hour and press start to inspect it: spin the 3D scan from that hour and drag along the BPM graph to move through it.",
+        "A session is 12 hours. Every 30 minutes the program checks my average BPM: over 80 and the body glitches a little more (+2.5%). It never heals during a session, so the damage piles up hour after hour. Each hour's average also picks which body gets used: under 100 BPM is the normal scan, 100–110 the second, 110+ the third.",
+        "Behind it, a C++ program replays my exported .csv and runs through a whole day in a few seconds. It averages the BPM for every pass and every hour, runs the glitch-bending pipeline, and saves each hour's body as an .obj with a screenshot. A Python script then copies each hour's model and BPM into this site."
       ],
       "src": "work_imgs/then_i_break/theni_visualization/index.html",
       "label": "click to view + interact"
     },
     "context": {
-      "context_text": "",
+      "context_text": [
+        "How it works: I wear an Apple Watch that sends my heart rate to Pulsoid, which streams my BPM live and keeps a history I can export as a .csv. So the piece can react to me in the moment and also look back over a longer stretch of time.",
+        "Live: you pick a character (a 3D scan of my body) and it reads my heart rate as it happens. While my BPM is above 90, the body keeps glitching, going from clean to fully broken in about 4 minutes. When my heart rate drops back to 90 or below, the glitching stops but doesn't undo itself. The damage stays until it's reset."
+      ],
       "context_media": []
     },
     "process": {
-      "process_text": "",
-      "process_media": []
+      "process_text": [
+        "I started by researching OBJ files, one of the most readable 3D formats: each row is just a point in space. My first attempt was in Processing (Java) for its 3D libraries, but I was only rewriting strings in a text file, not really controlling the vertices and faces, and I couldn't re-render fast enough to keep up in real time.",
+        "So I taught myself C++ and dove into computer graphics and memory management. Compiling ahead of time made re-rendering these large models fast, and gave me full control over how the vertices and faces distort. Geometry and fragment shaders split the work into layers, which meant learning a lot of matrices, linear algebra and geometry. These models are really just a lot of math the computer interprets.",
+        "The biggest lesson was the cost of interpreted vs compiled languages. Interpreted languages are easier to read and write, but you give up control over memory. C++ is harder to reason about, but because it's compiled beforehand instead of translated while it runs, it's much faster."
+      ],
+      "process_media": [
+        "work_imgs/then_i_break/process_imgs/process1.gif",
+        "work_imgs/then_i_break/process_imgs/process2.gif",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261201_144853_447.jpg",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261201_174639_181.jpg",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261203_120742_394.jpg",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261203_123617_210.jpg",
+        "work_imgs/then_i_break/process_imgs/process3.gif"
+      ]
     },
     "reflection": {
-      "reflection_text": "",
-      "reflection_media": []
+      "reflection_text": [
+        "Why the effort? I had a vision of what burnout actually feels like, and Processing couldn't get me there. Re-rendering the model took at least a minute. If the whole point is my live heartbeat controlling the body, even updating every 5 seconds didn't do the idea justice. You need to watch the breakdown happen in real time, and see that its effects are everlasting."
+      ],
+      "reflection_media": [
+        "work_imgs/then_i_break/reflection_imgs/thenibreak_live2.gif",
+        "work_imgs/then_i_break/reflection_imgs/live_screen3.jpg",
+        "work_imgs/then_i_break/reflection_imgs/live_screen2.png",
+        "work_imgs/then_i_break/data-visualization.png",
+        "work_imgs/then_i_break/data-visualization2.png"
+      ]
     }
   },
 
@@ -157,6 +251,7 @@
     "title": "please, verify your identity",
     "media": "work_imgs/please_verify.gif",
     "links": "",
+    "github": "",
     "timeline": "2 Weeks (July 2026)",
     "tools": [
       "computer vision",
@@ -166,7 +261,7 @@
       "figma",
       "ui/ux"
     ],
-    "description": "please, verify your identity is an interactive installation that performs consent theater. its “no” button flees your cursor until only “yes” remains, and the face you surrender is shredded byte by byte into colored noise that facial recognition can’t read. the piece mimics the rituals of digital trust (accept, scan, encrypt) to show how interfaces manufacture compliance, and asks what happens when the machine becomes the being and we become the interface.",
+    "description": "Please, verify your identity is an interactive installation that performs consent theater. Its “no” button flees your cursor until only “yes” remains, and the face you surrender is shredded byte by byte into colored noise that facial recognition can’t read. The piece mimics the rituals of digital trust (accept, scan, encrypt) to show how interfaces manufacture compliance, and asks what happens when the machine becomes the being and we become the interface.",
     "context": {
       "context_text": "",
       "context_media": []
@@ -189,68 +284,6 @@
         "work_imgs/please_verify/galleryClicked_pleaseverify.gif",
         "work_imgs/please_verify/pleaseverifyuridentity.webm"
       ]
-    }
-  },
-  {
-    "title": "real american",
-    "media": "work_imgs/real_american.webp",
-    "links": "",
-    "timeline": "2 Months (Feb-May 2025)",
-    "tools": ["digital fabrication", "CAD", "laser-cutting"],
-    "description": "A life-size invisible green card, symbolizing legal residency while still labeling its holder a “Resident Alien.” This term dehumanizes immigrants and reinforces the idea that they will never be seen as “true Americans.” Anyone can walk into the frame to reflect on, empathize with, and humanize immigrants in the US.",
-    "context": {
-      "context_text": "",
-      "context_media": []
-    },
-    "process": {
-      "process_text": "",
-      "process_media": []
-    },
-    "reflection": {
-      "reflection_text": "",
-      "reflection_media": []
-    }
-  },
-  {
-    "title": "reminiscence",
-    "media": "work_imgs/reminiscence.webp",
-    "links": "",
-    "timeline": "2 Months (Oct-Nov 2024)",
-    "tools": ["digital fabrication", "soft sculpture", "installation"],
-    "description": "A reinterpretation of sentimental childhood items that were lost, based on three individual interviews. These recollections tell a story of objects used to communicate the intangible: memories and feelings.",
-    "context": {
-      "context_text": "",
-      "context_media": []
-    },
-    "process": {
-      "process_text": "",
-      "process_media": []
-    },
-    "reflection": {
-      "reflection_text": "",
-      "reflection_media": []
-    }
-  },
-  {
-    "title": "dreamscape",
-    "media": "work_imgs/dreamscape.webp",
-    "links": "",
-    "timeline": "6 Months (Sept 2025-March 2026)",
-    "tools": ["fashion", "soft sculpture", "design"],
-    "description": [
-      "A love letter to growing up as a neurodivergent girl, told through the language of lolita fashion—a J-fashion subculture defined by anti-consumerism, feminism, and radical self-expression."
-    ],
-    "context": {
-      "context_text": "",
-      "context_media": []
-    },
-    "process": {
-      "process_text": "",
-      "process_media": []
-    },
-    "reflection": {
-      "reflection_text": "",
-      "reflection_media": []
     }
   }
 ]

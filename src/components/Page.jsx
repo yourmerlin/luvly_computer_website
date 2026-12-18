@@ -28,7 +28,7 @@ export default function Page({
       {cloud && (
         <div
           className="cloud-bg"
-          style={{ backgroundImage: `url(${asset("pixelcloud.png")})` }}
+          style={{ backgroundImage: `url(${asset("main_imgs/pixelcloud.png")})` }}
         />
       )}
       <Nav themeToggle={themeToggle} />
