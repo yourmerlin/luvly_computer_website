@@ -54,20 +54,4 @@ public/         served as-is; paths in the json are relative to here
   experiments_imgs/
 ```
 
-## adding or editing a project
 
-- add an entry to `src/data/work.json` (or `research.json`), put its media in
-  a folder under `public/work_imgs/`, and give each image alt text in `alt.json`
-- `media` is the big piece on top (an image, gif, video or `.glb` model);
-  `thumbnail` is used on the card instead when `media` is a 3D model
-- `description`, `context`, `process`, `reflection` each take text and media
-  (`{ "process_text": [...], "process_media": [...] }`), or `process_steps`
-  where each paragraph has its own pieces
-- the home card shows `media` first, then the `reflection_media` beside it
-- `links` (live site) and `github` (code): leave either as `""` and its button
-  just doesn't show
-- `models`: a list of `.glb` files that makes the top picture open a 3D model
-  gallery (see then i <br/>)
-- `interactive`: a built site in `public/` shown as a live preview (see the
-  data visualization in then i <br/>)
-- new file and folder names: lowercase with underscores, no spaces
