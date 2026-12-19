@@ -25,6 +25,38 @@ html {
      white cards on blue (dark), blue cards on white (light) */
   --card-bg: white;
   --card-text: #0005d0;
+  /* the site's motion: a spring, like apple's interfaces. it moves fast
+     right away, then settles softly (a 0.5% overshoot). worked out from a
+     spring with a 0.35s response and 0.86 damping, written as points for
+     css linear(). use it as: transition: transform var(--spring-time) var(--spring) */
+  --spring: linear(
+    0,
+    0.046,
+    0.151,
+    0.282,
+    0.415,
+    0.54,
+    0.648,
+    0.739,
+    0.812,
+    0.869,
+    0.912,
+    0.943,
+    0.966,
+    0.982,
+    0.992,
+    0.998,
+    1.002,
+    1.004,
+    1.005,
+    1.005,
+    1.005,
+    1.004,
+    1.003,
+    1.003,
+    1
+  );
+  --spring-time: 0.45s;
   background-color: var(--bg-color);
   color: var(--text-color);
   cursor: none;

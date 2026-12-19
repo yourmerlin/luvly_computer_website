@@ -48,7 +48,7 @@ nav.tabs-nav {
   );
   /* the tabs behind sit a little low, and lift when hovered */
   transform: translateY(5px);
-  transition: transform 0.2s ease;
+  transition: transform var(--spring-time) var(--spring);
 }
 .tab:hover,
 .tab:focus-visible {

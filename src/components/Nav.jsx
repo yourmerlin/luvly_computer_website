@@ -7,7 +7,7 @@ import ScrambleLink from "./ScrambleLink.jsx";
 const TABS = [
   {
     to: "/",
-    label: "𐙚",
+    label: "⌂",
     name: "home",
     match: (path) => path === "/" || path.startsWith("/work"),
   },
