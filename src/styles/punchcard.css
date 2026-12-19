@@ -1,0 +1,264 @@
+/*  webcam punch card page (PunchCard.jsx, drawing in punchcard.js)  */
+.punch-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0.5rem 1rem;
+  color: var(--text-color);
+}
+.punch-header h2 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+.punch-header p {
+  max-width: 40rem;
+  margin: 0.75rem 0 1.5rem;
+  line-height: 1.6;
+}
+
+/* the card: the canvas cuts out its own corner + holes, so the page shows
+   through them. drop-shadow follows that shape */
+.punch-figure {
+  margin: 0;
+}
+.punch-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(10px 20px 10px rgba(0, 0, 0, 0.244));
+}
+/* the camera feed: hidden, but not display:none (safari stops updating
+   a video that isn't displayed) */
+.punch-video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* start camera / punch it / download, then the settings */
+.punch-controls,
+.punch-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  font-family: "Roboto Mono", monospace;
+}
+.punch-main-button,
+.punch-file {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform var(--spring-time) var(--spring);
+}
+.punch-main-button:hover,
+.punch-main-button:focus-visible,
+.punch-file:hover,
+.punch-file:focus-within {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+.punch-main-button:active {
+  transform: scale(0.97);
+}
+.punch-main-button:disabled {
+  opacity: 0.6;
+}
+/* the photo picker is a label styled like a button (the real input hides) */
+.punch-file {
+  position: relative;
+}
+.punch-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+/* the settings: a label on the left, its control on the right */
+.punch-settings {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.9rem 1.5rem;
+  align-items: center;
+  max-width: 44rem;
+  font-size: 0.9rem;
+}
+.punch-setting {
+  display: contents; /* its two parts sit in the grid's two columns */
+}
+.punch-setting > div,
+.punch-setting > input {
+  justify-self: start;
+}
+/* sliders: an outlined box that fills up to the value, with a thin line
+   to drag that pokes out a little above and below the box. the input
+   itself is invisible and as tall as the line, the box is its track (so
+   the line isn't cut off). --fill is set in PunchCard.jsx. (the browser's
+   own slider parts have different names in chrome/safari and firefox, so
+   each gets its own rule: one rule naming both would be thrown out) */
+.punch-slider {
+  --box: 1.6rem; /* the box's height */
+  --poke: 7px; /* how far the line goes past the box, top and bottom */
+  --line: 3px; /* the line's thickness */
+  -webkit-appearance: none;
+  appearance: none;
+  width: min(18rem, 100%);
+  height: calc(var(--box) + var(--poke) * 2);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+.punch-slider::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: var(--box);
+  border: 2px solid var(--text-color);
+  /* filled up to the line (the line only travels the box's inside width) */
+  background: linear-gradient(var(--text-color), var(--text-color)) no-repeat
+    left / calc(var(--fill, 0.5) * (100% - var(--line)) + var(--line) / 2) 100%;
+}
+.punch-slider::-moz-range-track {
+  box-sizing: border-box;
+  height: var(--box);
+  border: 2px solid var(--text-color);
+  background: linear-gradient(var(--text-color), var(--text-color)) no-repeat
+    left / calc(var(--fill, 0.5) * (100% - var(--line)) + var(--line) / 2) 100%;
+}
+.punch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--line);
+  height: calc(var(--box) + var(--poke) * 2);
+  /* centered on the box (it starts at the top of the box's inside) */
+  margin-top: calc(-2px - var(--poke));
+  border: none;
+  background-color: var(--text-color);
+  transition: transform var(--spring-time) var(--spring);
+}
+.punch-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--line);
+  height: calc(var(--box) + var(--poke) * 2);
+  border: none;
+  border-radius: 0;
+  background-color: var(--text-color);
+  transition: transform var(--spring-time) var(--spring);
+}
+/* grabbing it: the line gets a little thicker */
+.punch-slider:active::-webkit-slider-thumb {
+  transform: scaleX(1.8);
+}
+.punch-slider:active::-moz-range-thumb {
+  transform: scaleX(1.8);
+}
+.punch-slider:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+.punch-settings input {
+  accent-color: var(--text-color);
+}
+.punch-setting input[type="text"] {
+  width: min(18rem, 100%);
+  padding: 0.35rem 0.5rem;
+  border: 2px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+}
+.punch-setting input[type="text"]::placeholder {
+  color: var(--text-color);
+  opacity: 0.5;
+}
+/* the checkbox row spans both columns */
+.punch-check {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* a row of buttons where one is picked */
+.punch-choice {
+  display: flex;
+  flex-wrap: wrap;
+}
+.punch-choice button {
+  padding: 0.3rem 0.75rem;
+  border: 2px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.punch-choice button + button {
+  border-left: none;
+}
+.punch-choice button:hover,
+.punch-choice button[aria-pressed="true"] {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+.punch-color {
+  grid-column: 2;
+  width: 3rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--text-color);
+  background: transparent;
+}
+.punch-learn {
+  margin-top: 0.5rem;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.85rem;
+}
+.punch-learn a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.punch-status {
+  margin-top: 1.25rem;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .punch-main-button,
+  .punch-file {
+    transition: none;
+  }
+  .punch-slider::-webkit-slider-thumb {
+    transition: none;
+  }
+  .punch-slider::-moz-range-thumb {
+    transition: none;
+  }
+}
+
+/*  ---------- mobile / touch screens ----------  */
+@media (max-width: 700px) {
+  .punch-main {
+    padding: 1rem 0;
+  }
+  .punch-controls {
+    gap: 0.75rem;
+  }
+  /* settings stack: label above its control */
+  .punch-settings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .punch-setting > span {
+    margin-top: 0.6rem;
+  }
+  .punch-color {
+    grid-column: 1;
+  }
+}

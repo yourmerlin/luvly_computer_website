@@ -62,7 +62,8 @@ export function Media({ path, zoomed = false }) {
 // given. a group of one gets no arrows.
 // returns { zoom, isZoomed, zoomLayer }: put zoomLayer somewhere in the tree.
 // page: true covers the whole screen (on a page) instead of just a pop-up.
-export function useZoom(items = [], { page = false } = {}) {
+// blur: true shows the page behind blurred instead of dimmed.
+export function useZoom(items = [], { page = false, blur = false } = {}) {
   const [zoomed, setZoomed] = useState(null); // index into group, or null
   const [group, setGroup] = useState(items); // the pieces the arrows flip through
   const source = useRef(null); // what was clicked to open it
@@ -99,7 +100,13 @@ export function useZoom(items = [], { page = false } = {}) {
     zoomed === null ? null : (
       <div
         ref={layerRef}
-        className={page ? "play-zoom play-zoom-page" : "play-zoom"}
+        className={[
+          "play-zoom",
+          page && "play-zoom-page",
+          blur && "play-zoom-blur",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         onClick={() => setZoomed(null)}
       >
         {hasArrows && (

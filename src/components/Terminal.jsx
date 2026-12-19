@@ -15,7 +15,7 @@ const HOME = "~";
 const dirName = (name) => name.replace(/\s+/g, "_"); // "creative tech" -> creative_tech
 const fileName = (path) => path.split("/").pop();
 
-// what's in each folder: { name, dir?, open?: { project | folder } }
+// what's in each folder: { name, dir?, folder?, open?: { to | piece } }
 function buildTree(folders) {
   const projectFiles = (list, base) =>
     list.map((p) => ({
@@ -28,6 +28,13 @@ function buildTree(folders) {
     [HOME]: [
       { name: "work", dir: true },
       { name: "research", dir: true },
+      // the webcam punch card page
+      {
+        name: "punchcard.exe",
+        title: "webcam punch card",
+        tags: ["webcam", "punch card", "download"],
+        open: { to: "/play/punchcard" },
+      },
       ...folders.map((f) => ({ name: dirName(f.name), dir: true, folder: f })),
     ],
     work: projectFiles(work, "/work"),
@@ -36,7 +43,8 @@ function buildTree(folders) {
   folders.forEach((f) => {
     tree[dirName(f.name)] = f.media.map((path) => ({
       name: fileName(path),
-      open: { folder: f },
+      // opens just this piece (big), not its whole folder
+      open: { piece: path },
     }));
   });
   return tree;
@@ -52,7 +60,12 @@ const HELP = [
   "regular          switch to regular mode (the folders)",
 ];
 
-export default function Terminal({ folders, onOpenFolder, onExit }) {
+export default function Terminal({
+  folders,
+  onOpenFolder,
+  onOpenPiece,
+  onExit,
+}) {
   const navigate = useNavigate();
   const [tree] = useState(() => buildTree(folders));
   const [cwd, setCwd] = useState(HOME);
@@ -99,7 +112,7 @@ export default function Terminal({ folders, onOpenFolder, onExit }) {
     })),
   });
 
-  const openEntry = (entry, dir) => {
+  const openEntry = (entry) => {
     if (entry.dir) {
       if (entry.folder) {
         onOpenFolder(entry.folder);
@@ -111,9 +124,9 @@ export default function Terminal({ folders, onOpenFolder, onExit }) {
       setTimeout(() => navigate(entry.open.to), 350);
       return [{ text: `opening ${entry.title} ...` }];
     }
-    if (entry.open?.folder) {
-      onOpenFolder(entry.open.folder);
-      return [{ text: `opening ${dir}/ ...` }];
+    if (entry.open?.piece) {
+      onOpenPiece(entry.open.piece);
+      return [{ text: `opening ${entry.name} ...` }];
     }
     return [{ text: `can't open ${entry.name}` }];
   };
@@ -141,7 +154,7 @@ export default function Terminal({ folders, onOpenFolder, onExit }) {
         if (!arg) return { out: [{ text: "open what? try: ls" }] };
         const found = findEntry(arg, dir);
         if (!found) return { out: [{ text: `open: nothing called ${arg}` }] };
-        return { out: openEntry(found.entry, found.dir) };
+        return { out: openEntry(found.entry) };
       }
       case "find": {
         if (!arg) return { out: [{ text: "find what? e.g. find webgl" }] };

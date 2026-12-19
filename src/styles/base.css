@@ -6,6 +6,27 @@ p {
   font-family: "Inter", sans-serif;
 }
 
+/* wrapping, for the whole site (one rule here instead of one per file):
+   body text avoids a lonely last word or a ragged right edge ("pretty"),
+   headings split into even lines ("balance"). browsers without it just
+   wrap normally */
+p,
+li,
+dd,
+blockquote,
+figcaption,
+label {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
 /* short labels that happen to be <p>s stay monospace: statuses like
    [in-progress], the timeline in a project's title row, small notes */
 p.status,
@@ -18,6 +39,9 @@ html * {
   box-sizing: border-box;
 }
 html {
+  /* lets height animate to and from "auto" (the drawer's open files).
+     browsers without it just jump */
+  interpolate-size: allow-keywords;
   font-family: "Roboto Mono", monospace;
   --bg-color: #0005d0;
   --text-color: white;

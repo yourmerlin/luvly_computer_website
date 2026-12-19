@@ -17,18 +17,23 @@
   gap: 2rem;
   padding: 2rem 0.5rem 0.5rem;
 }
+/* the intro text scales with its own column (cqi = 1% of the column's
+   width), between a smallest and largest size, so it fits any screen.
+   (% wouldn't work: on font-size it's a % of the parent's font size) */
 .work-intro-text {
+  container-type: inline-size;
+  width: 100%; /* container-type means it can't size to its text */
   flex: 1;
   min-width: 0;
   line-height: 1.5;
   text-align: left;
 }
 .work-intro-text h2 {
-  font-size: 3.5rem;
+  font-size: clamp(1.5rem, 8.5cqi, 3.5rem);
   padding: 0.5rem 0.5rem;
 }
 .work-intro-text h4 {
-  font-size: 1.75rem;
+  font-size: clamp(1rem, 4.5cqi, 1.75rem);
   padding: 0.5rem 0.5rem;
 }
 .ascii-profile {

@@ -35,6 +35,13 @@ button {
   z-index: 0;
   pointer-events: none;
   image-rendering: pixelated;
+  /* faint, so text on top stays readable */
+  opacity: 0.45;
+}
+/* pages with the dither: everything else sits above it */
+.play-page > :not(#ditherCanvas) {
+  position: relative;
+  z-index: 1;
 }
 .pixel-ripple {
   position: fixed;

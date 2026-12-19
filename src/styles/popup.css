@@ -160,6 +160,11 @@
   background-color: color-mix(in srgb, var(--bg-color) 85%, transparent);
   backdrop-filter: blur(2px);
 }
+/* play's terminal: the page stays in view behind, just blurred */
+.play-zoom.play-zoom-blur {
+  background-color: color-mix(in srgb, var(--bg-color) 20%, transparent);
+  backdrop-filter: blur(14px);
+}
 
 /*  ---------- mobile / touch screens ----------  */
 @media (max-width: 700px) {

@@ -5,19 +5,17 @@ import InterestsGraph from "../components/InterestsGraph.jsx";
 import TypeText from "../components/TypeText.jsx";
 import LivePortrait from "../components/LivePortrait.jsx";
 import CalloutStage from "../components/CalloutStage.jsx";
-import asset from "../asset.js";
+// importing the pdf makes the build include it and gives back its url
+import resumePdf from "../assets/merlinEnriquez_Resume_2027.pdf";
 
 const LINKS = [
   {
     label: "susanaecollege@gmail.com",
     href: "mailto:senrique@andrew.cmu.edu",
-    copy: "senrique@andrew.cmu.edu", // clicking copies this instead of opening mail
+    copy: "susanaecollege@gmail.com",
   },
   { label: "linkedin", href: "https://www.linkedin.com/in/senrique/" },
-  {
-    label: "resume",
-    href: asset("docs/resume.pdf"),
-  },
+  { label: "resume", href: resumePdf, newTab: true },
   { label: "github", href: "https://github.com/yourmerlin" },
   { label: "instagram", href: "https://www.instagram.com/luvlycomputer/" },
   { label: "substack", href: "https://substack.com/@iluvmycomputer" },
@@ -48,8 +46,6 @@ function CopyLink({ link }) {
   );
 }
 
-// a highlighted word in the bio: a marker highlight sweeps across it the
-// first time it scrolls into view (one after another, by `order`)
 function Keyword({ children, order = 0 }) {
   const ref = useRef(null);
   const [lit, setLit] = useState(false);
@@ -99,7 +95,15 @@ const NOTES = [
             {link.copy ? (
               <CopyLink link={link} />
             ) : (
-              <a href={link.href}>🡥 {link.label}</a>
+              <a
+                href={link.href}
+                {...(link.newTab && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+              >
+                🡥 {link.label}
+              </a>
             )}
           </li>
         ))}
@@ -165,6 +169,10 @@ export default function About() {
                 house in our school’s parking lot. I’m always finding ways to
                 get involved in my community and give back :-)
               </p>
+              {/* the webcam punch card page (pages/PunchCard.jsx) */}
+              <Link className="about-punch-link" to="/play/punchcard">
+                get your personalized punch card →
+              </Link>
             </div>
 
             {/* its own section with its own heading: the graph of what i'm

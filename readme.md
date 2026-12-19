@@ -41,7 +41,25 @@ npm run format   # tidies the formatting of every file (prettier)
 - **play**: asks "software mode or regular?" first.
   - software: a pretend terminal (`Terminal.jsx`): `ls`, `cd`, `open`,
     `find`, `help`... across `work/`, `research/` and the play folders
-  - regular: the folders (`play.json`), each opens a window of pieces
+  - regular: the folders (`play.json`) stacked like file folders
+    (`FileDrawer.jsx`), each a box with its name on a wide tab, numbered
+    in order, as wide as the nav with tabs the nav's size. hover, scroll
+    or ↑ ↓ flips through them: the current one lifts and glows pink.
+    click one and it opens right there, its box growing to fit its
+    pieces + connector lines (`FolderWeb.jsx`) and pushing the folders
+    below it down. click its tab again or press esc to close it
+  - background: `DitherBackground.jsx`, pixels that are born blurry,
+    sharpen, fade out and get deleted (max 700 alive, 30fps, paused when
+    the tab is hidden). born where a drifting cloud passes an 8x8 bayer
+    check, so together they read as a moving dither
+- **webcam punch card** (`/play/punchcard`, also `open punchcard.exe` in the
+  terminal): the camera or a photo turned into a 160 × 80-hole punch card.
+  settings: your name (printed on it), punch amount, zoom, bayer dither
+  size (none / 8 / 16 / 32 / 64), what fills the holes (see-through, a color,
+  or the picture's own pixels) and invert. downloads as an svg (the card is
+  one vector shape) or a png, with "made by @luvlycomputer" in the corner.
+  all in the browser, nothing uploaded. page in `pages/PunchCard.jsx`, the
+  drawing in `punchcard.js`
 - **motion**: hovers and presses use one spring curve, like apple's
   interfaces (`--spring` + `--spring-time` in `styles/base.css`).
   everything that moves checks "reduce motion" in the
@@ -60,6 +78,7 @@ src/
   theme.jsx     light / dark mode (remembered in localStorage)
   projectPath.js  a project's url, and keeping the list's scroll spot
   windowOpen.js   the mac-style "window opening" outline animation
+  punchcard.js    draws the webcam punch card (sampling, holes, printing)
   asset.js        turns a public/ path into a real url
   pages/        one file per page
     Home.jsx        intro (retyping roles) + the work cards
@@ -67,6 +86,7 @@ src/
     ProjectPage.jsx one project's own page (paper + ProjectDetail)
     About.jsx       the about card
     Play.jsx        the mode question, terminal or folders
+    PunchCard.jsx   the webcam punch card (/play/punchcard)
     Resources.jsx
   components/
     ProjectCard.jsx     the punch cards on home + research
@@ -78,6 +98,8 @@ src/
     InteractivePiece.jsx  a whole built site shown as a preview + full screen
     PopupWindow.jsx     pop-up windows, zooming in on a piece, alt text lookup
     Terminal.jsx        the play page's software mode
+    FileDrawer.jsx      the play page's regular mode (the drawer)
+    FolderWeb.jsx       a folder's pieces as a web with connector lines
     LivePortrait.jsx, CalloutStage.jsx, InterestsGraph.jsx   about page
     Nav, Footer, Page   every page's frame
     PageReveal          the first-load blur + "welcome to my {hello world}"
@@ -98,8 +120,8 @@ src/
     base.css          fonts, the two colors + card colors, typed text, tags
     effects.css       cursor, the page-load blur + welcome
     nav.css           the tabs + footer
-    about.css, home.css, play.css            one per page (play.css has
-                                             the terminal too)
+    about.css, home.css, play.css,           one per page (play.css has
+    punchcard.css                            the terminal too)
     project-card.css  the punch cards (+ their small pop-up)
     popup.css         pop-up windows + the zoomed view
     project-page.css  a project's own page, the paper + folded corner
@@ -117,3 +139,4 @@ public/         served as-is; paths in the json are relative to here
   play_imgs/    one folder per play category (design, paintings, ...)
   experiments_imgs/
 
+```

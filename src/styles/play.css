@@ -173,45 +173,180 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .play-question-ask {
+  .play-question-ask,
+  .drawer-file {
     transition: none;
   }
 }
 
-.play-desktop {
-  position: relative;
-  height: 70vh;
-  min-height: 28rem;
-}
-.play-folder {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.375rem;
-  width: 8rem;
-  background: transparent;
-  border: none;
+/* regular mode: the folders stacked like file folders (FileDrawer.jsx,
+   the layout from folder_layout.svg). every folder is a full-width box
+   with a wide tab on its top-left. they stack straight down, each tab
+   sitting over the bottom of the folder behind it. click one and its box
+   grows to fit its pieces, pushing the folders below it down */
+.drawer {
+  --line: 2px solid var(--text-color); /* same weight as the nav */
+  --tab-h: 2.2rem; /* + its 2px line = as tall as a nav tab (37px) */
+  /* as wide as the nav line (cancels .play-main's side padding) */
+  margin: 1.5rem -0.5rem 0;
   color: var(--text-color);
   font-family: "Roboto Mono", monospace;
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform 0.2s;
 }
-.play-folder img {
-  width: 100%;
-  transition: filter 0.2s;
+.drawer-files {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--tab-h); /* room for the first tab */
 }
-.play-folder:hover {
-  transform: translateY(-4px) rotate(-3deg);
+.drawer-file {
+  /* filled like the nav tabs / cards: white with blue (swaps in light
+     mode). everything inside (tab, lines, pieces) reads these */
+  --bg-color: var(--card-bg);
+  --text-color: var(--card-text);
+  --line: 2px solid var(--text-color); /* re-set here, so it's blue too */
+  color: var(--text-color);
+  --file-h: 4.6rem; /* a closed folder's height */
+  --lift: 10px; /* how far the current one rises (whole pixels: no seams) */
+  position: relative;
+  height: var(--file-h);
+  margin-top: -2px; /* boxes share their outline */
+  padding: 2px; /* inside the outline drawn by ::before */
+  transition:
+    transform var(--spring-time) var(--spring),
+    height var(--spring-time) var(--spring),
+    margin var(--spring-time) var(--spring),
+    filter 0.25s ease-out;
+}
+/* the box itself, with stepped (pixel) corners like the nav tabs. it's
+   drawn on ::before so the clip-path only cuts the box: on the folder
+   it would also cut off the pink glow (filter) */
+.drawer-file::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: var(--line);
+  background-color: var(--bg-color);
+  clip-path: polygon(
+    0 4px,
+    4px 4px,
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px)
+  );
+}
+/* the current folder is pulled up a little (with the spring) */
+.drawer-file.is-active:not(.is-open) {
+  /* it rises, and grows by the same amount with the margin taking it
+     back, so its bottom stays put: no gap opens up behind it, and the
+     folders below don't move */
+  transform: translateY(calc(var(--lift) * -1));
+  height: calc(var(--file-h) + var(--lift));
+  margin-bottom: calc(var(--lift) * -1);
+}
+/* an open folder: grows to fit its pieces (see .drawer-body) */
+.drawer-file.is-open {
+  height: auto;
+}
+.drawer-file.is-open + .drawer-file {
+  margin-top: calc(var(--tab-h) + 0.75rem); /* room for the next tab */
+}
+.drawer-body {
+  display: flex;
+  animation: play-fade-in 0.3s 0.15s ease-out backwards;
+}
+/* the pieces inside an open folder are scattered + draggable
+   (FolderWeb.jsx keeps every piece inside). the box is as tall as its
+   rows of pieces need (--rows, from FolderWeb), so more pieces = a
+   bigger box */
+.drawer .play-web {
+  height: calc(var(--piece) * 1.35 * var(--rows, 1) + 2rem);
+  min-height: 37rem; /* every folder opens about as big as the others */
+  margin: 1.25rem;
+}
+/* the front folder (nothing in front of it) shows whole, like the front
+   of a real stack, instead of just a strip */
+.drawer-file:last-child {
+  --file-h: 30rem;
+}
+/* the front panel of a real file folder: a bit shorter than the back
+   panel (the one with the tab), so its top edge shows as a line a little
+   below the folder's top. it covers the rest of the folder */
+.drawer-front {
+  position: absolute;
+  inset: 0.9rem 0 0;
+  border-top: var(--line);
+  cursor: pointer;
 }
 
-/* drop-shadow (not box-shadow) so it follows the folder's shape */
-.play-folder:hover img {
-  filter: drop-shadow(6px 10px 6px rgba(0, 0, 0, 0.35));
+/* the tab: wide, on the top-left, joined to its folder (it covers the
+   folder's top line). it sits over the bottom of the folder behind */
+.drawer-tab {
+  position: absolute;
+  bottom: 100%;
+  left: 4.2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 46%;
+  /* overlaps the folder's top line by 3px (not just its 2px), so no
+     half-pixel seam shows where they join */
+  height: calc(var(--tab-h) + 3px);
+  margin-bottom: -3px;
+  padding: 0 1.4rem;
+  border: var(--line);
+  border-bottom: none;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  /* same stepped (pixel) top corners as the nav tabs */
+  clip-path: polygon(
+    0 4px,
+    4px 4px,
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% 100%,
+    0 100%
+  );
+  /* same type as the nav tabs */
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.play-folder:hover span {
+/* the folder you're on (pointer over it, or flipping with scroll / the
+   keys) and an open one glow pink. drop-shadow (not box-shadow) so the
+   glow follows the folder's shape, tab included */
+.drawer {
+  --glow: #ff0077;
+}
+.drawer-files:is(:hover, :focus-within) .drawer-file.is-active,
+.drawer-file.is-open {
+  filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 22px var(--glow))
+    drop-shadow(0 0 48px color-mix(in srgb, var(--glow) 70%, transparent));
+}
+.drawer-tab:focus-visible {
+  outline: none;
+}
+.drawer-tab:focus-visible .drawer-tab-name {
   text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.drawer-hint {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.7;
 }
 
 /* the web: thumbnails sit on the points, svg lines run between them */
@@ -241,32 +376,50 @@
   stroke-width: 1.5;
   animation: play-line-in 0.6s ease-out backwards;
 }
+/* a piece: the whole image (no border, nothing cropped), centered on
+   its spot and tilted a little. drag it to move it (FolderWeb.jsx).
+   scale is its own property so hover / drag / the pop-in don't fight
+   the transform */
 .play-piece {
   position: absolute;
   width: var(--piece);
   max-width: 40%;
   padding: 0;
-  background: var(--bg-color);
-  border: 1px solid var(--text-color);
-  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  cursor: grab;
+  touch-action: none; /* dragging on touch screens moves the piece */
+  user-select: none;
   animation: play-piece-in 0.35s ease-out backwards;
-  transition: transform 0.2s;
+  transition:
+    scale 0.2s,
+    filter 0.2s;
 }
 .play-piece img,
 .play-piece video {
   display: block;
   width: 100%;
-  max-height: calc(var(--piece) * 1.2);
-  object-fit: cover;
+  height: auto;
+  pointer-events: none; /* the button gets the drag, not the image */
+  -webkit-user-drag: none;
 }
 .play-piece:hover {
-  z-index: 1;
-  transform: translate(-50%, -50%) scale(1.08);
+  scale: 1.04;
+}
+.play-piece.is-dragging {
+  cursor: grabbing;
+  scale: 1.06;
+  filter: drop-shadow(8px 14px 10px rgba(0, 0, 0, 0.3));
+}
+.play-piece:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
 }
 @keyframes play-piece-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
+    scale: 0.6;
   }
 }
 @keyframes play-line-in {
@@ -295,9 +448,27 @@
   .terminal-prompt {
     white-space: normal;
   }
-  .play-folder {
-    width: 5rem;
-    font-size: 11px;
+  .drawer {
+    --tab-h: 1.7rem; /* the nav tabs are smaller on phones too (29px) */
+    margin-inline: 0; /* the nav has no side padding on phones */
+  }
+  .drawer-file {
+    --file-h: 3.6rem;
+  }
+  .drawer-file:last-child {
+    --file-h: 18rem;
+  }
+  .drawer .play-web {
+    min-height: 18rem;
+  }
+  .drawer-front {
+    inset: 0.6rem 0 0;
+  }
+
+  .drawer-tab {
+    width: 75%;
+    padding: 0 0.7rem;
+    font-size: 0.95rem;
   }
   .play-web {
     margin: 1rem;

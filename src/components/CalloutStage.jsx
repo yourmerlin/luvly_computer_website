@@ -24,6 +24,7 @@ export default function CalloutStage({ center, notes }) {
   const onPointerDown = (id) => (event) => {
     if (event.button !== 0) return;
     const stage = stageRef.current.getBoundingClientRect();
+    if (!stage.width) return; // phones: the notes are stacked, not movable
     drag.current = {
       id,
       startX: event.clientX,
@@ -117,7 +118,7 @@ export default function CalloutStage({ center, notes }) {
       {notes.map((n) => (
         <section
           key={n.id}
-          className="callout"
+          className={`callout callout-${n.id}`}
           ref={(el) => {
             if (el) noteRefs.current[n.id] = el;
           }}

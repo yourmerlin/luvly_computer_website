@@ -213,6 +213,29 @@ main.about-main {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
 }
+/* "get your personalized punch card →": a button at the end of the bio */
+.about-bio .about-punch-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--text-color);
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform var(--spring-time) var(--spring);
+}
+.about-bio .about-punch-link:hover,
+.about-bio .about-punch-link:focus-visible {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+.about-bio .about-punch-link:active {
+  transform: scale(0.97);
+}
 /* the highlighted words: a marker sweeps across each one, left to right,
    the first time it scrolls into view (About.jsx adds .is-lit). --k makes
    them go one after another */
@@ -266,14 +289,19 @@ main.about-main {
   }
   .live-portrait-frame canvas,
   .live-portrait-ascii,
-  .about-keyword {
+  .about-keyword,
+  .about-bio .about-punch-link {
     transition: none;
   }
 }
 
 /*  ---------- mobile / touch screens ----------  */
 
-/* phones: name, portrait, notes stacked under it (no lines), then the bio */
+/* phones: one column: name, portrait, the "currently" note, the bio, the
+   "find me" note, the punch card link, then what i'm thinking about. the
+   portrait's stage and the bio become display: contents, so their notes /
+   paragraphs / link are items of the column too, and can be put in that
+   order (spacing is set per item, so the column has no gap) */
 @media (max-width: 700px) {
   main.about-main {
     padding: 1rem 0;
@@ -285,19 +313,35 @@ main.about-main {
     margin-bottom: 1.5rem;
   }
   .about-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas:
-      "portrait"
-      "bio"
-      "interests";
-    gap: 2rem;
-  }
-  .callout-stage {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    aspect-ratio: auto;
+    gap: 0; /* spacing is set per item below */
+  }
+  .callout-stage,
+  .about-bio {
+    display: contents;
+  }
+  .callout-currently {
+    order: 1;
+    margin-top: 1rem; /* sits close under the portrait */
+  }
+  .about-bio > p {
+    order: 2;
+  }
+  .about-bio > p:first-child {
+    margin-top: 2rem;
+  }
+  .callout-find-me {
+    order: 3;
+  }
+  .about-bio .about-punch-link {
+    order: 4;
+    align-self: flex-start; /* its own size, not the column's width */
+    margin-top: 1.5rem;
+  }
+  .about-interests {
+    order: 5;
+    margin-top: 2.5rem;
   }
   .callout-center {
     position: static;
