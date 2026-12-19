@@ -457,9 +457,7 @@ main.about-main {
   gap: 1.5rem;
   padding: 2.5rem 0.5rem;
 }
-/* home page: on first load the cards wait for the tagline to type, then
-   fade up one by one (Home.jsx). --i is each card's place in the list,
-   for the stagger. */
+/* home page: one wrapper per card (Home.jsx) */
 .card-reveal {
   width: 100%;
 }
@@ -786,7 +784,7 @@ main.about-main {
   display: flex;
   align-items: center;
   gap: 2rem;
-  padding: 2rem 0.5rem;
+  padding: 2rem 0.5rem 0.5rem;
 }
 .work-intro-text {
   flex: 1;
@@ -809,7 +807,7 @@ main.about-main {
 .scroll-hello {
   border-bottom: 3px solid var(--text-color);
   text-align: center;
-  padding-bottom: 2rem;
+  padding-bottom: 0.75rem;
 }
 .scroll-hello h2 {
   font-size: 3rem;
@@ -1133,7 +1131,7 @@ main.about-main {
   }
 }
 /* carousel (ProjectCard.jsx): the pieces sit in a row at full card
-   height; the row slides left while the card is hovered */
+   height; the row glides left while the card is hovered */
 .card-carousel {
   width: 100%;
   height: 100%;
@@ -1143,8 +1141,7 @@ main.about-main {
   display: flex;
   gap: 1rem;
   height: 100%;
-  /* slow, eased in and out (gentle start and stop) */
-  transition: transform 3s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform; /* moved by ProjectCard.jsx */
 }
 .project-card-compact .card-carousel-track img,
 .project-card-compact .card-carousel-track video {
@@ -1153,11 +1150,6 @@ main.about-main {
   width: auto;
   max-width: none;
   max-height: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card-carousel-track {
-    transition: none;
-  }
 }
 
 /* card description: cut off after a few lines (with …) so every card stays the same size */

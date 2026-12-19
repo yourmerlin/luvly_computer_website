@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import PopupWindow, { Media, altFor, mediaSrc } from "./PopupWindow.jsx";
 import { readSection } from "./ProjectDetail.jsx";
@@ -6,71 +6,77 @@ import { isModel } from "./ModelViewer.jsx";
 import ScrambleText from "./ScrambleText.jsx";
 import { projectPath, saveListScroll } from "../projectPath.js";
 
-const SLIDE_MS = 5500; // time between slides on a home card (includes the 3s slide)
-const FIRST_SLIDE_MS = 300; // wait before the first slide after hovering
+const SCROLL_SPEED = 40; // px per second while a home card is hovered
+const RAMP = 1.5; // how quickly it speeds up to that (higher = quicker)
+const EASE_OUT = 1.2; // how quickly it slows to a stop afterwards (lower = longer glide)
 
 // one picture or video on a card (videos play on their own like gifs,
 // muted so browsers allow autoplay)
-function CardMedia({ path }) {
+// hidden: a repeat copy, so screen readers skip it
+function CardMedia({ path, hidden = false }) {
+  const alt = hidden ? "" : altFor(path);
   return /\.(webm|mp4)$/i.test(path) ? (
     <video
       src={mediaSrc(path)}
-      aria-label={altFor(path)}
+      aria-label={hidden ? undefined : alt}
+      aria-hidden={hidden || undefined}
       autoPlay
       muted
       loop
       playsInline
     />
   ) : (
-    <img src={mediaSrc(path)} alt={altFor(path)} />
+    <img src={mediaSrc(path)} alt={alt} />
   );
 }
 
 // home cards: the main piece first, the reflection pieces lined up to its
-// right. while `playing` (the card is hovered or focused) the row slides
-// along one piece at a time, and slides back to the start when it stops.
-// no buttons, since the whole card is a link to the project page.
+// right. while `playing` (the card is hovered or focused) the row glides
+// left at a steady pace, round and round without stopping: the row is there
+// twice, so when the first copy has scrolled out the second looks the same
+// and it wraps back without a jump. when the hover ends it glides to a stop
+// where it is. no buttons, since the whole card is a link to the project page.
 function CardCarousel({ items, playing }) {
-  const boxRef = useRef(null);
   const trackRef = useRef(null);
-  const [current, setCurrent] = useState(0);
-  const [offset, setOffset] = useState(0);
+  const pos = useRef(0); // how far it has scrolled, in px
+  const speed = useRef(0);
 
   useEffect(() => {
-    if (!playing) {
-      setCurrent(0);
-      return;
-    }
+    const track = trackRef.current;
+    if (!track) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const next = () => setCurrent((i) => (i + 1) % items.length);
-    // first slide starts soon after hovering, then the slow pace
-    let timer = setTimeout(function step() {
-      next();
-      timer = setTimeout(step, SLIDE_MS);
-    }, FIRST_SLIDE_MS);
-    return () => clearTimeout(timer);
+    if (!playing && speed.current === 0) return;
+
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      // one full set of pieces (where the copy starts)
+      const loop = track.children[items.length]?.offsetLeft || 0;
+      // speeds up gently to a steady pace while hovered; slows gently to a
+      // stop when the hover ends
+      const goal = playing ? SCROLL_SPEED : 0;
+      const rate = playing ? RAMP : EASE_OUT;
+      speed.current += (goal - speed.current) * Math.min(1, dt * rate);
+      if (!playing && speed.current < 0.5) speed.current = 0;
+      pos.current += speed.current * dt;
+      if (loop > 0 && pos.current >= loop) pos.current -= loop;
+      track.style.transform = `translateX(${-pos.current}px)`;
+      if (playing || speed.current > 0) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [items.length, playing]);
 
-  // slide so the current piece sits at the left edge, but never past the
-  // point where the last piece lines up with the right edge
-  useLayoutEffect(() => {
-    const box = boxRef.current;
-    const track = trackRef.current;
-    const slide = track?.children[current];
-    if (!box || !slide) return;
-    const end = Math.max(0, track.scrollWidth - box.clientWidth);
-    setOffset(Math.min(slide.offsetLeft, end));
-  }, [current]);
-
   return (
-    <div className="card-carousel" ref={boxRef}>
-      <div
-        className="card-carousel-track"
-        ref={trackRef}
-        style={{ transform: `translateX(${-offset}px)` }}
-      >
+    <div className="card-carousel">
+      <div className="card-carousel-track" ref={trackRef}>
         {items.map((path) => (
           <CardMedia key={path} path={path} />
+        ))}
+        {items.map((path) => (
+          <CardMedia key={`again-${path}`} path={path} hidden />
         ))}
       </div>
     </div>

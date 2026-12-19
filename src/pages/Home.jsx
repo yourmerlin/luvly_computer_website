@@ -32,13 +32,6 @@ export default function Home() {
           </h4>
         </div>
       </section>
-      {/* the arrow pulses so people know to scroll */}
-      <section className="scroll-hello">
-        <h3 className="scroll-arrow" aria-hidden="true">
-          🡣
-        </h3>
-      </section>
-
       <main className="project-list">
         {visible.map((project) => (
           <div className="card-reveal" key={project.title}>
