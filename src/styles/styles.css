@@ -1157,7 +1157,6 @@ main.about-main {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
-  line-clamp: 5;
   overflow: hidden;
 }
 
@@ -1858,6 +1857,9 @@ html.interactive-hover .cursor-trail {
   inset: 0;
   z-index: 9000; /* above the page, under the cursors */
   pointer-events: none;
+  /* a light frosted tint as well, so the squares still show in browsers
+     that skip the blur (firefox when it isn't using the graphics card) */
+  background-color: rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
