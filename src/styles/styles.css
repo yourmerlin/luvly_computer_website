@@ -80,13 +80,6 @@ a,
 button {
   cursor: none;
 }
-
-/* MOBILE CUSTOM CURSOR */
-@media (hover: none) {
-  #customCursor {
-    display: none;
-  }
-}
 /*------END: CUSTOM CURSOR-----*/
 
 /*-----CUSTOM BACKGROUNDS-----*/
@@ -332,15 +325,6 @@ main.about-main {
 .research-graph {
   width: min(440px, 100%);
   margin: 1rem auto 0;
-}
-@media (max-width: 700px) {
-  /* the photo column is narrow on phones; let the graph break out of it
-     so the labels stay readable */
-  .interests-graph {
-    width: min(380px, 92vw);
-    margin-left: 50%;
-    transform: translateX(-50%);
-  }
 }
 
 .headshot-toggle {
@@ -836,15 +820,6 @@ main.about-main {
     animation: none;
   }
 }
-
-/*---------mobile interface-------------- */
-
-@media (hover: none) {
-  .headshot-hint {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .headshot-hint {
     transform: translate(-50%, 0);
@@ -859,161 +834,6 @@ main.about-main {
     transform: none !important;
   }
 }
-@media (max-width: 700px) {
-  body {
-    width: 90%;
-  }
-
-  nav {
-    position: relative;
-    z-index: 10;
-    justify-content: space-between;
-    padding: 1rem 0;
-  }
-  .menu-button,
-  .nav-home {
-    display: block;
-  }
-  .nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  nav ul li.nav-home-item,
-  nav ul li.nav-theme-item {
-    display: none;
-  }
-
-  nav ul {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 60%;
-    padding: 0.5rem 0;
-    font-size: 20px;
-    background-color: var(--bg-color);
-    border: 1px solid var(--text-color);
-    box-shadow: 10px 20px 10px rgba(0, 0, 0, 0.244);
-  }
-  nav ul.is-open {
-    display: flex;
-  }
-  nav ul li a,
-  nav ul li button {
-    display: block;
-    padding: 0.5rem 1rem;
-    font-size: inherit;
-  }
-
-  .stars-border {
-    overflow: hidden;
-  }
-
-  .stars-border pre {
-    font-size: 2vw;
-  }
-
-  .home-content pre {
-    font-size: 1.9vw;
-  }
-  .tags {
-    display: flex;
-    gap: 0.625rem;
-    padding: 0 0.5rem;
-    flex-wrap: wrap;
-  }
-  .tag {
-    border: 1.5px solid var(--text-color);
-    color: var(--text-color);
-    padding: 0.25rem 0.875rem;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-family: "Roboto Mono", monospace;
-  }
-
-  .project-card {
-    flex-direction: column;
-  }
-  .project-card-media {
-    flex: none;
-    width: 100%;
-    height: 200px;
-  }
-  .project-card-text h3 {
-    font-size: 20px;
-    overflow-wrap: anywhere;
-  }
-
-  .tags {
-    gap: 0.375rem;
-  }
-  .tag {
-    padding: 0.2rem 0.5rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.05em;
-  }
-
-  main.about-main {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-    align-self: center;
-  }
-  .about-headshot {
-    flex: none;
-    width: min(240px, 70%);
-    align-self: center;
-  }
-
-  .play-folder {
-    width: 5rem;
-    font-size: 11px;
-  }
-  .play-window {
-    width: 95vw;
-  }
-  .play-web {
-    margin: 1rem;
-    --piece: 4.5rem;
-  }
-  .play-web-medium {
-    --piece: 6rem;
-  }
-  .play-web-large {
-    --piece: 12rem;
-  }
-  .work-intro {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .work-intro {
-    padding: 0.5rem 0;
-  }
-  .work-intro-text {
-    text-align: center;
-  }
-  /* tighter spacing so the intro doesn't eat the whole first screen */
-  .work-intro-text h2,
-  .work-intro-text h4,
-  .work-intro-text p {
-    padding: 0.35rem 0;
-  }
-  .work-intro-text p {
-    line-height: 1.5; /* stays 14px: already small, so it isn't shrunk further */
-  }
-  /* the portrait doesn't need to be as big as the screen */
-  .ascii-profile {
-    flex-basis: auto;
-    width: min(240px, 70%);
-  }
-}
-
-/* ------------end of mobile interface----------*/
 
 .type-text {
   display: inline-grid;
@@ -1092,18 +912,6 @@ main.about-main {
   overflow: visible;
   padding: 0;
 }
-/* phones: media on top, info underneath */
-@media (max-width: 700px) {
-  .project-popup {
-    padding: 1rem;
-  }
-  .project-popup-main {
-    flex-direction: column;
-  }
-  .project-popup-media {
-    flex: none;
-  }
-}
 
 /* home page cards (compact): stacked, title + tools on top, then the gif
    across the whole card. the gif still scales to fit (no cropping), since
@@ -1124,11 +932,6 @@ main.about-main {
   flex: none;
   width: 100%;
   height: 450px;
-}
-@media (max-width: 700px) {
-  .project-card-compact .project-card-media {
-    height: 260px;
-  }
 }
 /* carousel (ProjectCard.jsx): the pieces sit in a row at full card
    height; the row glides left while the card is hovered */
@@ -1537,33 +1340,6 @@ a.project-card {
   backdrop-filter: blur(2px);
 }
 
-/* phones: everything stacks into one column */
-@media (max-width: 700px) {
-  .project-detail-scroll {
-    padding: 1rem;
-  }
-  .project-detail-header,
-  .project-detail-row,
-  .project-detail-split {
-    grid-template-columns: 1fr;
-  }
-  /* label straight above its writing */
-  .project-detail-split {
-    gap: 0;
-  }
-  .carousel-track {
-    --slide-width: 80%;
-  }
-  /* on a phone you swipe, so the side pieces only need a hint of depth */
-  .carousel:not(.carousel-single) .carousel-slide {
-    transform: scale(0.9);
-    filter: blur(2px);
-  }
-  .carousel-single .carousel-track {
-    --slide-width: 100%;
-  }
-}
-
 /* ------ INTERACTIVE PIECE (InteractivePiece.jsx) ------ */
 /* text on the left, a clickable still of the piece on the right */
 .interactive-piece {
@@ -1632,12 +1408,6 @@ a.project-card {
 .interactive-poster:hover .interactive-poster-label,
 .interactive-poster:focus-within .interactive-poster-label {
   opacity: 1;
-}
-/* phones/tablets can't hover, so the label just stays visible there */
-@media (hover: none) {
-  .interactive-poster-label {
-    opacity: 1;
-  }
 }
 .interactive-poster:hover,
 .interactive-poster:focus-within {
@@ -1793,15 +1563,6 @@ html.interactive-hover #customCursor,
 html.interactive-hover .cursor-trail {
   display: none;
 }
-/* phones: description on top, the preview underneath, centered */
-@media (max-width: 700px) {
-  .interactive-piece {
-    grid-template-columns: 1fr;
-  }
-  .interactive-poster {
-    justify-self: center;
-  }
-}
 
 /* read by screen readers, not shown on screen */
 .visually-hidden {
@@ -1857,11 +1618,9 @@ html.interactive-hover .cursor-trail {
   inset: 0;
   z-index: 9000; /* above the page, under the cursors */
   pointer-events: none;
-  /* a light frosted tint as well, so the squares still show in browsers
-     that skip the blur (firefox when it isn't using the graphics card) */
-  background-color: rgba(255, 255, 255, 0.28);
+  /* only the plain property: the build adds a safari version itself, and
+     writing both made the minifier keep just the safari one */
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 /* welcome to my {"hello world"} in the middle of the blur: the brackets
    open, then close (the animation is in PageReveal.jsx) */
@@ -1891,4 +1650,258 @@ html.interactive-hover .cursor-trail {
   width: 0; /* opened by PageReveal.jsx */
   overflow: hidden;
   vertical-align: bottom;
+}
+
+
+/* ================== MOBILE / TOUCH SCREENS ==================
+   everything for phones (max-width: 700px) and screens that can't
+   hover (touch). kept together at the end so it overrides the
+   desktop styles above.
+   ============================================================ */
+
+/* touch screens: no custom cursor */
+@media (hover: none) {
+  #customCursor {
+    display: none;
+  }
+}
+
+/* about page: the interests graph */
+@media (max-width: 700px) {
+  /* the photo column is narrow on phones; let the graph break out of it
+     so the labels stay readable */
+  .interests-graph {
+    width: min(380px, 92vw);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* about page: the headshot hint always shows on touch screens */
+@media (hover: none) {
+  .headshot-hint {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* the main phone layout: page width, nav, home intro, cards */
+@media (max-width: 700px) {
+  body {
+    width: 90%;
+  }
+
+  nav {
+    position: relative;
+    z-index: 10;
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+  .menu-button,
+  .nav-home {
+    display: block;
+  }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  nav ul li.nav-home-item,
+  nav ul li.nav-theme-item {
+    display: none;
+  }
+
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 60%;
+    padding: 0.5rem 0;
+    font-size: 20px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--text-color);
+    box-shadow: 10px 20px 10px rgba(0, 0, 0, 0.244);
+  }
+  nav ul.is-open {
+    display: flex;
+  }
+  nav ul li a,
+  nav ul li button {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: inherit;
+  }
+
+  .stars-border {
+    overflow: hidden;
+  }
+
+  .stars-border pre {
+    font-size: 2vw;
+  }
+
+  .home-content pre {
+    font-size: 1.9vw;
+  }
+  .tags {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0 0.5rem;
+    flex-wrap: wrap;
+  }
+  .tag {
+    border: 1.5px solid var(--text-color);
+    color: var(--text-color);
+    padding: 0.25rem 0.875rem;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: "Roboto Mono", monospace;
+  }
+
+  .project-card {
+    flex-direction: column;
+  }
+  .project-card-media {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+  .project-card-text h3 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .tags {
+    gap: 0.375rem;
+  }
+  .tag {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+  }
+
+  main.about-main {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    align-self: center;
+  }
+  .about-headshot {
+    flex: none;
+    width: min(240px, 70%);
+    align-self: center;
+  }
+
+  .play-folder {
+    width: 5rem;
+    font-size: 11px;
+  }
+  .play-window {
+    width: 95vw;
+  }
+  .play-web {
+    margin: 1rem;
+    --piece: 4.5rem;
+  }
+  .play-web-medium {
+    --piece: 6rem;
+  }
+  .play-web-large {
+    --piece: 12rem;
+  }
+  .work-intro {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .work-intro {
+    padding: 0.5rem 0;
+  }
+  .work-intro-text {
+    text-align: center;
+  }
+  /* tighter spacing so the intro doesn't eat the whole first screen */
+  .work-intro-text h2,
+  .work-intro-text h4,
+  .work-intro-text p {
+    padding: 0.35rem 0;
+  }
+  .work-intro-text p {
+    line-height: 1.5; /* stays 14px: already small, so it isn't shrunk further */
+  }
+  /* the portrait doesn't need to be as big as the screen */
+  .ascii-profile {
+    flex-basis: auto;
+    width: min(240px, 70%);
+  }
+}
+
+/* pop-ups: media on top, info underneath */
+@media (max-width: 700px) {
+  .project-popup {
+    padding: 1rem;
+  }
+  .project-popup-main {
+    flex-direction: column;
+  }
+  .project-popup-media {
+    flex: none;
+  }
+}
+
+/* home cards: a shorter picture area */
+@media (max-width: 700px) {
+  .project-card-compact .project-card-media {
+    height: 260px;
+  }
+}
+
+/* project pages: everything stacks into one column */
+@media (max-width: 700px) {
+  .project-detail-scroll {
+    padding: 1rem;
+  }
+  .project-detail-header,
+  .project-detail-row,
+  .project-detail-split {
+    grid-template-columns: 1fr;
+  }
+  /* label straight above its writing */
+  .project-detail-split {
+    gap: 0;
+  }
+  .carousel-track {
+    --slide-width: 80%;
+  }
+  /* on a phone you swipe, so the side pieces only need a hint of depth */
+  .carousel:not(.carousel-single) .carousel-slide {
+    transform: scale(0.9);
+    filter: blur(2px);
+  }
+  .carousel-single .carousel-track {
+    --slide-width: 100%;
+  }
+}
+
+/* project pages: the interactive preview's label always shows on touch
+   screens, since they can't hover */
+@media (hover: none) {
+  .interactive-poster-label {
+    opacity: 1;
+  }
+}
+
+/* project pages: the interactive piece's description on top, the preview
+   underneath, centered */
+@media (max-width: 700px) {
+  .interactive-piece {
+    grid-template-columns: 1fr;
+  }
+  .interactive-poster {
+    justify-self: center;
+  }
 }
