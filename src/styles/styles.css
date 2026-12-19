@@ -463,37 +463,6 @@ main.about-main {
 .card-reveal {
   width: 100%;
 }
-/* the "explore my (hello world)" heading fades in first, then the cards */
-.cards-waiting .card-reveal,
-.scroll-hello.cards-waiting {
-  opacity: 0;
-  visibility: hidden; /* hidden cards can't be clicked or tabbed to */
-}
-.cards-revealing .card-reveal,
-.scroll-hello.cards-revealing {
-  animation: card-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-.cards-revealing .card-reveal {
-  animation-delay: calc(400ms + var(--i) * 180ms);
-}
-@keyframes card-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-    filter: blur(6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cards-revealing .card-reveal,
-  .scroll-hello.cards-revealing {
-    animation-name: card-fade; /* just a fade, no sliding or blur */
-  }
-}
-@keyframes card-fade {
-  from {
-    opacity: 0;
-  }
-}
 
 .project-card {
   --bg-color: white;
@@ -1851,4 +1820,81 @@ html.interactive-hover .cursor-trail {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* "↑ top" in the corner of project pages (BackToTop.jsx) */
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+  padding: 0.4rem 0.8rem;
+  background-color: white;
+  border: 1.5px solid #0005d0;
+  color: #0005d0;
+  font: inherit;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.back-to-top.is-shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background-color: #0005d0;
+  color: white;
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
+
+/* page load (PageReveal.jsx): a blurred layer over everything that clears
+   square by square */
+.page-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000; /* above the page, under the cursors */
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+/* welcome to my {"hello world"} in the middle of the blur: the brackets
+   open, then close (the animation is in PageReveal.jsx) */
+.page-welcome {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 9001;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  /* no box: the blurred page is its background. the blue glow keeps it
+     readable over light parts of the page */
+  background: transparent;
+  color: white;
+  text-shadow:
+    0 0 6px #0005d0,
+    0 0 14px #0005d0;
+  font-family: bitcount-grid-single-square, "Roboto Mono", monospace;
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0; /* faded in by PageReveal.jsx */
+}
+.page-welcome-inner {
+  display: inline-block;
+  width: 0; /* opened by PageReveal.jsx */
+  overflow: hidden;
+  vertical-align: bottom;
 }

@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ModelViewer from "./ModelViewer.jsx";
 import { Media, altFor } from "./PopupWindow.jsx";
+import { openFrom } from "../windowOpen.js";
 
 // a project's main picture that opens a full-screen window of 3D models to
 // flip through (then i <br/>: one glitched body scan per hour).
@@ -14,6 +15,13 @@ export default function ModelGallery({ poster, gallery }) {
   const title = gallery.title || "3D models";
   const item = items[current];
   const step = (by) => setCurrent((i) => (i + by + items.length) % items.length);
+  const posterRef = useRef(null);
+  const windowRef = useRef(null);
+
+  // the window grows out of the picture that was clicked
+  useLayoutEffect(() => {
+    if (open) openFrom(posterRef.current, windowRef.current);
+  }, [open]);
 
   // while it's open: esc closes it, the arrow keys flip through the models,
   // and the page behind can't scroll
@@ -36,6 +44,7 @@ export default function ModelGallery({ poster, gallery }) {
   return (
     <>
       <button
+        ref={posterRef}
         className="model-gallery-poster"
         onClick={() => setOpen(true)}
         aria-label={`${label} ${altFor(poster)}`}
@@ -46,6 +55,7 @@ export default function ModelGallery({ poster, gallery }) {
 
       {open && (
         <div
+          ref={windowRef}
           className="interactive-window model-gallery"
           role="dialog"
           aria-modal="true"

@@ -3,6 +3,7 @@ import { ThemeProvider } from "./theme.jsx";
 import Cursor from "./components/Cursor.jsx";
 import CursorTrail from "./components/CursorTrail.jsx";
 import PixelRipple from "./components/PixelRipple.jsx";
+import PageReveal from "./components/PageReveal.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import work from "./data/work.json";
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="/resources" element={<Resources />} />
         <Route path="*" element={<OldLinks />} />
       </Routes>
+      <PageReveal />
       <PixelRipple />
       <CursorTrail />
       <Cursor />

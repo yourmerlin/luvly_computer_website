@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import asset from "../asset.js";
 import ModelViewer, { isModel } from "./ModelViewer.jsx";
+import { openFrom } from "../windowOpen.js";
 
 import altText from "../data/alt.json";
 
@@ -33,7 +34,8 @@ export function Media({ path, zoomed = false }) {
 }
 
 // click a piece to see it big. used by pop-ups and by the project pages.
-// zoom(path, group) opens a piece big. the back/next arrows only flip
+// zoom(path, group, from) opens a piece big, growing out of `from` (the
+// element clicked) if given. the back/next arrows only flip
 // through `group` (the carousel it came from), or `items` when no group is
 // given. a group of one gets no arrows.
 // returns { zoom, isZoomed, zoomLayer }: put zoomLayer somewhere in the tree.
@@ -41,11 +43,19 @@ export function Media({ path, zoomed = false }) {
 export function useZoom(items = [], { page = false } = {}) {
   const [zoomed, setZoomed] = useState(null); // index into group, or null
   const [group, setGroup] = useState(items); // the pieces the arrows flip through
-  const zoom = (path, from = items) => {
+  const source = useRef(null); // what was clicked to open it
+  const layerRef = useRef(null);
+  const zoom = (path, from = items, el = null) => {
     const list = from.includes(path) ? from : [path];
+    source.current = el;
     setGroup(list);
     setZoomed(list.indexOf(path));
   };
+  const isOpen = zoomed !== null;
+  // grows out of the clicked piece when it opens (not when flipping)
+  useLayoutEffect(() => {
+    if (isOpen) openFrom(source.current, layerRef.current);
+  }, [isOpen]);
   // wraps around: back from the first goes to the last
   const step = (by) => setZoomed((i) => (i + by + group.length) % group.length);
   const hasArrows = group.length > 1;
@@ -66,6 +76,7 @@ export function useZoom(items = [], { page = false } = {}) {
   const layer =
     zoomed === null ? null : (
       <div
+        ref={layerRef}
         className={page ? "play-zoom play-zoom-page" : "play-zoom"}
         onClick={() => setZoomed(null)}
       >

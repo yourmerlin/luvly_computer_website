@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, useNavigate, useParams, useLocation } from "react-router";
 import Page from "../components/Page.jsx";
 import ProjectDetail from "../components/ProjectDetail.jsx";
+import BackToTop from "../components/BackToTop.jsx";
 import { slugFor } from "../projectPath.js";
 
 // one project's own page, e.g. /work/<slug> or /research/<slug>
@@ -37,6 +38,7 @@ export default function ProjectPage({ projects, backTo, backLabel }) {
           ← {backLabel}
         </Link>
         <ProjectDetail key={slug} project={project} />
+        <BackToTop />
       </main>
     </Page>
   );

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import asset from "../asset.js";
+import { openFrom } from "../windowOpen.js";
 
 // a whole interactive web piece (its own built site in public/, like
 // work_imgs/then_i_break/theni_visualization/index.html) shown on a project page.
@@ -11,6 +12,13 @@ export default function InteractivePiece({ piece }) {
   const [open, setOpen] = useState(false);
   const src = asset(piece.src);
   const label = piece.label || "click to view + interact";
+  const posterRef = useRef(null);
+  const windowRef = useRef(null);
+
+  // the window grows out of the preview
+  useLayoutEffect(() => {
+    if (open) openFrom(posterRef.current, windowRef.current);
+  }, [open]);
 
   // the preview hides the wand cursor while hovered (see below). make sure
   // that never gets stuck: clear it when the full window opens or the
@@ -60,6 +68,7 @@ export default function InteractivePiece({ piece }) {
           cursor can't follow the mouse inside it, so it steps aside while
           the mouse is over the preview. */}
       <div
+        ref={posterRef}
         className="interactive-poster"
         onMouseEnter={() =>
           document.documentElement.classList.add("interactive-hover")
@@ -86,6 +95,7 @@ export default function InteractivePiece({ piece }) {
 
       {open && (
         <div
+          ref={windowRef}
           className="interactive-window"
           role="dialog"
           aria-modal="true"

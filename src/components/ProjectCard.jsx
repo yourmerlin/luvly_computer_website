@@ -3,9 +3,11 @@ import { Link } from "react-router";
 import PopupWindow, { Media, altFor, mediaSrc } from "./PopupWindow.jsx";
 import { readSection } from "./ProjectDetail.jsx";
 import { isModel } from "./ModelViewer.jsx";
+import ScrambleText from "./ScrambleText.jsx";
 import { projectPath, saveListScroll } from "../projectPath.js";
 
 const SLIDE_MS = 5500; // time between slides on a home card (includes the 3s slide)
+const FIRST_SLIDE_MS = 300; // wait before the first slide after hovering
 
 // one picture or video on a card (videos play on their own like gifs,
 // muted so browsers allow autoplay)
@@ -40,11 +42,13 @@ function CardCarousel({ items, playing }) {
       return;
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(
-      () => setCurrent((i) => (i + 1) % items.length),
-      SLIDE_MS,
-    );
-    return () => clearInterval(timer);
+    const next = () => setCurrent((i) => (i + 1) % items.length);
+    // first slide starts soon after hovering, then the slow pace
+    let timer = setTimeout(function step() {
+      next();
+      timer = setTimeout(step, SLIDE_MS);
+    }, FIRST_SLIDE_MS);
+    return () => clearTimeout(timer);
   }, [items.length, playing]);
 
   // slide so the current piece sits at the left edge, but never past the
@@ -134,7 +138,9 @@ export default function ProjectCard({
         )}
 
         <div className="project-card-text">
-          <h3>{project.title}</h3>
+          <h3>
+            <ScrambleText text={project.title} active={hovered} />
+          </h3>
           {/* status and tools are optional */}
           {project.status && <p className="status">[{project.status}]</p>}
           {project.tools && (
@@ -180,6 +186,7 @@ export default function ProjectCard({
         aria-label={`open ${project.title}`}
         onClick={() => setOpen(true)}
         onKeyDown={openOnKey}
+        {...hoverProps}
       >
         {cardContents}
       </article>

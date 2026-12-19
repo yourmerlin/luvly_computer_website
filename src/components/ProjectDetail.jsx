@@ -55,7 +55,7 @@ function Piece({ path, zoom, group = [path] }) {
   return (
     <section
       className="project-detail-piece"
-      onClick={() => zoom(path, group)}
+      onClick={(event) => zoom(path, group, event.currentTarget)}
       aria-label={`zoom in: ${altFor(path)}`}
     >
       <Media path={path} />
