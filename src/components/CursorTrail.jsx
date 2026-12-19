@@ -106,4 +106,3 @@ export default function CursorTrail() {
 
   return <canvas className="cursor-trail" ref={canvasRef} />;
 }
-

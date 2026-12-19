@@ -15,8 +15,14 @@ export const mediaSrc = (path) => asset(encodeURI(path));
 // a new piece without one falls back to its file name, cleaned up.
 export function altFor(path) {
   if (altText[path]) return altText[path];
-  const name = path.split("/").pop().replace(/\.[a-z0-9]+$/i, "");
-  return name.replace(/[_-]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+  const name = path
+    .split("/")
+    .pop()
+    .replace(/\.[a-z0-9]+$/i, "");
+  return name
+    .replace(/[_-]+/g, " ")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .toLowerCase();
 }
 
 export function Media({ path, zoomed = false }) {
@@ -25,12 +31,28 @@ export function Media({ path, zoomed = false }) {
   if (isVideo(path)) {
     // videos have no alt, so the description goes in aria-label
     return zoomed ? (
-      <video src={mediaSrc(path)} aria-label={alt} autoPlay loop playsInline controls />
+      <video
+        src={mediaSrc(path)}
+        aria-label={alt}
+        autoPlay
+        loop
+        playsInline
+        controls
+      />
     ) : (
-      <video src={mediaSrc(path)} aria-label={alt} autoPlay muted loop playsInline />
+      <video
+        src={mediaSrc(path)}
+        aria-label={alt}
+        autoPlay
+        muted
+        loop
+        playsInline
+      />
     );
   }
-  return <img src={mediaSrc(path)} alt={alt} loading={zoomed ? undefined : "lazy"} />;
+  return (
+    <img src={mediaSrc(path)} alt={alt} loading={zoomed ? undefined : "lazy"} />
+  );
 }
 
 // click a piece to see it big. used by pop-ups and by the project pages.
@@ -126,7 +148,13 @@ export function useZoom(items = [], { page = false } = {}) {
   };
 }
 
-export default function PopupWindow({ title, items = [], onClose, className, children }) {
+export default function PopupWindow({
+  title,
+  items = [],
+  onClose,
+  className,
+  children,
+}) {
   const { zoom, isZoomed, zoomLayer } = useZoom(items);
 
   // esc closes the window (when nothing is zoomed; useZoom handles that case)
@@ -150,7 +178,11 @@ export default function PopupWindow({ title, items = [], onClose, className, chi
       >
         <div className="play-window-bar">
           <h3>{title}</h3>
-          <button className="play-window-close" onClick={onClose} aria-label="close">
+          <button
+            className="play-window-close"
+            onClick={onClose}
+            aria-label="close"
+          >
             ×
           </button>
         </div>
@@ -161,6 +193,6 @@ export default function PopupWindow({ title, items = [], onClose, className, chi
         {zoomLayer}
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

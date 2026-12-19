@@ -1,0 +1,384 @@
+/*  a project's own page (ProjectDetail.jsx): sections, carousels, back to top  */
+
+/* a project's own page (ProjectPage.jsx + ProjectDetail.jsx):
+   title | timeline | tools, description | media, context, then process +
+   reflection with carousels underneath */
+.project-page-wrap {
+  box-sizing: border-box;
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 1.5rem 16px 3rem;
+}
+.project-page-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0;
+  color: inherit;
+  font-size: 14px;
+}
+.project-page {
+  --bg-color: white;
+  --text-color: #0005d0;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--text-color);
+  box-shadow: 10px 20px 10px rgba(0, 0, 0, 0.244);
+}
+.project-detail-scroll {
+  min-width: 0;
+  padding: 2rem;
+  text-align: left;
+}
+.project-detail-scroll > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* the content blocks */
+.project-detail-box {
+  padding: 0.5rem 0;
+}
+.project-detail-label {
+  display: block;
+  padding-bottom: 0.25rem;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+.project-detail h3 {
+  font-size: 24px;
+  padding-bottom: 0.5rem;
+}
+.project-detail p {
+  padding: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+/* row 1: title | timeline | tools */
+.project-detail-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 2rem;
+}
+.project-detail-header .tags {
+  padding: 0.25rem 0 0.75rem;
+}
+.project-detail-header h2 {
+  font-size: 32px;
+  text-transform: uppercase;
+}
+.project-detail-header p {
+  padding: 0;
+}
+
+/* two columns: media/text side by side */
+.project-detail-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: start;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+.project-detail-media {
+  min-width: 0;
+}
+.project-detail-words {
+  min-width: 0;
+}
+.project-detail-words .tags {
+  padding: 0 0 0.75rem;
+}
+
+/* "visit the project" + "view the code" buttons, side by side
+   (they wrap onto two lines if the title column is narrow) */
+.project-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* the "visit" link drawn as a button with an arrow */
+.project-detail-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--text-color);
+  color: var(--text-color);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+.project-detail-link:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* a gallery title that opens its link (e.g. a workshop's slideshow) */
+.project-detail-title-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.project-detail-title-link:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  text-decoration: none;
+}
+
+/* each section (description, context, process, reflection...): a line on
+   top, the label on the left, the writing on the right, then the section's
+   pieces full width underneath */
+.project-detail-section,
+.interactive-piece {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--text-color);
+}
+.project-detail-split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+.project-detail-text {
+  min-width: 0;
+}
+
+/* step text that swaps with the carousel: all steps share one grid cell */
+.project-detail-steps {
+  display: grid;
+}
+.project-detail-step {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+.project-detail-step.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-detail-step {
+    transition: none;
+  }
+}
+
+/* every image/video is a button; hover shows the magnifier */
+.project-detail-piece {
+  position: relative;
+  /* centered in its column (a button is inline by default) */
+  display: block;
+  margin-inline: auto;
+  width: fit-content;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: zoom-in;
+  transition:
+    transform 0.2s,
+    filter 0.2s; /* eases the scale + shadow in instead of snapping */
+}
+.project-detail-piece img,
+.project-detail-piece video {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 70vh;
+  align-items: center;
+  justify-content: center;
+}
+.project-detail-piece:hover,
+.project-detail-piece:focus-visible {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 8px var(--text-color));
+}
+
+/* carousel: slides snap, dots underneath */
+.carousel-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem; /* the other 1rem top/bottom lives in the track */
+}
+.carousel-track {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 1rem;
+  /* a sideways-scrolling box also clips top and bottom, so leave room
+     inside it for the hover glow + scale on the pieces */
+  padding-block: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* three across for process/reflection, one at a time in the context column */
+.carousel-track {
+  --slide-width: calc((100% - 2rem) / 3);
+}
+.carousel-slide {
+  flex: 0 0 var(--slide-width);
+  scroll-snap-align: center;
+}
+
+/* side slides sink back (smaller, blurred, faded) so the middle one stands out */
+.carousel:not(.carousel-single) .carousel-slide {
+  transform: scale(0.85);
+  filter: blur(3px);
+  opacity: 0.55;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease,
+    opacity 0.35s ease;
+}
+.carousel:not(.carousel-single) .carousel-slide.is-current {
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel:not(.carousel-single) .carousel-slide {
+    transition: none;
+  }
+}
+.carousel-single .carousel-track {
+  --slide-width: 100%;
+}
+
+/* the loop's invisible jump back to the middle copy: no animation */
+.carousel-track.is-jumping,
+.carousel-track.is-gliding {
+  scroll-snap-type: none; /* scroll-wheel glide in ProjectDetail.jsx */
+}
+.carousel-track.is-jumping .carousel-slide {
+  transition: none;
+}
+.carousel-slide img,
+.carousel-slide video {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.carousel-single .carousel-slide img,
+.carousel-single .carousel-slide video {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* invisible previous / next click areas on each side of the track
+   (ProjectDetail.jsx). nothing is drawn, they just take clicks */
+.carousel-side {
+  flex: none;
+  align-self: stretch; /* as tall as the images */
+  width: 2.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* keyboard users still need to see where they are */
+.carousel-side:focus-visible {
+  outline: 1px dashed var(--text-color);
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* lots of pieces on a narrow phone wrap instead of overflowing */
+  padding-top: 0.25rem;
+}
+.carousel-dot {
+  box-sizing: content-box;
+  width: 0.6rem;
+  height: 0.6rem;
+  padding: calc((24px - 0.6rem) / 2);
+  border: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.carousel-dot::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--text-color);
+}
+.carousel-dot.is-active::before {
+  background-color: var(--text-color);
+}
+
+/* "↑ top" in the corner of project pages (BackToTop.jsx) */
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+  padding: 0.4rem 0.8rem;
+  background-color: white;
+  border: 1.5px solid #0005d0;
+  color: #0005d0;
+  font: inherit;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.back-to-top.is-shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background-color: #0005d0;
+  color: white;
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
+
+/*  ---------- mobile / touch screens ----------  */
+
+/* project pages: everything stacks into one column */
+@media (max-width: 700px) {
+  .project-detail-scroll {
+    padding: 1rem;
+  }
+  .project-detail-header,
+  .project-detail-row,
+  .project-detail-split {
+    grid-template-columns: 1fr;
+  }
+  /* label straight above its writing */
+  .project-detail-split {
+    gap: 0;
+  }
+  .carousel-track {
+    --slide-width: 80%;
+  }
+  /* on a phone you swipe, so the side pieces only need a hint of depth */
+  .carousel:not(.carousel-single) .carousel-slide {
+    transform: scale(0.9);
+    filter: blur(2px);
+  }
+  .carousel-single .carousel-track {
+    --slide-width: 100%;
+  }
+}

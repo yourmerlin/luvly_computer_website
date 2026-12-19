@@ -1,0 +1,300 @@
+/*  about page: white card with the name, portrait + notes, bio, interests  */
+
+main.about-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+/* a white card like the project cards: blue on white whatever the theme,
+   so everything inside uses these two colors */
+.about-card {
+  --bg-color: white;
+  --text-color: #0005d0;
+  --highlight: rgb(0 5 208 / 0.16); /* the marker: the same blue, see-through */
+  padding: 2.5rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: 1.5px solid var(--text-color);
+}
+
+/* the name: types itself in once, then stays put */
+.about-name {
+  margin: 0 0 2.5rem;
+  color: var(--text-color);
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.1;
+}
+
+/* portrait + notes on the left, the bio on the right */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ---- the portrait with notes around it (CalloutStage.jsx) ---- */
+.callout-stage {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+}
+.callout-center {
+  position: absolute;
+  top: 9%;
+  left: 13%;
+  width: 70%;
+}
+.callout-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.callout-lines path {
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 1;
+}
+.callout-lines rect {
+  fill: var(--text-color);
+}
+.callout {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  z-index: 2;
+  width: min(15rem, 55%);
+  background-color: var(--bg-color);
+  border: 1.5px solid var(--text-color);
+  font-family: "Roboto Mono", monospace;
+  font-size: 12px;
+}
+/* drag the note by this bar (or focus it and use the arrow keys) */
+.callout-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  touch-action: none;
+  user-select: none;
+}
+.callout-bar:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+.callout-body {
+  padding: 0.6rem 0.7rem;
+  overflow-wrap: anywhere; /* long links (the email) wrap inside the note */
+}
+.callout-body p {
+  margin: 0;
+  font-family: "Roboto Mono", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.about-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-links a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+.about-links a:hover,
+.about-links a:focus-visible {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* ---- the portrait itself (LivePortrait.jsx) ---- */
+.live-portrait {
+  margin: 0;
+}
+.live-portrait-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.live-portrait-frame:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 4px;
+}
+.live-portrait-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  transition: opacity 0.6s ease;
+}
+.live-portrait-frame canvas.is-hidden {
+  opacity: 0;
+}
+.live-portrait-ascii {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.live-portrait-ascii.is-shown {
+  opacity: 1;
+}
+.live-portrait-ascii .ascii-profile {
+  width: 100%;
+  height: 100%;
+}
+.live-portrait figcaption {
+  margin-top: 0.5rem;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.live-portrait-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-color);
+  animation: portrait-blink 1.2s step-end infinite;
+}
+@keyframes portrait-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- the bio ---- */
+.about-bio p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+}
+.about-bio .about-lead {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.about-bio a {
+  color: var(--text-color);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+/* the highlighted words: a marker sweeps across each one, left to right,
+   the first time it scrolls into view (About.jsx adds .is-lit). --k makes
+   them go one after another */
+.about-keyword {
+  padding: 0 0.15em;
+  color: inherit;
+  background: linear-gradient(var(--highlight), var(--highlight)) no-repeat left
+    center / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* a word that wraps gets highlighted on both lines */
+  transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(0.5s + var(--k) * 0.45s);
+}
+.about-keyword.is-lit {
+  background-size: 100% 100%;
+}
+
+/* ---- interests graph (InterestsGraph.jsx), for now ---- */
+.about-interests {
+  width: min(440px, 100%);
+  margin: 3rem auto 0;
+}
+/* it's its own solid box: the pixel ripple (which sits behind the page)
+   can't show through it, and clicks inside it don't start a ripple
+   (.interests-graph is in NOT_BACKGROUND in PixelRipple.jsx) */
+.interests-label {
+  margin: 0;
+  text-align: center;
+}
+.interests-graph {
+  position: relative;
+  isolation: isolate;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+.interests-graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden; /* nothing drawn outside the box */
+  font-family: "Roboto Mono", monospace;
+}
+
+/* the research page's graph sits centered under the heading */
+.research-graph {
+  width: min(440px, 100%);
+  margin: 1rem auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-portrait-dot {
+    animation: none;
+  }
+  .live-portrait-frame canvas,
+  .live-portrait-ascii,
+  .about-keyword {
+    transition: none;
+  }
+}
+
+/*  ---------- mobile / touch screens ----------  */
+
+/* phones: name, portrait, notes stacked under it (no lines), then the bio */
+@media (max-width: 700px) {
+  main.about-main {
+    padding: 1rem 0;
+  }
+  .about-card {
+    padding: 1.25rem;
+  }
+  .about-name {
+    margin-bottom: 1.5rem;
+  }
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .callout-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    aspect-ratio: auto;
+  }
+  .callout-center {
+    position: static;
+    width: min(300px, 85%);
+    align-self: center;
+  }
+  .callout {
+    position: static;
+    width: 100%;
+  }
+  .callout-lines,
+  .callout-grip {
+    display: none; /* notes don't move on phones */
+  }
+}

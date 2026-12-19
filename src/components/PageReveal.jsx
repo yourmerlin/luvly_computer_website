@@ -12,8 +12,8 @@ const EASE = "cubic-bezier(0.65, 0, 0.35, 1)"; // gentle start and stop
 // one blurred layer over everything; clip-path keeps only the squares that
 // haven't cleared yet. clicks go straight through it.
 export default function PageReveal() {
-  const [done, setDone] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  const [done, setDone] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const layerRef = useRef(null);
   const welcomeRef = useRef(null);

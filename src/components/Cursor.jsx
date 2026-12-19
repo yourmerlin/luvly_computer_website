@@ -7,7 +7,7 @@ export default function Cursor() {
   useEffect(() => {
     // moving with transform (not left/top) skips page layout entirely, so the
     // wand stays smooth and doesn't slow down anything else on the page.
-    // the second translate is the wand-tip offset from styles.css.
+    // the second translate is the wand-tip offset from styles/effects.css.
     const move = (e) => {
       ref.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-2.3125rem, -1.25rem)`;
     };

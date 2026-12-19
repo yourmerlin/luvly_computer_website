@@ -1,0 +1,147 @@
+/*  fonts, colors, page basics, tags, screen-reader text  */
+
+/* Roboto Mono everywhere (html below), Inter for paragraphs so longer
+   text is easy to read, the pixel font for headings (h1-h3 below) */
+p {
+  font-family: "Inter", sans-serif;
+}
+
+/* short labels that happen to be <p>s stay monospace: statuses like
+   [in-progress], the timeline in a project's title row, small notes */
+p.status,
+.project-detail-header p,
+.interests-label,
+.model-viewer-loading {
+  font-family: "Roboto Mono", monospace;
+}
+html * {
+  box-sizing: border-box;
+}
+html {
+  font-family: "Roboto Mono", monospace;
+  --bg-color: #0005d0;
+  --text-color: white;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: none;
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3 {
+  font-family: bitcount-grid-single-square, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+html h2 {
+  font-size: 2vw;
+}
+html.light-mode {
+  --bg-color: white;
+  --text-color: #0005d0;
+}
+body {
+  width: 75%;
+  margin: 0 auto;
+}
+NAV BAR nav {
+  backdrop-filter: blur(10px);
+  background-color: transparent;
+  display: flex;
+  font-family: "Roboto Mono", monospace;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+.status {
+  padding: 0.5rem 0.5rem;
+  color: var(--text-color);
+  opacity: 75%;
+  font-size: 0.875rem;
+  font-weight: 300;
+}
+.tags {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+  flex-wrap: wrap; /* tags drop to the next line when the card gets narrow */
+}
+.tag {
+  border: 1.5px solid var(--text-color);
+  color: var(--text-color);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: "Roboto Mono", monospace;
+  max-width: 100%; /* a long tag never pokes out of the card... */
+  overflow-wrap: anywhere; /* ...it wraps inside its box instead */
+}
+
+/* read by screen readers, not shown on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* typed-in text (TypeText.jsx): home tagline, about page name */
+.type-text {
+  display: inline-grid;
+}
+.type-text-ghost,
+.type-text-typed {
+  grid-area: 1 / 1;
+}
+.type-text-ghost {
+  visibility: hidden;
+}
+.type-text-cursor {
+  animation: type-blink 1s steps(1) infinite;
+}
+@keyframes type-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-text-cursor {
+    animation: none;
+  }
+}
+
+/*  ---------- mobile / touch screens ----------  */
+
+/* the main phone layout: page width, nav, home intro, cards */
+@media (max-width: 700px) {
+  body {
+    width: 90%;
+  }
+  .tags {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0 0.5rem;
+    flex-wrap: wrap;
+  }
+  .tag {
+    border: 1.5px solid var(--text-color);
+    color: var(--text-color);
+    padding: 0.25rem 0.875rem;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: "Roboto Mono", monospace;
+  }
+
+  .tags {
+    gap: 0.375rem;
+  }
+  .tag {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+  }
+}

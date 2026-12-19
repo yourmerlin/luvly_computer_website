@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useRestoreListScroll } from "../projectPath.js";
 import Page from "../components/Page.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
@@ -7,13 +6,8 @@ import TypeText from "../components/TypeText.jsx";
 import projects from "../data/work.json";
 
 export default function Home() {
-  const [tab, setTab] = useState("all");
-
   // coming back from a project page: return to the same spot in the list
   useRestoreListScroll();
-  const visible = projects.filter(
-    (project) => tab === "all" || project.categories.includes(tab),
-  );
 
   return (
     <Page title="Merlin Enriquez">
@@ -33,7 +27,7 @@ export default function Home() {
         </div>
       </section>
       <main className="project-list">
-        {visible.map((project) => (
+        {projects.map((project) => (
           <div className="card-reveal" key={project.title}>
             <ProjectCard project={project} detailed compact />
           </div>

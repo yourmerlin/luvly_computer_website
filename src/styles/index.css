@@ -1,0 +1,14 @@
+/* every stylesheet, in order (later files win when two rules tie).
+   each file has its phone / touch-screen rules at its bottom. */
+@import "./reset.css";
+@import "./base.css";
+@import "./effects.css";
+@import "./nav.css";
+@import "./about.css";
+@import "./home.css";
+@import "./project-card.css";
+@import "./play.css";
+@import "./popup.css";
+@import "./project-page.css";
+@import "./model-viewer.css";
+@import "./interactive.css";

@@ -19,7 +19,9 @@ export default function ScrambleLink({ to, text }) {
     timer.current = setInterval(() => {
       const decoded = Math.floor((frame / TOTAL_FRAMES) * text.length);
       setShown(
-        [...text].map((letter, i) => (i < decoded ? letter : randomBit())).join("")
+        [...text]
+          .map((letter, i) => (i < decoded ? letter : randomBit()))
+          .join(""),
       );
       if (decoded >= text.length) clearInterval(timer.current);
       frame++;

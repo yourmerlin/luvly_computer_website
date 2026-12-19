@@ -8,23 +8,21 @@ const FRAME_MS = 40; // how often the random letters change
 // each time `active` turns on (a card title on hover). screen readers
 // only ever get the real text.
 export default function ScrambleText({ text, active }) {
-  const [shown, setShown] = useState(text);
+  // the random letters while it's scrambling; null = show the real text
+  const [scrambled, setScrambled] = useState(null);
 
   useEffect(() => {
-    if (!active) {
-      setShown(text);
-      return;
-    }
+    if (!active) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const start = performance.now();
     const timer = setInterval(() => {
       const settled = ((performance.now() - start) / DURATION) * text.length;
       if (settled >= text.length) {
-        setShown(text);
+        setScrambled(null);
         clearInterval(timer);
         return;
       }
-      setShown(
+      setScrambled(
         [...text]
           .map((ch, i) =>
             i < settled || ch === " "
@@ -34,12 +32,15 @@ export default function ScrambleText({ text, active }) {
           .join(""),
       );
     }, FRAME_MS);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      setScrambled(null);
+    };
   }, [active, text]);
 
   return (
     <>
-      <span aria-hidden="true">{shown}</span>
+      <span aria-hidden="true">{scrambled ?? text}</span>
       <span className="visually-hidden">{text}</span>
     </>
   );

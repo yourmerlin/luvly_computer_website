@@ -14,7 +14,8 @@ export default function ModelGallery({ poster, gallery }) {
   const label = gallery.label || "click to see 3D models!";
   const title = gallery.title || "3D models";
   const item = items[current];
-  const step = (by) => setCurrent((i) => (i + by + items.length) % items.length);
+  const step = (by) =>
+    setCurrent((i) => (i + by + items.length) % items.length);
   const posterRef = useRef(null);
   const windowRef = useRef(null);
 
@@ -69,7 +70,11 @@ export default function ModelGallery({ poster, gallery }) {
           </div>
 
           <div className="model-gallery-stage">
-            <ModelViewer key={item.path} path={item.path} alt={altFor(item.path)} />
+            <ModelViewer
+              key={item.path}
+              path={item.path}
+              alt={altFor(item.path)}
+            />
           </div>
 
           <div className="model-gallery-controls">

@@ -13,7 +13,8 @@ function webPoints(count) {
     const inner = i >= outer;
     const ringSize = inner ? count - outer : outer;
     const slot = inner ? i - outer : i;
-    const angle = (slot / ringSize) * Math.PI * 2 + (inner ? 0.6 : -Math.PI / 2);
+    const angle =
+      (slot / ringSize) * Math.PI * 2 + (inner ? 0.6 : -Math.PI / 2);
     const radius = inner ? 0.18 : 0.36;
     const wobble = Math.sin(i * 12.9898) * 0.04;
     return {
@@ -29,7 +30,10 @@ function webLines(points) {
   const lines = [];
   points.forEach((point, i) => {
     points
-      .map((other, j) => ({ j, d: Math.hypot(other.x - point.x, other.y - point.y) }))
+      .map((other, j) => ({
+        j,
+        d: Math.hypot(other.x - point.x, other.y - point.y),
+      }))
       .filter(({ j }) => j !== i)
       .sort((a, b) => a.d - b.d)
       .slice(0, 3)
@@ -48,14 +52,23 @@ function FolderWindow({ folder, onClose }) {
   const points = webPoints(folder.media.length);
   const lines = webLines(points);
   // fewer pieces get to be bigger
-  const size = folder.media.length <= 2 ? "large" : folder.media.length <= 6 ? "medium" : "small";
+  const size =
+    folder.media.length <= 2
+      ? "large"
+      : folder.media.length <= 6
+        ? "medium"
+        : "small";
 
   return (
     <PopupWindow title={folder.name} items={folder.media} onClose={onClose}>
       {(zoom) => (
         <div className={`play-web play-web-${size}`}>
           {/* viewBox matches the % positions; non-scaling-stroke keeps lines thin when stretched */}
-          <svg className="play-web-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <svg
+            className="play-web-lines"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
             {lines.map(([a, b], i) => (
               <line
                 key={i}

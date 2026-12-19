@@ -18,7 +18,9 @@ export function ThemeProvider({ children }) {
     document.documentElement.classList.toggle("light-mode", theme === "light");
     try {
       localStorage.setItem("theme", theme);
-    } catch {}
+    } catch {
+      // private browsing can block storage; the theme just won't be remembered
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));

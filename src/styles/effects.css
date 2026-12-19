@@ -1,0 +1,112 @@
+/*  custom cursor, backgrounds, page-load blur + welcome  */
+#customCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4rem;
+  height: 4rem;
+  background-image: url("../assets/magic_wand_64.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-2.3125rem, -1.25rem);
+  will-change: transform; /* Cursor.jsx moves it with transform */
+}
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+}
+a,
+button {
+  cursor: none;
+}
+#ditherCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.pixel-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.cloud-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.cloud-page {
+  --bg-color: white;
+  --text-color: #0005d0;
+  color: var(--text-color);
+}
+
+/* page load (PageReveal.jsx): a blurred layer over everything that clears
+   square by square */
+.page-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000; /* above the page, under the cursors */
+  pointer-events: none;
+  /* only the plain property: the build adds a safari version itself, and
+     writing both made the minifier keep just the safari one */
+  backdrop-filter: blur(14px);
+}
+
+/* welcome to my {"hello world"} in the middle of the blur: the brackets
+   open, then close (the animation is in PageReveal.jsx) */
+.page-welcome {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 9001;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  /* no box: the blurred page is its background. the blue glow keeps it
+     readable over light parts of the page */
+  background: transparent;
+  color: white;
+  text-shadow:
+    0 0 6px #0005d0,
+    0 0 14px #0005d0;
+  font-family: bitcount-grid-single-square, "Roboto Mono", monospace;
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0; /* faded in by PageReveal.jsx */
+}
+.page-welcome-inner {
+  display: inline-block;
+  width: 0; /* opened by PageReveal.jsx */
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+/*  ---------- mobile / touch screens ----------  */
+
+/* touch screens: no custom cursor */
+@media (hover: none) {
+  #customCursor {
+    display: none;
+  }
+}

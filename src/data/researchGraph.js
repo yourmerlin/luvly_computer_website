@@ -11,10 +11,41 @@ export const RESEARCH_NODES = {
 };
 
 export const RESEARCH_EDGES = [
-  { from: "law", dot: "left", out: "left", to: "etex", side: "top", t: 0.5, k: 45 },
-  { from: "law", dot: "right", out: "right", to: "oss", side: "top", t: 0.6, k: 45 },
+  {
+    from: "law",
+    dot: "left",
+    out: "left",
+    to: "etex",
+    side: "top",
+    t: 0.5,
+    k: 45,
+  },
+  {
+    from: "law",
+    dot: "right",
+    out: "right",
+    to: "oss",
+    side: "top",
+    t: 0.6,
+    k: 45,
+  },
   { from: "etex", dot: "right", out: "right", to: "oss", side: "left" },
   { from: "etex", dot: "left", out: "left", to: "learn", side: "left", k: 70 },
-  { from: "oss", dot: "left", out: "bottom", to: "learn", side: "top", t: 0.7, k: 40 },
-  { from: "learn", dot: "right", out: "right", to: "law", side: "right", k: 70 },
+  {
+    from: "oss",
+    dot: "left",
+    out: "bottom",
+    to: "learn",
+    side: "top",
+    t: 0.7,
+    k: 40,
+  },
+  {
+    from: "learn",
+    dot: "right",
+    out: "right",
+    to: "law",
+    side: "right",
+    k: 70,
+  },
 ];

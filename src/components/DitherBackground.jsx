@@ -127,7 +127,11 @@ export default function DitherBackground() {
 
     // lets the theme effect below recolor without restarting everything
     setColorRef.current = (name) => gl.uniform3f(uColor, ...COLORS[name]);
-    setColorRef.current(document.documentElement.classList.contains("light-mode") ? "light" : "dark");
+    setColorRef.current(
+      document.documentElement.classList.contains("light-mode")
+        ? "light"
+        : "dark",
+    );
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);

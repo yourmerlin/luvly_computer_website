@@ -1,0 +1,102 @@
+/*  home page: intro, typed tagline, ascii portrait, card list  */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.5rem 0.5rem;
+}
+
+/* home page: one wrapper per card (Home.jsx) */
+.card-reveal {
+  width: 100%;
+}
+.work-intro {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 0.5rem 0.5rem;
+}
+.work-intro-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+  text-align: left;
+}
+.work-intro-text h2 {
+  font-size: 3.5rem;
+  padding: 0.5rem 0.5rem;
+}
+.work-intro-text h4 {
+  font-size: 1.75rem;
+  padding: 0.5rem 0.5rem;
+}
+.ascii-profile {
+  flex: 0 0 min(350px, 45%);
+}
+.scroll-hello {
+  border-bottom: 3px solid var(--text-color);
+  text-align: center;
+  padding-bottom: 0.75rem;
+}
+.scroll-hello h2 {
+  font-size: 3rem;
+}
+.scroll-hello h3 {
+  padding-top: 0.5rem;
+  font-size: 2.5rem;
+}
+
+/* the arrow bobs down and glows, over and over, so people know to scroll */
+.scroll-arrow {
+  animation: arrow-pulse 1.6s ease-in-out infinite;
+}
+@keyframes arrow-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow {
+    animation: none;
+  }
+}
+.ascii-profile canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*  ---------- mobile / touch screens ----------  */
+@media (max-width: 700px) {
+  .work-intro {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .work-intro {
+    padding: 0.5rem 0;
+  }
+  .work-intro-text {
+    text-align: center;
+  }
+  /* tighter spacing so the intro doesn't eat the whole first screen */
+  .work-intro-text h2,
+  .work-intro-text h4,
+  .work-intro-text p {
+    padding: 0.35rem 0;
+  }
+  .work-intro-text p {
+    line-height: 1.5; /* stays 14px: already small, so it isn't shrunk further */
+  }
+  /* the portrait doesn't need to be as big as the screen */
+  .ascii-profile {
+    flex-basis: auto;
+    width: min(240px, 70%);
+  }
+}

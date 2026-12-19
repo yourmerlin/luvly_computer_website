@@ -106,7 +106,9 @@ function Carousel({ items, zoom, single = false, onChange }) {
   const [current, setCurrent] = useState(n); // first piece of the middle copy
 
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
   useEffect(() => {
     if (n > 0) onChangeRef.current?.(current % n);
   }, [current, n]);
@@ -129,7 +131,6 @@ function Carousel({ items, zoom, single = false, onChange }) {
       track.scrollTo({ left: centerOf(track, n), behavior: "instant" });
     }
     return () => clearTimeout(settleTimer.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);
 
   // scrolling in any direction (wheel up/down, trackpad up/down/sideways)
@@ -200,7 +201,6 @@ function Carousel({ items, zoom, single = false, onChange }) {
       box.removeEventListener("wheel", onWheel);
       cancelAnimationFrame(frame);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);
 
   if (n === 0) return null;
@@ -227,7 +227,6 @@ function Carousel({ items, zoom, single = false, onChange }) {
     const i = closestToMiddle(track);
     if (i < n || i >= 2 * n) jumpTo((i % n) + n);
   };
-
 
   const onScroll = () => {
     setCurrent(closestToMiddle(trackRef.current));
@@ -335,7 +334,9 @@ function StepSection({ heading, section, zoom }) {
           <p
             key={s}
             className={
-              s === step ? "project-detail-step is-active" : "project-detail-step"
+              s === step
+                ? "project-detail-step is-active"
+                : "project-detail-step"
             }
             aria-hidden={s !== step}
           >
@@ -367,7 +368,9 @@ export default function ProjectDetail({ project }) {
   // a gallery's "link" (or "link-1", "link-2"...) makes its title clickable:
   // a web address, or a file in public/ like a slideshow pdf
   const galleryLink = (g) => {
-    const key = Object.keys(g).find((k) => k === "link" || k.startsWith("link-"));
+    const key = Object.keys(g).find(
+      (k) => k === "link" || k.startsWith("link-"),
+    );
     const url = key && asList(g[key])[0];
     if (!url) return null;
     return /^https?:\/\//i.test(url) ? url : mediaSrc(url);
@@ -383,145 +386,145 @@ export default function ProjectDetail({ project }) {
 
   return (
     <>
-        <article className="project-detail project-page">
-          <div className="project-detail-scroll">
-            {/* main media, full width on top */}
-            {project.media && (
-              <div className="project-detail-media project-detail-hero">
-                {/* "models" in the json: the picture opens a window of 3D
+      <article className="project-detail project-page">
+        <div className="project-detail-scroll">
+          {/* main media, full width on top */}
+          {project.media && (
+            <div className="project-detail-media project-detail-hero">
+              {/* "models" in the json: the picture opens a window of 3D
                     models to flip through instead of zooming in */}
-                {project.models ? (
-                  <ModelGallery poster={project.media} gallery={project.models} />
-                ) : (
-                  <Piece path={project.media} zoom={zoom} />
-                )}
-              </div>
-            )}
-            {/* row 1 (under the media): title | timeline | tools.
-             */}
-            <header className="project-detail-header">
-              <div className="project-detail-box">
-                <span className="project-detail-label">title</span>
-                <h2>{project.title}</h2>
-                {(link || project.github) && (
-                  <div className="project-detail-links">
-                    {link && (
-                      <a
-                        className="project-detail-link"
-                        href={fullUrl(link)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        visit the project ↗
-                      </a>
-                    )}
-                    {project.github && (
-                      <a
-                        className="project-detail-link"
-                        href={fullUrl(project.github)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        view the code ↗
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-              {/* experiments have a status ("in-progress", "done")
-                  instead of a timeline */}
-              {!project.timeline && project.status ? (
-                <div className="project-detail-box">
-                  <span className="project-detail-label">status</span>
-                  <p>{project.status}</p>
-                </div>
+              {project.models ? (
+                <ModelGallery poster={project.media} gallery={project.models} />
               ) : (
-                <div className="project-detail-box">
-                  <span className="project-detail-label">timeline</span>
-                  <p>{project.timeline || "—"}</p>
+                <Piece path={project.media} zoom={zoom} />
+              )}
+            </div>
+          )}
+          {/* row 1 (under the media): title | timeline | tools.
+           */}
+          <header className="project-detail-header">
+            <div className="project-detail-box">
+              <span className="project-detail-label">title</span>
+              <h2>{project.title}</h2>
+              {(link || project.github) && (
+                <div className="project-detail-links">
+                  {link && (
+                    <a
+                      className="project-detail-link"
+                      href={fullUrl(link)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      visit the project ↗
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      className="project-detail-link"
+                      href={fullUrl(project.github)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      view the code ↗
+                    </a>
+                  )}
                 </div>
               )}
+            </div>
+            {/* experiments have a status ("in-progress", "done")
+                  instead of a timeline */}
+            {!project.timeline && project.status ? (
               <div className="project-detail-box">
-                <span className="project-detail-label">tools</span>
-                {tools.length > 0 ? (
-                  <ul className="tags">
-                    {tools.map((tool) => (
-                      <li className="tag" key={tool}>
-                        {tool}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>—</p>
-                )}
+                <span className="project-detail-label">status</span>
+                <p>{project.status}</p>
               </div>
-            </header>
+            ) : (
+              <div className="project-detail-box">
+                <span className="project-detail-label">timeline</span>
+                <p>{project.timeline || "—"}</p>
+              </div>
+            )}
+            <div className="project-detail-box">
+              <span className="project-detail-label">tools</span>
+              {tools.length > 0 ? (
+                <ul className="tags">
+                  {tools.map((tool) => (
+                    <li className="tag" key={tool}>
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>—</p>
+              )}
+            </div>
+          </header>
 
-            {/* each section: label | writing, then its pieces full width
+          {/* each section: label | writing, then its pieces full width
                 underneath. description + context show one piece at a time,
                 process + reflection (+ galleries) three across */}
-            {[
-              ["description", description, null, true],
-              ["context", context, null, true],
-              ["interactive"],
-              ["process", process],
-              ["reflection", reflection],
-              ["gallery", gallery],
-              ...galleries,
-            ].map(([name, s, href, single]) => {
-              // an interactive piece (its own little site) people can open
-              // and play with: after the context, so the page explains how
-              // it works before you try it
-              if (name === "interactive") {
-                return (
-                  project.interactive && (
-                    <InteractivePiece key={name} piece={project.interactive} />
-                  )
-                );
-              }
-              if (!has(s)) return null;
-              const heading = href ? (
-                <h3>
-                  <a
-                    className="project-detail-title-link"
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {name} ↗
-                  </a>
-                </h3>
-              ) : (
-                <h3>{name}</h3>
-              );
-              if (s.stepOf && s.media.length > 0) {
-                return (
-                  <StepSection
-                    key={name}
-                    heading={heading}
-                    section={s}
-                    zoom={zoom}
-                  />
-                );
-              }
+          {[
+            ["description", description, null, true],
+            ["context", context, null, true],
+            ["interactive"],
+            ["process", process],
+            ["reflection", reflection],
+            ["gallery", gallery],
+            ...galleries,
+          ].map(([name, s, href, single]) => {
+            // an interactive piece (its own little site) people can open
+            // and play with: after the context, so the page explains how
+            // it works before you try it
+            if (name === "interactive") {
               return (
-                <Section
+                project.interactive && (
+                  <InteractivePiece key={name} piece={project.interactive} />
+                )
+              );
+            }
+            if (!has(s)) return null;
+            const heading = href ? (
+              <h3>
+                <a
+                  className="project-detail-title-link"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {name} ↗
+                </a>
+              </h3>
+            ) : (
+              <h3>{name}</h3>
+            );
+            if (s.stepOf && s.media.length > 0) {
+              return (
+                <StepSection
                   key={name}
                   heading={heading}
-                  media={
-                    s.media.length > 0 && (
-                      <Carousel items={s.media} zoom={zoom} single={single} />
-                    )
-                  }
-                >
-                  {paragraphs(s.text)}
-                </Section>
+                  section={s}
+                  zoom={zoom}
+                />
               );
-            })}
-          </div>
-        </article>
-        {/* click a piece to see it big, click around it to go back */}
-        {zoomLayer}
+            }
+            return (
+              <Section
+                key={name}
+                heading={heading}
+                media={
+                  s.media.length > 0 && (
+                    <Carousel items={s.media} zoom={zoom} single={single} />
+                  )
+                }
+              >
+                {paragraphs(s.text)}
+              </Section>
+            );
+          })}
+        </div>
+      </article>
+      {/* click a piece to see it big, click around it to go back */}
+      {zoomLayer}
     </>
   );
 }

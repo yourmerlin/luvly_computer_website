@@ -1,0 +1,217 @@
+/*  project cards (ProjectCard.jsx) + their small pop-up  */
+.project-card {
+  --bg-color: white;
+  --text-color: #0005d0;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  gap: 1rem;
+  padding: 0.75rem;
+  text-align: left;
+  border: 3px solid transparent;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: var(--text-color);
+  box-shadow: 10px 20px 10px rgba(0, 0, 0, 0.244);
+  transform: scale(1.05);
+}
+.project-card-media {
+  flex: 0 0 40%; /* same slot size on every card */
+  height: 240px; /* same on every card; images shrink to fit inside */
+  display: flex;
+  align-items: center; /* image sits in the middle of its slot */
+  justify-content: center;
+}
+.project-card-media img,
+.project-card-media video {
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border: 3px solid var(--text-color);
+}
+.project-card-text {
+  flex: 1;
+  min-width: 0;
+  min-height: 4rem;
+  color: var(--text-color);
+}
+.project-card-text h3 {
+  color: var(--text-color);
+  padding: 0.5rem;
+  font-size: 24px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.project-card-text h3 a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+.project-card-text h3 a:hover {
+  text-decoration: underline;
+}
+.project-card-text p {
+  padding: 0.5rem;
+  text-align: left;
+}
+.project-card-link {
+  display: inline-block;
+  padding: 0.5rem;
+  color: var(--text-color);
+  background: transparent;
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+}
+
+/* project card -> pop-up (ProjectCard.jsx) */
+.project-card:focus-visible {
+  outline: none;
+  border-color: var(--text-color);
+}
+.project-popup {
+  flex: 1;
+  overflow-y: auto; /* long descriptions + galleries scroll inside the window */
+  padding: 1.5rem;
+}
+
+/* big media on the left, info on the right */
+.project-popup-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.project-popup-media {
+  flex: 0 0 60%;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.project-popup-media img,
+.project-popup-media video {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 65vh; /* whole image, never cropped */
+  border: 1px solid var(--text-color);
+}
+.project-popup-info {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.project-popup-info p {
+  padding: 0.5rem;
+}
+.project-popup-heading {
+  padding: 2rem 0 0.5rem;
+  font-size: 16px;
+}
+
+/* the gallery scrolls with the rest of the pop-up instead of on its own */
+.project-popup .gallery-grid {
+  overflow: visible;
+  padding: 0;
+}
+
+/* home page cards (compact): stacked, title + tools on top, then the gif
+   across the whole card. the gif still scales to fit (no cropping), since
+   some gifs are wide and some are nearly square */
+.project-card-compact {
+  flex-direction: column;
+  align-items: stretch;
+}
+.project-card-compact .project-card-text {
+  order: -1; /* above the gif */
+  min-height: 0;
+}
+.project-card-compact .project-card-media img,
+.project-card-compact .project-card-media video {
+  border: none;
+}
+.project-card-compact .project-card-media {
+  flex: none;
+  width: 100%;
+  height: 450px;
+}
+
+/* carousel (ProjectCard.jsx): the pieces sit in a row at full card
+   height; the row glides left while the card is hovered */
+.card-carousel {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.card-carousel-track {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  will-change: transform; /* moved by ProjectCard.jsx */
+}
+.project-card-compact .card-carousel-track img,
+.project-card-compact .card-carousel-track video {
+  flex: none;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  max-height: none;
+}
+
+/* card description: cut off after a few lines (with …) so every card stays the same size */
+.project-card-text .project-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+/* home page cards are links: no link colors or underline */
+a.project-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*  ---------- mobile / touch screens ----------  */
+@media (max-width: 700px) {
+  .project-card {
+    flex-direction: column;
+  }
+  .project-card-media {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+  .project-card-text h3 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* pop-ups: media on top, info underneath */
+@media (max-width: 700px) {
+  .project-popup {
+    padding: 1rem;
+  }
+  .project-popup-main {
+    flex-direction: column;
+  }
+  .project-popup-media {
+    flex: none;
+  }
+}
+
+/* home cards: a shorter picture area */
+@media (max-width: 700px) {
+  .project-card-compact .project-card-media {
+    height: 260px;
+  }
+}

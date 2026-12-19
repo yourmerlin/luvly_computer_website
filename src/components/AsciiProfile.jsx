@@ -14,7 +14,7 @@ const ROWS = Math.round(COLS / CELL_ASPECT); // photo is square
 const LEVELS = 12; // how many size/stroke steps each glyph comes in
 const FPS = 10; // slow on purpose
 const FONT = '"Roboto Mono", monospace';
-// same as --text-color in styles.css (read here because the css variable
+// same as --text-color in styles/base.css (read here because the css variable
 // only updates after this component's effect runs on a theme switch)
 const COLORS = { dark: "white", light: "#0005d0" };
 
@@ -33,7 +33,9 @@ function sampleImage(img) {
 
   const lum = new Float32Array(COLS * ROWS);
   for (let i = 0; i < lum.length; i++) {
-    const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2];
+    const r = data[i * 4],
+      g = data[i * 4 + 1],
+      b = data[i * 4 + 2];
     lum[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   }
 
@@ -48,22 +50,34 @@ function sampleImage(img) {
   // sobel edges
   const edge = new Float32Array(COLS * ROWS);
   const at = (x, y) =>
-    lum[Math.min(ROWS - 1, Math.max(0, y)) * COLS + Math.min(COLS - 1, Math.max(0, x))];
+    lum[
+      Math.min(ROWS - 1, Math.max(0, y)) * COLS +
+        Math.min(COLS - 1, Math.max(0, x))
+    ];
   let maxE = 0;
   for (let y = 0; y < ROWS; y++) {
     for (let x = 0; x < COLS; x++) {
       const gx =
-        at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) -
-        at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1);
+        at(x + 1, y - 1) +
+        2 * at(x + 1, y) +
+        at(x + 1, y + 1) -
+        at(x - 1, y - 1) -
+        2 * at(x - 1, y) -
+        at(x - 1, y + 1);
       const gy =
-        at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) -
-        at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1);
+        at(x - 1, y + 1) +
+        2 * at(x, y + 1) +
+        at(x + 1, y + 1) -
+        at(x - 1, y - 1) -
+        2 * at(x, y - 1) -
+        at(x + 1, y - 1);
       const e = Math.hypot(gx, gy);
       edge[y * COLS + x] = e;
       if (e > maxE) maxE = e;
     }
   }
-  for (let i = 0; i < edge.length; i++) edge[i] = Math.sqrt(edge[i] / (maxE || 1));
+  for (let i = 0; i < edge.length; i++)
+    edge[i] = Math.sqrt(edge[i] / (maxE || 1));
 
   // vignette centred on the face so the busy window/wall fall away
   const focus = new Float32Array(COLS * ROWS);
@@ -123,18 +137,24 @@ function buildAtlas(cellW, cellH, color) {
 
 // active={false} pauses the animation (e.g. while it's faded out on the
 // about page) so a hidden portrait doesn't keep redrawing
-export default function AsciiProfile({ active = true }) {
+// onLight: drawn on a white card (blue ink), whatever the theme is
+export default function AsciiProfile({ active = true, onLight = false }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const activeRef = useRef(active);
-  activeRef.current = active;
-  const { theme } = useTheme();
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+  const { theme: siteTheme } = useTheme();
+  const theme = onLight ? "light" : siteTheme;
 
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     let grid = null;
     let sprites = null;
@@ -145,8 +165,8 @@ export default function AsciiProfile({ active = true }) {
     let visible = true;
     let cancelled = false;
 
-    // white ink on pink (dark mode) = bright parts get the ink;
-    // pink ink on white (light mode) = dark parts get the ink
+    // white ink on blue (dark mode) = bright parts get the ink;
+    // blue ink on white (light mode, or a white card) = dark parts get it
     const inkIsLight = theme !== "light";
 
     function resize() {
@@ -184,17 +204,22 @@ export default function AsciiProfile({ active = true }) {
 
           // each cell drifts between 1 and 0 on its own slow clock;
           // mid-tones flip the most, extremes stay put
-          const flick = Math.sin(t * (0.25 + seed[i] * 0.5) + seed[i] * 6.283) * 0.16;
+          const flick =
+            Math.sin(t * (0.25 + seed[i] * 0.5) + seed[i] * 6.283) * 0.16;
           const g = ink > 0.52 + flick ? 1 : 0;
 
           const k = Math.min(LEVELS - 1, Math.floor(ink * LEVELS));
           ctx.globalAlpha = 0.18 + 0.82 * ink;
           ctx.drawImage(
             atlas,
-            k * spriteW, g * spriteH, spriteW, spriteH,
+            k * spriteW,
+            g * spriteH,
+            spriteW,
+            spriteH,
             x * cellW + cellW / 2 - spriteW / 2,
             y * cellH + cellH / 2 - spriteH / 2,
-            spriteW, spriteH,
+            spriteW,
+            spriteH,
           );
         }
       }

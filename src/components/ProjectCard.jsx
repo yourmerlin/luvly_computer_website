@@ -108,7 +108,9 @@ export default function ProjectCard({
   // the carousel slides while the card is hovered or focused. phones can't
   // hover, so there it just plays
   const [hovered, setHovered] = useState(false);
-  const [canHover] = useState(() => window.matchMedia("(hover: hover)").matches);
+  const [canHover] = useState(
+    () => window.matchMedia("(hover: hover)").matches,
+  );
   const hoverProps = {
     onMouseEnter: () => setHovered(true),
     onMouseLeave: () => setHovered(false),
@@ -130,40 +132,40 @@ export default function ProjectCard({
 
   const cardContents = (
     <>
-        {/* media is optional: projects without an image yet just skip it */}
-        {slides.length > 1 ? (
-          <div className="project-card-media">
-            <CardCarousel items={slides} playing={hovered || !canHover} />
-          </div>
-        ) : (
-          cardMedia && (
-            <div className="project-card-media">
-              <CardMedia path={cardMedia} />
-            </div>
-          )
-        )}
-
-        <div className="project-card-text">
-          <h3>
-            <ScrambleText text={project.title} active={hovered} />
-          </h3>
-          {/* status and tools are optional */}
-          {project.status && <p className="status">[{project.status}]</p>}
-          {project.tools && (
-            <ul className="tags">
-              {project.tools.map((tag) => (
-                <li className="tag" key={tag}>
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
-          {/* only the first few lines show here; the full write-up is on
-              the project's page (or in the pop-up) */}
-          {!compact && paragraphs.length > 0 && (
-            <p className="project-card-description">{paragraphs.join(" ")}</p>
-          )}
+      {/* media is optional: projects without an image yet just skip it */}
+      {slides.length > 1 ? (
+        <div className="project-card-media">
+          <CardCarousel items={slides} playing={hovered || !canHover} />
         </div>
+      ) : (
+        cardMedia && (
+          <div className="project-card-media">
+            <CardMedia path={cardMedia} />
+          </div>
+        )
+      )}
+
+      <div className="project-card-text">
+        <h3>
+          <ScrambleText text={project.title} active={hovered} />
+        </h3>
+        {/* status and tools are optional */}
+        {project.status && <p className="status">[{project.status}]</p>}
+        {project.tools && (
+          <ul className="tags">
+            {project.tools.map((tag) => (
+              <li className="tag" key={tag}>
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+        {/* only the first few lines show here; the full write-up is on
+              the project's page (or in the pop-up) */}
+        {!compact && paragraphs.length > 0 && (
+          <p className="project-card-description">{paragraphs.join(" ")}</p>
+        )}
+      </div>
     </>
   );
 
@@ -172,7 +174,9 @@ export default function ProjectCard({
   if (detailed) {
     return (
       <Link
-        className={compact ? "project-card project-card-compact" : "project-card"}
+        className={
+          compact ? "project-card project-card-compact" : "project-card"
+        }
         to={projectPath(project, base)}
         aria-label={`open ${project.title}`}
         onClick={saveListScroll}
@@ -200,10 +204,7 @@ export default function ProjectCard({
       {/* kept outside the <article> so clicks inside the pop-up (like ×)
           don't bubble up to the card and open it again */}
       {open && (
-        <PopupWindow
-          title={project.title}
-          onClose={() => setOpen(false)}
-        >
+        <PopupWindow title={project.title} onClose={() => setOpen(false)}>
           {(zoom) => (
             <div className="project-popup">
               <div className="project-popup-main">

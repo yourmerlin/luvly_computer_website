@@ -17,7 +17,7 @@ export default function Page({
   }, [title]);
 
   return (
-    // cloud pages also get blue text (see .cloud-page in styles.css)
+    // cloud pages also get blue text (see .cloud-page in styles/effects.css)
     <div
       className={
         [className, cloud && "cloud-page"].filter(Boolean).join(" ") ||
@@ -28,7 +28,9 @@ export default function Page({
       {cloud && (
         <div
           className="cloud-bg"
-          style={{ backgroundImage: `url(${asset("main_imgs/pixelcloud.png")})` }}
+          style={{
+            backgroundImage: `url(${asset("main_imgs/pixelcloud.png")})`,
+          }}
         />
       )}
       <Nav themeToggle={themeToggle} />

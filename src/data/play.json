@@ -72,8 +72,6 @@
     "name": "time based",
     "x": 78,
     "y": 70,
-    "media": [
-      "play_imgs/time_based/Enriquez_Memories_AnimationProject.webm"
-    ]
+    "media": ["play_imgs/time_based/Enriquez_Memories_AnimationProject.webm"]
   }
 ]

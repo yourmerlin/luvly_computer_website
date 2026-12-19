@@ -10,6 +10,9 @@ the site is react now (vite + react router)
 npm install      # first time only
 npm run dev      # opens a local version that updates as you save
 npm run build    # makes the final site in dist/
+npm run preview  # shows that final site locally (check this before pushing)
+npm run lint     # checks the code for bugs and unused code (eslint)
+npm run format   # tidies the formatting of every file (prettier)
 ```
 
 - pushing to main deploys to netlify automatically (settings in `netlify.toml`)
@@ -39,7 +42,16 @@ src/
     play.json       the play page folders and their pieces
     alt.json        alt text for every image, keyed by its path
     researchGraph.js  the boxes + arrows on the research page
-  styles/       reset.css + styles.css (fonts are at the top of styles.css)
+  styles/       one stylesheet per area, loaded in order by index.css.
+                each file keeps its phone / touch-screen rules at its bottom
+    base.css          fonts, colors, page basics, tags
+    effects.css       cursor, backgrounds, the page-load blur + welcome
+    nav.css           nav bar + footer
+    about.css, home.css, play.css            one per page
+    project-card.css  the cards (+ their small pop-up)
+    popup.css         pop-up windows + the zoomed view
+    project-page.css  a project's own page
+    model-viewer.css, interactive.css        3D models, interactive pieces
   assets/       images bundled into the code (the wand cursor)
 
 public/         served as-is; paths in the json are relative to here
@@ -53,5 +65,3 @@ public/         served as-is; paths in the json are relative to here
   play_imgs/    one folder per play category (design, paintings, ...)
   experiments_imgs/
 ```
-
-

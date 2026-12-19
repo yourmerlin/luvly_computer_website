@@ -1,0 +1,144 @@
+/*  3D models (ModelViewer.jsx) + the 3D gallery (ModelGallery.jsx)  */
+
+/* 3D model you can spin (ModelViewer.jsx) */
+.model-viewer {
+  width: 100%;
+}
+.model-viewer model-viewer,
+.model-viewer-loading {
+  display: block;
+  width: 100%;
+  /* square and at least 420px tall (less on short phone screens) so the
+     model has room to be spun around */
+  aspect-ratio: 1 / 1;
+  min-height: min(420px, 70vh);
+  margin: 0;
+  background: transparent;
+  --poster-color: transparent;
+}
+.model-viewer-loading {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+/* the main media at the top of a project page is full width, so the model
+   gets a wide stage instead of a square */
+.project-detail-hero .model-viewer model-viewer,
+.project-detail-hero .model-viewer-loading {
+  aspect-ratio: 16 / 9;
+  min-height: min(480px, 70vh);
+}
+.model-viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 12px;
+}
+.model-viewer-toggle {
+  min-height: 24px;
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+.model-viewer-toggle[aria-pressed="true"] {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* the main picture: hover shows "click to see 3D models!" */
+.model-gallery-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+.model-gallery-poster img,
+.model-gallery-poster video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.model-gallery-poster:hover,
+.model-gallery-poster:focus-visible {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* the window: model in the middle, prev / caption / next, then the hours */
+.model-gallery {
+  color: #0005d0;
+}
+.model-gallery-stage {
+  flex: 1;
+  min-height: 0;
+  padding: 0.5rem 1rem 0;
+}
+.model-gallery-stage .model-viewer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.model-gallery-stage .model-viewer model-viewer,
+.model-gallery-stage .model-viewer-loading {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+  height: auto;
+}
+.model-gallery-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+}
+.model-gallery-caption {
+  padding: 0;
+  text-align: center;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.85rem;
+}
+.model-gallery-controls button,
+.model-gallery-picker button {
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid #0005d0;
+  background: transparent;
+  color: #0005d0;
+  font: inherit;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.model-gallery-controls button:hover,
+.model-gallery-picker button:hover,
+.model-gallery-picker button.is-active {
+  background-color: #0005d0;
+  color: white;
+}
+.model-gallery-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0 1rem 1rem;
+  list-style: none;
+}
+.model-gallery-picker button {
+  min-width: 2.25rem;
+  padding: 0.3rem 0.5rem;
+}
+html.model-gallery-open {
+  overflow: hidden;
+}
