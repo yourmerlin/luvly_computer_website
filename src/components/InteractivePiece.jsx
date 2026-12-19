@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import asset from "../asset.js";
 import { openFrom } from "../windowOpen.js";
 
@@ -93,27 +94,31 @@ export default function InteractivePiece({ piece }) {
         </button>
       </div>
 
-      {open && (
-        <div
-          ref={windowRef}
-          className="interactive-window"
-          role="dialog"
-          aria-modal="true"
-          aria-label={piece.title || "interactive piece"}
-        >
-          <div className="interactive-window-bar">
-            <span>{piece.title || "interactive"}</span>
-            <button onClick={() => setOpen(false)} aria-label="close">
-              × close
-            </button>
-          </div>
-          <iframe
-            src={src}
-            title={piece.title || "interactive piece"}
-            allow="fullscreen"
-          />
-        </div>
-      )}
+      {/* drawn at the end of <body>, not inside the page: the page's paper
+          shape (PageTurn.jsx) would otherwise trap a full-screen window */}
+      {open &&
+        createPortal(
+          <div
+            ref={windowRef}
+            className="interactive-window"
+            role="dialog"
+            aria-modal="true"
+            aria-label={piece.title || "interactive piece"}
+          >
+            <div className="interactive-window-bar">
+              <span>{piece.title || "interactive"}</span>
+              <button onClick={() => setOpen(false)} aria-label="close">
+                × close
+              </button>
+            </div>
+            <iframe
+              src={src}
+              title={piece.title || "interactive piece"}
+              allow="fullscreen"
+            />
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }

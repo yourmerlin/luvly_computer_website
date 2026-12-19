@@ -14,7 +14,7 @@
   padding-top: 0.5rem;
 }
 
-/* the "click to view + interact" button: blue with white text on hover */
+/* the "click to view + interact" button: fills in on hover */
 .interactive-open-button {
   transition:
     background-color 0.2s ease,
@@ -22,9 +22,9 @@
 }
 .interactive-open-button:hover,
 .interactive-open-button:focus-visible {
-  background-color: #0005d0;
-  border-color: #0005d0;
-  color: white;
+  background-color: var(--text-color);
+  border-color: var(--text-color);
+  color: var(--bg-color);
 }
 .interactive-poster {
   position: relative;
@@ -80,6 +80,9 @@
 
 /* the piece itself, full screen, above the nav */
 .interactive-window {
+  /* it lives at the end of <body>, so it brings the page's colors along */
+  --bg-color: white;
+  --text-color: #0005d0;
   position: fixed;
   inset: 0;
   z-index: 100;

@@ -119,8 +119,7 @@ export default function About() {
 
           <div className="about-layout">
             <CalloutStage center={<LivePortrait />} notes={NOTES} />
-
-            <section className="about-bio">
+            <div className="about-bio">
               <p className="about-lead">
                 I am a <Keyword>creative technologist</Keyword>,{" "}
                 <Keyword order={1}>researcher</Keyword>, and{" "}
@@ -166,14 +165,20 @@ export default function About() {
                 house in our school’s parking lot. I’m always finding ways to
                 get involved in my community and give back :-)
               </p>
+            </div>
+
+            {/* its own section with its own heading: the graph of what i'm
+                thinking about (sits under the portrait, see about.css) */}
+            <section
+              className="about-interests"
+              aria-labelledby="interests-heading"
+            >
+              <h3 id="interests-heading" className="interests-label">
+                thinking about...
+              </h3>
+              <InterestsGraph />
             </section>
           </div>
-
-          {/* for now: the interests graph (folders are coming later) */}
-          <section className="about-interests">
-            <p className="interests-label">thinking about...</p>
-            <InterestsGraph />
-          </section>
         </div>
       </main>
     </Page>

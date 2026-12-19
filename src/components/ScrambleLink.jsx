@@ -7,7 +7,8 @@ const TOTAL_FRAMES = 12; // whole word decodes in ~half a second, long or short
 const randomBit = () => (Math.random() < 0.5 ? "0" : "1");
 
 // nav link that scrambles into binary on hover, then decodes back left to right
-export default function ScrambleLink({ to, text }) {
+// any other props (className, aria-current...) go on the link
+export default function ScrambleLink({ to, text, ...rest }) {
   const [shown, setShown] = useState(text);
   const timer = useRef(null);
 
@@ -32,7 +33,13 @@ export default function ScrambleLink({ to, text }) {
   useEffect(() => () => clearInterval(timer.current), []);
 
   return (
-    <Link to={to} aria-label={text} onMouseEnter={scramble} onFocus={scramble}>
+    <Link
+      {...rest}
+      to={to}
+      aria-label={text}
+      onMouseEnter={scramble}
+      onFocus={scramble}
+    >
       {/* screen readers get the real word from aria-label, not the 0s and 1s */}
       <span aria-hidden="true">{shown}</span>
     </Link>

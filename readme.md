@@ -44,6 +44,8 @@ src/
     researchGraph.js  the boxes + arrows on the research page
   styles/       one stylesheet per area, loaded in order by index.css.
                 each file keeps its phone / touch-screen rules at its bottom
+    reset.css         loaded first (once) so every browser starts from the
+                      same blank defaults
     base.css          fonts, colors, page basics, tags
     effects.css       cursor, backgrounds, the page-load blur + welcome
     nav.css           nav bar + footer

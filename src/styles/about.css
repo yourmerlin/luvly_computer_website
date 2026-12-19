@@ -1,4 +1,4 @@
-/*  about page: white card with the name, portrait + notes, bio, interests  */
+/*  about page: a card with the name, portrait + notes, bio, interests  */
 
 main.about-main {
   box-sizing: border-box;
@@ -7,12 +7,13 @@ main.about-main {
   margin: 0 auto;
   padding: 2rem;
 }
-/* a white card like the project cards: blue on white whatever the theme,
-   so everything inside uses these two colors */
+/* a card like the project cards (its colors swap with the theme, see
+   --card-bg in base.css), so everything inside uses these two colors */
 .about-card {
-  --bg-color: white;
-  --text-color: #0005d0;
-  --highlight: rgb(0 5 208 / 0.16); /* the marker: the same blue, see-through */
+  --bg-color: var(--card-bg);
+  --text-color: var(--card-text);
+  /* the marker: the text color, see-through */
+  --highlight: color-mix(in srgb, var(--text-color) 20%, transparent);
   padding: 2.5rem;
   background-color: var(--bg-color);
   color: var(--text-color);
@@ -28,11 +29,25 @@ main.about-main {
 }
 
 /* portrait + notes on the left, the bio on the right */
+/* portrait on the left with the interests graph under it, bio on the
+   right. (in the html the bio comes before the graph, so on phones and
+   for screen readers it reads portrait -> bio -> interests) */
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 3rem;
+  grid-template-rows: auto 1fr; /* a long bio stretches row 2, not row 1 */
+  grid-template-areas:
+    "portrait bio"
+    "interests bio";
+  column-gap: 3rem;
+  row-gap: 1.5rem;
   align-items: start;
+}
+.callout-stage {
+  grid-area: portrait;
+}
+.about-bio {
+  grid-area: bio;
 }
 
 /* ---- the portrait with notes around it (CalloutStage.jsx) ---- */
@@ -217,8 +232,9 @@ main.about-main {
 
 /* ---- interests graph (InterestsGraph.jsx), for now ---- */
 .about-interests {
+  grid-area: interests;
   width: min(440px, 100%);
-  margin: 3rem auto 0;
+  justify-self: center;
 }
 /* it's its own solid box: the pixel ripple (which sits behind the page)
    can't show through it, and clicks inside it don't start a ripple
@@ -242,12 +258,6 @@ main.about-main {
   height: auto;
   overflow: hidden; /* nothing drawn outside the box */
   font-family: "Roboto Mono", monospace;
-}
-
-/* the research page's graph sits centered under the heading */
-.research-graph {
-  width: min(440px, 100%);
-  margin: 1rem auto 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -276,6 +286,11 @@ main.about-main {
   }
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "portrait"
+      "bio"
+      "interests";
     gap: 2rem;
   }
   .callout-stage {

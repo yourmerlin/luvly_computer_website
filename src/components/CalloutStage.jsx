@@ -1,14 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
-const NUDGE = 0.02; // how far an arrow key moves a note (share of the stage)
+const NUDGE = 0.02;
 
-// a thing in the middle (`center`, the portrait) with little notes around
-// it, each tied to it by a thin line, like labels on a diagram. drag a
-// note by its title bar (or focus the bar and use the arrow keys) and its
-// line follows. on phones the notes just stack underneath (no lines).
-//
-// notes: [{ id, title, x, y, body }] with x / y as where its top left
-// starts, as a share of the stage's width / height (0 to 1)
 export default function CalloutStage({ center, notes }) {
   const stageRef = useRef(null);
   const centerRef = useRef(null);
@@ -19,7 +12,6 @@ export default function CalloutStage({ center, notes }) {
   );
   const drag = useRef(null);
 
-  // keep a note fully inside the stage
   const clamp = (id, x, y) => {
     const stage = stageRef.current.getBoundingClientRect();
     const note = noteRefs.current[id].getBoundingClientRect();
@@ -68,8 +60,6 @@ export default function CalloutStage({ center, notes }) {
     }));
   };
 
-  // draw each line: from the note's nearest side, a short straight bit,
-  // then across to the nearest point on the portrait (with a small square)
   useLayoutEffect(() => {
     const stageEl = stageRef.current;
     const draw = () => {
@@ -83,7 +73,6 @@ export default function CalloutStage({ center, notes }) {
         const sx = (fromLeft ? note.right : note.left) - stage.left;
         const sy = note.top + Math.min(18, note.height / 2) - stage.top;
         const bend = sx + (fromLeft ? 28 : -28);
-        // nearest point on the portrait to the bend
         const px = Math.min(
           Math.max(bend, c.left - stage.left),
           c.right - stage.left,

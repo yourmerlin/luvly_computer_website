@@ -109,7 +109,7 @@ export default function LivePortrait() {
               isAscii ? "live-portrait-ascii is-shown" : "live-portrait-ascii"
             }
           >
-            <AsciiProfile active={isAscii} onLight />
+            <AsciiProfile active={isAscii} onCard />
           </span>
         )}
       </button>

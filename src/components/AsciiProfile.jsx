@@ -8,14 +8,12 @@ import asset from "../asset.js";
 // edges in the photo get extra weight so the face/hat read with some depth,
 // and a slow wave + per-cell flicker keeps it gently changing over time.
 
-const COLS = 84; // characters across
-const CELL_ASPECT = 1.5; // cell height / width (digits are tall)
-const ROWS = Math.round(COLS / CELL_ASPECT); // photo is square
-const LEVELS = 12; // how many size/stroke steps each glyph comes in
-const FPS = 10; // slow on purpose
+const COLS = 84;
+const CELL_ASPECT = 1.5;
+const ROWS = Math.round(COLS / CELL_ASPECT);
+const LEVELS = 12;
+const FPS = 10;
 const FONT = '"Roboto Mono", monospace';
-// same as --text-color in styles/base.css (read here because the css variable
-// only updates after this component's effect runs on a theme switch)
 const COLORS = { dark: "white", light: "#0005d0" };
 
 const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -137,8 +135,9 @@ function buildAtlas(cellW, cellH, color) {
 
 // active={false} pauses the animation (e.g. while it's faded out on the
 // about page) so a hidden portrait doesn't keep redrawing
-// onLight: drawn on a white card (blue ink), whatever the theme is
-export default function AsciiProfile({ active = true, onLight = false }) {
+// onCard: drawn on a card, which is the opposite color of the page
+// (see --card-bg in styles/base.css), so it takes the other theme's ink
+export default function AsciiProfile({ active = true, onCard = false }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const activeRef = useRef(active);
@@ -146,7 +145,8 @@ export default function AsciiProfile({ active = true, onLight = false }) {
     activeRef.current = active;
   }, [active]);
   const { theme: siteTheme } = useTheme();
-  const theme = onLight ? "light" : siteTheme;
+  const flipped = siteTheme === "light" ? "dark" : "light";
+  const theme = onCard ? flipped : siteTheme;
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -166,7 +166,7 @@ export default function AsciiProfile({ active = true, onLight = false }) {
     let cancelled = false;
 
     // white ink on blue (dark mode) = bright parts get the ink;
-    // blue ink on white (light mode, or a white card) = dark parts get it
+    // blue ink on white (light mode, or a card in dark mode) = dark parts get it
     const inkIsLight = theme !== "light";
 
     function resize() {

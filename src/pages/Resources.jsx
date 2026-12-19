@@ -1,6 +1,6 @@
 import Page from "../components/Page.jsx";
 
-// coming soon !
+// building soon...
 export default function Resources() {
   return <Page title="resources" />;
 }

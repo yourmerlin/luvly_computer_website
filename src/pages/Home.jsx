@@ -3,10 +3,19 @@ import Page from "../components/Page.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import AsciiProfile from "../components/AsciiProfile.jsx";
 import TypeText from "../components/TypeText.jsx";
+import RetypeText from "../components/RetypeText.jsx";
+
+const ROLES = [
+  "creative technologist",
+  "design engineer",
+  "hci researcher",
+  "STEM educator",
+  "software engineer",
+  "product designer",
+];
 import projects from "../data/work.json";
 
 export default function Home() {
-  // coming back from a project page: return to the same spot in the list
   useRestoreListScroll();
 
   return (
@@ -16,13 +25,8 @@ export default function Home() {
         <div className="work-intro-text">
           <h2>C:\Merlin\Enriquez</h2>
           <h4>
-            &gt; is a [creative technologist],
-            <br />
-            [design engineer],[frontend developer],[hci researcher],[STEM
-            educator]
-            <br />
-            <br />
-            <TypeText text="> building technology that holds you with care" />
+            &gt; is a [<RetypeText words={ROLES} separator="], [" />]
+            <TypeText text="> building technology & systems that holds you with care" />
           </h4>
         </div>
       </section>

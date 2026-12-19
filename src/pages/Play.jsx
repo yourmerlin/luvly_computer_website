@@ -4,8 +4,6 @@ import PopupWindow, { Media } from "../components/PopupWindow.jsx";
 import asset from "../asset.js";
 import folders from "../data/play.json";
 
-// spreads the pieces around the window (in %): one ring, or two for big folders,
-// nudged a little off the circle so it looks hand-placed
 function webPoints(count) {
   if (count === 1) return [{ x: 50, y: 50 }];
   const outer = count > 9 ? Math.ceil(count * 0.6) : count;
@@ -24,7 +22,6 @@ function webPoints(count) {
   });
 }
 
-// each piece gets a thread to its 3 closest neighbours, which makes the web
 function webLines(points) {
   const seen = new Set();
   const lines = [];
@@ -47,11 +44,9 @@ function webLines(points) {
   return lines;
 }
 
-// pop-up window for one folder: its pieces strung together with lines
 function FolderWindow({ folder, onClose }) {
   const points = webPoints(folder.media.length);
   const lines = webLines(points);
-  // fewer pieces get to be bigger
   const size =
     folder.media.length <= 2
       ? "large"
@@ -63,7 +58,6 @@ function FolderWindow({ folder, onClose }) {
     <PopupWindow title={folder.name} items={folder.media} onClose={onClose}>
       {(zoom) => (
         <div className={`play-web play-web-${size}`}>
-          {/* viewBox matches the % positions; non-scaling-stroke keeps lines thin when stretched */}
           <svg
             className="play-web-lines"
             viewBox="0 0 100 100"
@@ -107,7 +101,6 @@ export default function Play() {
 
   return (
     <Page title="play" cloud>
-      {/* folders scattered like a desktop; x/y (in %) live in src/data/play.json */}
       <main className="play-desktop">
         {folders.map((folder) => (
           <button

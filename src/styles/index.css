@@ -1,5 +1,9 @@
 /* every stylesheet, in order (later files win when two rules tie).
    each file has its phone / touch-screen rules at its bottom. */
+/* reset first: clears every browser's own default styles (margins, list
+   bullets, heading sizes...) so all browsers start from the same blank
+   slate. it's loaded once, here, so it applies to the whole site; the
+   files after it build on top of it */
 @import "./reset.css";
 @import "./base.css";
 @import "./effects.css";

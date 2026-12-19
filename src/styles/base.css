@@ -21,6 +21,10 @@ html {
   font-family: "Roboto Mono", monospace;
   --bg-color: #0005d0;
   --text-color: white;
+  /* cards, project pages and pop-ups are the opposite of the page:
+     white cards on blue (dark), blue cards on white (light) */
+  --card-bg: white;
+  --card-text: #0005d0;
   background-color: var(--bg-color);
   color: var(--text-color);
   cursor: none;
@@ -39,19 +43,12 @@ html h2 {
 html.light-mode {
   --bg-color: white;
   --text-color: #0005d0;
+  --card-bg: #0005d0;
+  --card-text: white;
 }
 body {
   width: 75%;
   margin: 0 auto;
-}
-NAV BAR nav {
-  backdrop-filter: blur(10px);
-  background-color: transparent;
-  display: flex;
-  font-family: "Roboto Mono", monospace;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem 2rem;
 }
 .status {
   padding: 0.5rem 0.5rem;
@@ -111,6 +108,18 @@ NAV BAR nav {
   .type-text-cursor {
     animation: none;
   }
+}
+
+/* retyping words (RetypeText.jsx): the home intro's roles */
+.retype {
+  white-space: nowrap; /* a role never breaks across two lines */
+}
+/* the cursor blinks while it waits, and stays solid while typing */
+.retype-cursor {
+  animation: type-blink 1s steps(1) infinite;
+}
+.retype-cursor.is-typing {
+  animation: none;
 }
 
 /*  ---------- mobile / touch screens ----------  */

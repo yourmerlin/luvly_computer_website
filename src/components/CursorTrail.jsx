@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 
-const PIXEL = 10; // size of each square (px)
-const LIFE = 700; // how long each square lasts (ms)
-const MAX_PIXELS = 100; // cap on squares in the trail
-const LIGHT_COLOR = "#0005d0"; // trail color in light mode
-const DARK_COLOR = "#ffffff"; // trail color in dark mode
+const PIXEL = 10;
+const LIFE = 700;
+const MAX_PIXELS = 100;
+const LIGHT_COLOR = "#0005d0";
+const DARK_COLOR = "#ffffff";
 
 export default function CursorTrail() {
   const canvasRef = useRef(null);
@@ -20,8 +20,6 @@ export default function CursorTrail() {
     let last = null;
     let frameId = null;
 
-    // match the canvas to the screen. devicePixelRatio keeps squares sharp
-    // on high-resolution screens.
     function resize() {
       const dpr = window.devicePixelRatio || 1;
       canvas.width = window.innerWidth * dpr;
@@ -35,7 +33,7 @@ export default function CursorTrail() {
       const prev = pixels[pixels.length - 1];
       if (prev && prev.x === gx && prev.y === gy) return;
       pixels.push({ x: gx, y: gy, born: now });
-      if (pixels.length > MAX_PIXELS) pixels.shift(); // drop the oldest
+      if (pixels.length > MAX_PIXELS) pixels.shift();
     }
 
     function addPoint(x, y) {
@@ -55,13 +53,10 @@ export default function CursorTrail() {
     }
 
     function onMove(e) {
-      // on touch screens the browser stops sending pointer events as soon as
-      // the page starts scrolling, so touches are handled by onTouchMove instead
       if (e.pointerType === "touch") return;
       addPoint(e.clientX, e.clientY);
     }
 
-    // touchmove keeps firing the whole time a finger drags, even while scrolling
     function onTouchMove(e) {
       const t = e.touches[0];
       addPoint(t.clientX, t.clientY);

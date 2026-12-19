@@ -133,12 +133,6 @@ function Carousel({ items, zoom, single = false, onChange }) {
     return () => clearTimeout(settleTimer.current);
   }, [n]);
 
-  // scrolling in any direction (wheel up/down, trackpad up/down/sideways)
-  // moves the carousel one piece at a time while you're hovering it, instead
-  // of scrolling the page. down or right = next, up or left = back.
-  // the glide is animated by hand (requestAnimationFrame) with snapping off,
-  // because the browser's own smooth scroll gets cancelled by snapping when
-  // the wheel is over the track.
   const carouselRef = useRef(null);
   useEffect(() => {
     const box = carouselRef.current;
@@ -351,7 +345,7 @@ function StepSection({ heading, section, zoom }) {
 // the write-up for one project, shown on its own page (pages/ProjectPage.jsx)
 export default function ProjectDetail({ project }) {
   const { zoom, zoomLayer } = useZoom([], { page: true });
-  // work.json calls them "tools", experiments.json calls them "tags"
+  // work.json calls them "tools", research.json calls them "tags"
   const tools = asList(project.tools || project.tags);
   // work.json calls it "links", research.json calls it "link".
   // "github" (optional) adds a second button for the code

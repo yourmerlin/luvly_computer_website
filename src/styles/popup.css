@@ -12,9 +12,9 @@
   backdrop-filter: blur(4px);
 }
 .play-window {
-  /* white + blue in both themes; everything inside reads these */
-  --bg-color: white;
-  --text-color: #0005d0;
+  /* card colors (they swap with the theme); everything inside reads these */
+  --bg-color: var(--card-bg);
+  --text-color: var(--card-text);
   color: var(--text-color);
   position: relative;
   display: flex;
@@ -152,8 +152,8 @@
 /* zoomed piece on a project page: covers the whole screen, with the page
    showing through dimmed */
 .play-zoom.play-zoom-page {
-  --bg-color: white;
-  --text-color: #0005d0;
+  --bg-color: var(--card-bg);
+  --text-color: var(--card-text);
   position: fixed;
   z-index: 100; /* above the nav, under the wand cursor */
   color: var(--text-color);

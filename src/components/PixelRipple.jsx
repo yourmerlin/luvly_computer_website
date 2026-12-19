@@ -1,11 +1,5 @@
 import { useEffect, useRef } from "react";
 
-// click on the background (not a link, button, card, image...) and a ring of
-// square pixels spreads out from that spot and fades, with a smaller echo
-// ring right behind it. it only draws while a ripple is moving, so it costs
-// nothing the rest of the time. it sits behind the page content
-// (see .pixel-ripple in styles/effects.css).
-
 const PIXEL = 8; // size of each square (px), snapped to a grid
 const LIFE = 900; // how long one ring lasts (ms)
 const MAX_RADIUS = 150; // how far the ring spreads (px)

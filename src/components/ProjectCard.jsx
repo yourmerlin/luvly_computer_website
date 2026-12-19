@@ -10,9 +10,6 @@ const SCROLL_SPEED = 40; // px per second while a home card is hovered
 const RAMP = 1.5; // how quickly it speeds up to that (higher = quicker)
 const EASE_OUT = 1.2; // how quickly it slows to a stop afterwards (lower = longer glide)
 
-// one picture or video on a card (videos play on their own like gifs,
-// muted so browsers allow autoplay)
-// hidden: a repeat copy, so screen readers skip it
 function CardMedia({ path, hidden = false }) {
   const alt = hidden ? "" : altFor(path);
   return /\.(webm|mp4)$/i.test(path) ? (
@@ -30,12 +27,6 @@ function CardMedia({ path, hidden = false }) {
   );
 }
 
-// home cards: the main piece first, the reflection pieces lined up to its
-// right. while `playing` (the card is hovered or focused) the row glides
-// left at a steady pace, round and round without stopping: the row is there
-// twice, so when the first copy has scrolled out the second looks the same
-// and it wraps back without a jump. when the hover ends it glides to a stop
-// where it is. no buttons, since the whole card is a link to the project page.
 function CardCarousel({ items, playing }) {
   const trackRef = useRef(null);
   const pos = useRef(0); // how far it has scrolled, in px
@@ -83,9 +74,6 @@ function CardCarousel({ items, playing }) {
   );
 }
 
-// detailed: the card links to the project's own page (<base>/<slug>, e.g.
-// /work/computers-json). otherwise clicking it opens a small pop-up.
-// compact: just the picture, title and tools (the home page), no description
 export default function ProjectCard({
   project,
   detailed = false,
@@ -104,6 +92,8 @@ export default function ProjectCard({
         ]),
       ].filter((path) => path && !isModel(path))
     : [];
+  // work.json calls them "tools", research.json calls them "tags"
+  const tools = project.tools || project.tags;
   const [open, setOpen] = useState(false);
   // the carousel slides while the card is hovered or focused. phones can't
   // hover, so there it just plays
@@ -151,9 +141,9 @@ export default function ProjectCard({
         </h3>
         {/* status and tools are optional */}
         {project.status && <p className="status">[{project.status}]</p>}
-        {project.tools && (
+        {tools && (
           <ul className="tags">
-            {project.tools.map((tag) => (
+            {tools.map((tag) => (
               <li className="tag" key={tag}>
                 {tag}
               </li>
@@ -221,9 +211,9 @@ export default function ProjectCard({
                   {project.status && (
                     <p className="status">[{project.status}]</p>
                   )}
-                  {project.tools && (
+                  {tools && (
                     <ul className="tags">
-                      {project.tools.map((tag) => (
+                      {tools.map((tag) => (
                         <li className="tag" key={tag}>
                           {tag}
                         </li>

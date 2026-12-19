@@ -1,7 +1,7 @@
 /*  project cards (ProjectCard.jsx) + their small pop-up  */
 .project-card {
-  --bg-color: white;
-  --text-color: #0005d0;
+  --bg-color: var(--card-bg);
+  --text-color: var(--card-text);
   background-color: var(--bg-color);
   display: flex;
   flex-direction: row;
@@ -142,6 +142,61 @@
   flex: none;
   width: 100%;
   height: 450px;
+}
+
+/* compact cards are shaped like an old punch card: the top-left corner
+   cut off, and the first row of holes punched out. a mask cuts both out
+   (so the page shows through), made of these layers:
+     1. the corner cut
+     2. everything but the hole columns
+     3. everything but the hole row
+     4. the two ends of the row, where there are no holes
+   (2 + 3 + 4 together = the card minus the holes, then 1 cuts the corner) */
+.project-card-compact {
+  --cut: 1.6rem; /* how far the corner cut goes in */
+  --hole-top: 0.75rem;
+  --hole-height: 0.85rem;
+  padding-top: calc(var(--hole-top) + var(--hole-height) + 0.6rem);
+  border: none;
+  mask-image:
+    linear-gradient(135deg, transparent var(--cut), #000 var(--cut)),
+    linear-gradient(to right, #000 0 30%, transparent 30% 70%, #000 70%),
+    linear-gradient(
+      to bottom,
+      #000 var(--hole-top),
+      transparent var(--hole-top) calc(var(--hole-top) + var(--hole-height)),
+      #000 calc(var(--hole-top) + var(--hole-height))
+    ),
+    linear-gradient(
+      to right,
+      #000 calc(var(--cut) + 1.25rem),
+      transparent calc(var(--cut) + 1.25rem) calc(100% - 1.25rem),
+      #000 calc(100% - 1.25rem)
+    );
+  mask-size:
+    100% 100%,
+    14px 100%,
+    100% 100%,
+    100% 100%;
+  mask-repeat: no-repeat, round, no-repeat, no-repeat;
+  mask-composite: intersect, add, add, add;
+}
+/* the mask would cut off a normal border and shadow, so on hover the
+   outline + shadow go on the wrapper around the card: drop-shadow follows
+   the card's real shape, corner and holes included */
+.card-reveal {
+  transition: filter 0.2s;
+}
+.card-reveal:has(> .project-card-compact:hover),
+.card-reveal:has(> .project-card-compact:focus-visible) {
+  filter: drop-shadow(2px 0 0 var(--card-text))
+    drop-shadow(-2px 0 0 var(--card-text)) drop-shadow(0 2px 0 var(--card-text))
+    drop-shadow(0 -2px 0 var(--card-text))
+    drop-shadow(10px 20px 10px rgba(0, 0, 0, 0.244));
+}
+.project-card-compact:hover,
+.project-card-compact:focus-visible {
+  box-shadow: none;
 }
 
 /* carousel (ProjectCard.jsx): the pieces sit in a row at full card
