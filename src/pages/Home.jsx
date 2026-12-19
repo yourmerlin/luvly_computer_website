@@ -26,7 +26,7 @@ export default function Home() {
           <h2>C:\Merlin\Enriquez</h2>
           <h4>
             &gt; is a [<RetypeText words={ROLES} separator="], [" />]
-            <TypeText text="> building technology & systems that holds you with care" />
+            <TypeText text="> designing software with intention, care and love" />
           </h4>
         </div>
       </section>

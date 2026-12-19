@@ -45,21 +45,6 @@ button {
   z-index: -1;
   pointer-events: none;
 }
-.cloud-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-size: cover;
-  background-position: center;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-.cloud-page {
-  --bg-color: white;
-  --text-color: #0005d0;
-  color: var(--text-color);
-}
-
 /* page load (PageReveal.jsx): a blurred layer over everything that clears
    square by square */
 .page-reveal {

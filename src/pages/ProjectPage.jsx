@@ -33,11 +33,11 @@ export default function ProjectPage({ projects, backTo, backLabel }) {
       ? { title: nextProject.title, to: projectPath(nextProject, base) }
       : null;
 
-  // came here from the list? going back returns to the same spot in it.
-  // opened straight from a link? there's no "back", so go to the list.
-  const cameFromSite = location.key !== "default";
+  // opened from the list (a card)? going back returns to the same spot in
+  // it. opened any other way (a link, typed in)? go to the list's page.
+  const cameFromList = location.state?.fromList;
   const goBack = (event) => {
-    if (cameFromSite) {
+    if (cameFromList) {
       event.preventDefault();
       navigate(-1);
     }

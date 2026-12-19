@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Page from "../components/Page.jsx";
 import PopupWindow, { Media } from "../components/PopupWindow.jsx";
 import asset from "../asset.js";
+import TypeText from "../components/TypeText.jsx";
+import Terminal from "../components/Terminal.jsx";
 import folders from "../data/play.json";
 
 function webPoints(count) {
@@ -96,23 +98,99 @@ function FolderWindow({ folder, onClose }) {
   );
 }
 
-export default function Play() {
-  const [open, setOpen] = useState(null);
+// first thing on the play page: pick how to explore.
+// buttons, or press s / r
+function ModeQuestion({ onPick }) {
+  const [asked, setAsked] = useState(false); // the question shows once typed
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.target.closest?.("input, textarea")) return;
+      if (e.key.toLowerCase() === "s") onPick("software");
+      if (e.key.toLowerCase() === "r") onPick("regular");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onPick]);
 
   return (
-    <Page title="play" cloud>
-      <main className="play-desktop">
-        {folders.map((folder) => (
-          <button
-            key={folder.name}
-            className="play-folder"
-            style={{ left: `${folder.x}%`, top: `${folder.y}%` }}
-            onClick={() => setOpen(folder)}
-          >
-            <img src={asset("play_imgs/mac_folder.webp")} alt="" />
-            <span>{folder.name}</span>
+    <section className="play-question" aria-labelledby="play-question-text">
+      <p className="play-question-line">
+        <TypeText
+          text="> entering my terminal..."
+          speed={45}
+          delay={200}
+          onDone={() => setAsked(true)}
+        />
+      </p>
+      <div
+        className={asked ? "play-question-ask is-shown" : "play-question-ask"}
+      >
+        <h2 id="play-question-text">software mode or regular?</h2>
+        <div className="play-question-buttons">
+          <button onClick={() => onPick("software")}>
+            [ <u>s</u>oftware ]
           </button>
-        ))}
+          <button onClick={() => onPick("regular")}>
+            [ <u>r</u>egular ]
+          </button>
+        </div>
+        <p className="play-question-hint">
+          software: type commands to find things. regular: click the folders.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// switch between the two modes once one is picked
+function ModeSwitch({ mode, onPick }) {
+  return (
+    <div className="play-mode-switch" role="group" aria-label="mode">
+      {["software", "regular"].map((m) => (
+        <button key={m} aria-pressed={mode === m} onClick={() => onPick(m)}>
+          {m}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function Play() {
+  const [open, setOpen] = useState(null); // the folder window that's open
+  const [mode, setMode] = useState(null); // null = still asking
+
+  return (
+    <Page title="play">
+      <main className="play-main">
+        {!mode ? (
+          <ModeQuestion onPick={setMode} />
+        ) : (
+          <>
+            <ModeSwitch mode={mode} onPick={setMode} />
+            {mode === "software" ? (
+              <Terminal
+                folders={folders}
+                onOpenFolder={setOpen}
+                onExit={() => setMode("regular")}
+              />
+            ) : (
+              <div className="play-desktop">
+                {folders.map((folder) => (
+                  <button
+                    key={folder.name}
+                    className="play-folder"
+                    style={{ left: `${folder.x}%`, top: `${folder.y}%` }}
+                    onClick={() => setOpen(folder)}
+                  >
+                    <img src={asset("play_imgs/mac_folder.webp")} alt="" />
+                    <span>{folder.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
       </main>
       {open && <FolderWindow folder={open} onClose={() => setOpen(null)} />}
     </Page>

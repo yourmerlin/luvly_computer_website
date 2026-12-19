@@ -168,6 +168,7 @@ export default function ProjectCard({
           compact ? "project-card project-card-compact" : "project-card"
         }
         to={projectPath(project, base)}
+        state={{ fromList: true }} // so the project page's "back" returns here
         aria-label={`open ${project.title}`}
         onClick={saveListScroll}
         {...hoverProps}

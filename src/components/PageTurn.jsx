@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 const TURN_AT = 0.4; // let go past this much of the biggest fold = turn the page
 const TURN_MS = 450; // how long the page takes to fold away (see project-page.css)
@@ -16,6 +16,12 @@ export default function PageTurn({ next, children }) {
   const drag = useRef(null);
   const dragged = useRef(false); // a drag shouldn't also count as a click
   const navigate = useNavigate();
+  const location = useLocation();
+  // turning a page swaps this page for the next one instead of adding to
+  // the history, so "back" still goes straight to the list (and keeps
+  // knowing it came from there)
+  const goNext = () =>
+    navigate(next.to, { replace: true, state: location.state });
 
   const setFold = (px) =>
     paperRef.current.style.setProperty("--fold", `${px}px`);
@@ -25,11 +31,11 @@ export default function PageTurn({ next, children }) {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (reduceMotion) return navigate(next.to);
+    if (reduceMotion) return goNext();
     paper.classList.remove("is-dragging");
     paper.classList.add("is-turning");
     setFold(Math.max(paper.offsetWidth, window.innerHeight));
-    setTimeout(() => navigate(next.to), TURN_MS);
+    setTimeout(goNext, TURN_MS);
   };
 
   // how far the pointer has pulled the corner in, along the diagonal: for a

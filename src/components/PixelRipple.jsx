@@ -88,8 +88,7 @@ export default function PixelRipple() {
 
     function onClick(e) {
       if (e.target.closest?.(NOT_BACKGROUND)) return;
-      // the clicked spot's text color, so it matches the theme (and the
-      // blue text on cloud pages)
+      // the clicked spot's text color, so it matches the theme
       const color = getComputedStyle(e.target).color;
       const now = performance.now();
       rings.push(

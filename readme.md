@@ -2,6 +2,8 @@
 
 made with love and care <3
 
+designing software with intention, care and love
+
 ## running it
 
 the site is react now (vite + react router)
