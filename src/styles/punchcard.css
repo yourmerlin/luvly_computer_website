@@ -1,9 +1,16 @@
 /*  webcam punch card page (PunchCard.jsx, drawing in punchcard.js)  */
+/* the page sits on a sheet, like a project's page (project-page.css):
+   white with blue text, or the other way round in the other theme */
 .punch-main {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 2rem 0.5rem 1rem;
+  --bg-color: var(--card-bg);
+  --text-color: var(--card-text);
+  box-sizing: border-box;
+  width: min(100% - 32px, 1100px);
+  margin: 1.5rem auto 3rem;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 1.5rem;
   color: var(--text-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--text-color);
 }
 .punch-header h2 {
   font-size: clamp(1.75rem, 4vw, 2.75rem);
@@ -35,7 +42,8 @@
   pointer-events: none;
 }
 
-/* start camera / punch it / download, then the settings */
+/* above the card: your name, start camera / punch it, a photo, download.
+   below it: the settings */
 .punch-controls,
 .punch-settings {
   display: flex;
@@ -44,6 +52,23 @@
   gap: 0.75rem 1.5rem;
   margin-top: 1.5rem;
   font-family: "Roboto Mono", monospace;
+}
+/* the name + camera row, centered over the card */
+.punch-controls {
+  justify-content: center;
+  margin: 0 0 1.5rem;
+}
+.punch-name {
+  width: min(20rem, 100%);
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+}
+.punch-name::placeholder {
+  color: var(--text-color);
+  opacity: 0.5;
 }
 .punch-main-button,
 .punch-file {
@@ -80,17 +105,39 @@
   inset: 0;
   opacity: 0;
 }
-/* the settings: a label on the left, its control on the right */
+/* the settings, below the card: a grid 3 settings tall that fills top to
+   bottom, then moves over a column (so the 10 settings make 4 columns
+   across), centered. each setting is its label with its control underneath */
 .punch-settings {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0.9rem 1.5rem;
-  align-items: center;
-  max-width: 44rem;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content; /* each column as wide as its settings */
+  justify-content: center; /* the whole block centered over the card */
+  gap: 1.25rem 2.5rem;
+  align-items: start;
+  margin: 2rem 0;
   font-size: 0.9rem;
 }
 .punch-setting {
-  display: contents; /* its two parts sit in the grid's two columns */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+/* narrower screens: 2 settings across, then 1, reading left to right */
+@media (max-width: 900px) {
+  .punch-settings {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+}
+@media (max-width: 560px) {
+  .punch-settings {
+    grid-template-columns: minmax(0, max-content);
+  }
 }
 /* a slider's number in its label (columns · 160): always 3 digits wide,
    so the label (and the whole grid column) doesn't change width while
@@ -182,13 +229,6 @@
   color: var(--text-color);
   opacity: 0.5;
 }
-/* the checkbox row spans both columns */
-.punch-check {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  gap: 0.5rem;
-}
 /* a row of buttons where one is picked */
 .punch-choice {
   display: flex;
@@ -214,11 +254,6 @@
 }
 .punch-color {
   grid-column: 2;
-  width: 3rem;
-  height: 2rem;
-  padding: 0;
-  border: 2px solid var(--text-color);
-  background: transparent;
 }
 /* card colors: two labeled pickers (card, text) and a reset back to the
    theme's colors */
@@ -228,11 +263,72 @@
   align-items: center;
   gap: 0.75rem 1.25rem;
 }
-.punch-color-pick {
+
+/* react-colorful picker (components/ColorPick.jsx): a swatch button that
+   opens the picker in a little bordered box underneath, squared off to
+   match the rest of the controls */
+.color-pick {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+.color-pick-swatch {
+  width: 3rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--text-color);
   cursor: pointer;
+}
+.color-pick-swatch:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+.color-pick-name {
+  cursor: pointer;
+}
+.color-pick-popover {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 2px solid var(--text-color);
+  background: var(--bg-color);
+}
+.color-pick-popover .react-colorful {
+  width: 180px;
+  height: 160px;
+}
+.color-pick-popover .react-colorful__saturation {
+  border-radius: 0;
+  border-bottom: none;
+}
+.color-pick-popover .react-colorful__last-control {
+  border-radius: 0;
+}
+.color-pick-popover .react-colorful__pointer {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+}
+.color-pick-hex {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-color);
+}
+.color-pick-hex input {
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  border: 2px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  text-transform: lowercase;
 }
 .punch-reset {
   padding: 0.25rem 0.6rem;
@@ -249,8 +345,6 @@
 }
 /* "reset settings", under all the controls. faded while nothing's changed */
 .punch-reset-all {
-  justify-self: start;
-  margin-top: 0.5rem;
   padding: 0.4rem 0.9rem;
 }
 .punch-reset:disabled {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Page from "../components/Page.jsx";
+import ColorPick from "../components/ColorPick.jsx";
 import { useTheme } from "../theme.jsx";
 import { COLS, ROWS, cardSvg, drawCard, punch, sample } from "../punchcard.js";
 
@@ -19,8 +20,8 @@ const HOLES = [
 // the heading printed on the card: your name, if you typed one
 const labelFor = (name) =>
   name.trim()
-    ? `${name.trim().toUpperCase()} · WEBCAM PUNCH CARD`
-    : "WEBCAM PUNCH CARD";
+    ? `${name.trim().toUpperCase()} ·  punchcard.text`
+    : "punchcard.txt";
 
 // how full a slider is (0 to 1), for the filled part of its bar
 const fill = (value, min, max) => ({
@@ -40,9 +41,11 @@ function Choice({ label, options, value, onChange }) {
   );
 }
 
+// the card's default colors: the opposite of the sheet the page sits on
+// (a white sheet in dark mode gets a blue card, and the other way round)
 const COLORS = {
-  dark: { paper: "#ffffff", ink: "#0005d0" },
-  light: { paper: "#0005d0", ink: "#ffffff" },
+  dark: { paper: "#0005d0", ink: "#ffffff" },
+  light: { paper: "#ffffff", ink: "#0005d0" },
 };
 
 // every setting's starting value (what "reset settings" goes back to)
@@ -351,29 +354,22 @@ export default function PunchCard() {
     <Page title="webcam punch card">
       <main className="punch-main">
         <header className="punch-header">
-          <h2>webcam punch card</h2>
-          {/* <p>
-            your camera, punched into a card like the ones people used to write
-            code on. dark spots get punched out. when you like it, punch it and
-            download it (the holes are see-through).
-          </p> */}
+          <h2>punchcard.txt</h2>
+          <p>
+            inspired by early punchcards, where people used to write code on :-)
+          </p>
         </header>
 
-        <figure className="punch-figure">
-          <canvas
-            ref={canvasRef}
-            className="punch-canvas"
-            role="img"
-            aria-label={
-              status === "idle" || status === "error"
-                ? "a blank punch card"
-                : "your picture as a punch card"
-            }
-          />
-          <video ref={videoRef} className="punch-video" playsInline muted />
-        </figure>
-
         <div className="punch-controls">
+          <input
+            type="text"
+            className="punch-name"
+            value={name}
+            maxLength={28}
+            placeholder="write text here!"
+            aria-label="write text in this box"
+            onChange={(e) => setName(e.target.value)}
+          />
           {status === "live" ? (
             <button className="punch-main-button" onClick={capture}>
               ● punch it
@@ -407,17 +403,21 @@ export default function PunchCard() {
           )}
         </div>
 
+        <figure className="punch-figure">
+          <canvas
+            ref={canvasRef}
+            className="punch-canvas"
+            role="img"
+            aria-label={
+              status === "idle" || status === "error"
+                ? "a blank punch card"
+                : "your picture as a punch card"
+            }
+          />
+          <video ref={videoRef} className="punch-video" playsInline muted />
+        </figure>
+
         <div className="punch-settings">
-          <label className="punch-setting">
-            <span>your name</span>
-            <input
-              type="text"
-              value={name}
-              maxLength={28}
-              placeholder="printed on the card"
-              onChange={(e) => setName(e.target.value)}
-            />
-          </label>
           <label className="punch-setting">
             <span>punch amount</span>
             <input
@@ -445,9 +445,7 @@ export default function PunchCard() {
             />
           </label>
           <label className="punch-setting">
-            <span>
-              columns · <span className="punch-value">{cols}</span>
-            </span>
+            <span>columns · {cols}</span>
             <input
               type="range"
               className="punch-slider"
@@ -460,9 +458,7 @@ export default function PunchCard() {
             />
           </label>
           <label className="punch-setting">
-            <span>
-              rows · <span className="punch-value">{rows}</span>
-            </span>
+            <span>rows · {rows}</span>
             <input
               type="range"
               className="punch-slider"
@@ -492,36 +488,32 @@ export default function PunchCard() {
               onChange={setHole}
             />
             {hole === "color" && (
-              <input
-                type="color"
-                className="punch-color"
-                aria-label="hole color"
-                value={holeColor}
-                onChange={(e) => setHoleColor(e.target.value)}
-              />
+              <div className="punch-color">
+                <ColorPick
+                  label="hole color"
+                  color={holeColor}
+                  onChange={setHoleColor}
+                />
+              </div>
             )}
           </div>
           <div className="punch-setting">
             <span>card colors</span>
             <div className="punch-colors">
-              <label className="punch-color-pick">
-                <input
-                  type="color"
-                  className="punch-color"
-                  value={paper || themeColors.paper}
-                  onChange={(e) => setPaper(e.target.value)}
-                />
+              <ColorPick
+                label="card color"
+                color={paper || themeColors.paper}
+                onChange={setPaper}
+              >
                 card
-              </label>
-              <label className="punch-color-pick">
-                <input
-                  type="color"
-                  className="punch-color"
-                  value={ink || themeColors.ink}
-                  onChange={(e) => setInk(e.target.value)}
-                />
+              </ColorPick>
+              <ColorPick
+                label="text color"
+                color={ink || themeColors.ink}
+                onChange={setInk}
+              >
                 text
-              </label>
+              </ColorPick>
               {(paper || ink) && (
                 <button
                   className="punch-reset"
@@ -544,14 +536,18 @@ export default function PunchCard() {
               onChange={setTexture}
             />
           </div>
-          <label className="punch-setting punch-check">
-            <input
-              type="checkbox"
-              checked={invert}
-              onChange={(e) => setInvert(e.target.checked)}
+          <div className="punch-setting">
+            <span>invert</span>
+            <Choice
+              label="invert (punch the light spots)"
+              options={[
+                [false, "off"],
+                [true, "on"],
+              ]}
+              value={invert}
+              onChange={setInvert}
             />
-            <span>invert (punch the light spots)</span>
-          </label>
+          </div>
           <div className="punch-setting">
             <span />
             <button
@@ -565,8 +561,7 @@ export default function PunchCard() {
         </div>
 
         <p className="punch-status" role="status">
-          {error ||
-            "everything happens in your browser. nothing is uploaded or saved."}
+          {error || "no data is saved <3"}
         </p>
         <p className="punch-learn">
           learn more:{" "}

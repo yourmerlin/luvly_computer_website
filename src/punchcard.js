@@ -1,45 +1,35 @@
-// drawing the webcam punch card (pages/PunchCard.jsx).
-// a picture becomes a grid of holes: dark spots get punched out, light
-// spots keep their printed digit, like an old IBM punch card (with more,
-// smaller holes than the real 80 × 12, so faces come through).
-// the canvas is cleared where it's punched, so a downloaded png has real
-// see-through holes.
+// basic row/col logic for converting pixels into a grid format  on the punchcard
 
-// how many holes across and down (people can change both). the default
-// has twice a real card's 80 columns + far more than its 12 rows, so faces
-// come through
+// what can be controlled by the users
 export const COLS = 160;
 export const ROWS = 80;
 
-// the card's size in canvas pixels (a real card is 7⅜" × 3¼"). big, so
-// the tiny printing stays sharp in the download
+// the paper size (static, no change)
 export const WIDTH = 3200;
 export const HEIGHT = Math.round(WIDTH / (7.375 / 3.25));
-const S = WIDTH / 1600; // everything below was sized for a 1600-wide card
-const CUT = 60 * S; // the cut-off top-left corner
+const S = WIDTH / 1600;
+const CUT = 60 * S;
 const MARGIN_X = 40 * S;
-const TOP = 78 * S; // room for the heading + column numbers
+const TOP = 78 * S;
 const BOTTOM = 34 * S;
-const CREDIT = "made by @luvlycomputer"; // bottom right of every card
+const CREDIT = "made by @luvlycomputer";
 
-// one grid spot's size, for a grid of cols × rows
 const cellsFor = (cols = COLS, rows = ROWS) => ({
   cols,
   rows,
   cellW: (WIDTH - MARGIN_X * 2) / cols,
   cellH: (HEIGHT - TOP - BOTTOM) / rows,
 });
-// the printed numbers grow with the spots, but not past these (so a grid
-// with few, big spots doesn't get giant digits)
+
 const numberSize = ({ cellW }) => Math.min(Math.round(cellW * 0.5), 14 * S);
 const digitSize = ({ cellH }) => Math.min(Math.round(cellH * 0.6), 16 * S);
 
-// bayer (ordered) dither: spreads the threshold so soft shading turns
-// into a pattern of holes instead of flat blobs. built by doubling the
-// 2×2 pattern until it's `size` wide (8, 16, 32, 64...):
-//   each cell v becomes [4v, 4v+2]
-//                       [4v+3, 4v+1]
-// then scaled to -0.5..0.5 (size × size steps of shading)
+// bayer ordered dither, spreads the threadhold so soft shading turns into a pattern of holes
+
+// bayer dithering
+// instead of converting no hole -> hole using light -> dark
+// able to create more detail without more holes
+
 const bayerCache = {};
 function bayer(size) {
   if (bayerCache[size]) return bayerCache[size];
@@ -63,22 +53,13 @@ function bayer(size) {
   return bayerCache[size];
 }
 
-const SHARPEN = 0.9; // how much edges get boosted before punching
-const CLIP = 0.02; // contrast: ignore the darkest + lightest 2% of spots
+const SHARPEN = 0.9;
+const CLIP = 0.02;
 
-let sampler = null; // canvases reused for shrinking each frame
+let sampler = null;
 let half = null;
 
-// a video frame or image -> { lum, rgb, cols, rows } for the grid's spots:
-// brightness (0 dark .. 1 light) and each spot's real color (for holes
-// that show the picture's own pixels).
-// the steps that keep detail with so few holes:
-//   1. crop to the card's shape (zoom crops in more, toward the middle)
-//   2. shrink by halves, so every pixel counts (one big jump skips most
-//      of them and comes out noisy)
-//   3. sharpen edges, so eyes, brows and outlines survive
-//   4. stretch the contrast, ignoring a few extreme spots (a bright window
-//      shouldn't wash out a face)
+// when users control the row/col it actually
 export function sample(source, sourceW, sourceH, mirror, zoom = 1, grid = {}) {
   const {
     cols: COLS,
@@ -91,7 +72,6 @@ export function sample(source, sourceW, sourceH, mirror, zoom = 1, grid = {}) {
     half = document.createElement("canvas");
   }
 
-  // 1. crop to the grid's real shape (the cells aren't square), then zoom
   const want = (COLS * CELL_W) / (ROWS * CELL_H);
   let sw = sourceW;
   let sh = sourceW / want;
@@ -104,7 +84,6 @@ export function sample(source, sourceW, sourceH, mirror, zoom = 1, grid = {}) {
   const sx = (sourceW - sw) / 2;
   const sy = (sourceH - sh) / 2;
 
-  // 2. shrink by halves until one more step reaches the grid size
   let w = Math.round(sw);
   let h = Math.round(sh);
   half.width = w;
@@ -172,9 +151,7 @@ export function sample(source, sourceW, sourceH, mirror, zoom = 1, grid = {}) {
   return { lum, rgb: data, cols: COLS, rows: ROWS };
 }
 
-// brightness values -> which spots get punched (true = hole)
-// brightness values -> which spots get punched (true = hole).
-// dither: the bayer size (8, 16, 32, 64), or 0 for none
+// bayer dithering <3
 export function punch(
   { lum, cols = COLS },
   { threshold = 0.5, dither = 32, invert = false },
@@ -193,18 +170,14 @@ export function punch(
   return holes;
 }
 
-// paper grain: how strongly it shows, per setting
-export const TEXTURES = { none: 0, subtle: 0.5, heavy: 1 };
-const GRAIN_STEP = 3; // the speckle is drawn 3 canvas pixels per fleck, so
-// it still shows once the big card is shrunk to fit the screen
+export const TEXTURES = { none: 0, subtle: 0.3, heavy: 1 };
+const GRAIN_STEP = 4;
 
-// a sheet of generated paper grain, made once (it's the same for every
-// card): dark flecks (see-through black) and light flecks (see-through
-// white), so it shows on any card color, white or dark. three layers, like
-// real paper:
-//   1. soft blotches (the paper isn't perfectly even)
-//   2. fine speckle (its surface)
-//   3. short fibers, a few lighter + darker strands
+// diy paper grain texture
+// soft bloctches (clusters or noise)
+// fine speckles (nosie itself)
+// random fibers
+
 let grain = null;
 function paperGrain() {
   if (grain) return grain;
@@ -229,12 +202,11 @@ function paperGrain() {
   fctx.imageSmoothingQuality = "high";
   fctx.drawImage(small, 0, 0, w, h);
 
-  // 2. speckle on top, then every value (128 = no change) becomes a dark
-  // or light fleck, see-through by how far it is from 128
+  // specks
   const img = fctx.getImageData(0, 0, w, h);
   const d = img.data;
   for (let i = 0; i < d.length; i += 4) {
-    const v = d[i] + (Math.random() - 0.5) * 110;
+    const v = d[i] + (Math.random() - 0.5) * 150;
     const light = v > 128;
     d[i] = d[i + 1] = d[i + 2] = light ? 255 : 0;
     d[i + 3] = Math.min(255, Math.abs(v - 128) * 1.1);
@@ -245,10 +217,10 @@ function paperGrain() {
   grain.width = WIDTH;
   grain.height = HEIGHT;
   const ctx = grain.getContext("2d");
-  ctx.imageSmoothingEnabled = false; // crisp flecks, like real grain
+  ctx.imageSmoothingEnabled = false;
   ctx.drawImage(flecks, 0, 0, WIDTH, HEIGHT);
 
-  // 3. fibers: short, slightly bent strands
+  // fibers
   ctx.lineCap = "round";
   const fibers = Math.round((WIDTH * HEIGHT) / 12000);
   for (let f = 0; f < fibers; f++) {
@@ -268,6 +240,206 @@ function paperGrain() {
     ctx.stroke();
   }
   return grain;
+}
+
+// wrinkles + fold lines, like the card's been carried around in a pocket.
+// instead of drawing lines, this builds a little height map of the paper
+// (how far each spot sits up or down) and lights it from the top left, the
+// way real paper catches light:
+//   folds: 1 or 2 creases right across the card, sharp at the crease and
+//     sloping away flat on both sides (one side lit, the other in shadow)
+//   wrinkles: short wandering ridges + valleys that fade out at their ends
+//   bumps: a few big soft swells, since paper never lies perfectly flat
+// slopes facing the light get a see-through white, slopes facing away a
+// see-through black, so it works on any card color. made once per visit
+// (random each time) and shared by the live card, the png and the svg.
+// how strongly it shows, per paper grain setting
+const WRINKLE_STRENGTH = { none: 0, subtle: 0.6, heavy: 1 };
+const BUMP_STEP = 2; // the height map has 1 point per 2 card pixels
+const LIGHT_DIR = (() => {
+  const [x, y, z] = [-0.55, -0.75, 0.9]; // from the top left, fairly low
+  const len = Math.hypot(x, y, z);
+  return [x / len, y / len, z / len];
+})();
+const SHADE_GAIN = 3.2; // how strongly a slope turns into light / shadow
+
+// the lighting as see-through black + white pixels (w x h, rgba)
+let crumpled = null;
+export function wrinklePixels() {
+  if (crumpled) return crumpled;
+  const w = Math.ceil(WIDTH / BUMP_STEP);
+  const h = Math.ceil(HEIGHT / BUMP_STEP);
+  const height = new Float32Array(w * h);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const u = S / BUMP_STEP; // card units -> height map points
+
+  // push the paper down (depth > 0, a valley) or up (depth < 0, a ridge)
+  // along a line of points. reach = how far out the slope goes. curve 2
+  // is steepest right at the crease and flattens out smoothly by reach.
+  // taper fades the crease out toward both ends, like a real wrinkle
+  const crease = (pts, reach, depth, { curve = 2, taper = false } = {}) => {
+    const segs = [];
+    let total = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      const len = Math.hypot(x1 - x0, y1 - y0) || 1;
+      segs.push({ x0, y0, dx: x1 - x0, dy: y1 - y0, len, start: total });
+      total += len;
+    }
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    const left = Math.max(0, Math.floor(Math.min(...xs) - reach));
+    const right = Math.min(w - 1, Math.ceil(Math.max(...xs) + reach));
+    const top = Math.max(0, Math.floor(Math.min(...ys) - reach));
+    const bottom = Math.min(h - 1, Math.ceil(Math.max(...ys) + reach));
+    for (let y = top; y <= bottom; y++) {
+      for (let x = left; x <= right; x++) {
+        // the nearest point on the crease, and how far along it that is
+        let best = reach;
+        let along = 0;
+        for (const s of segs) {
+          let t = ((x - s.x0) * s.dx + (y - s.y0) * s.dy) / (s.len * s.len);
+          t = t < 0 ? 0 : t > 1 ? 1 : t;
+          const d = Math.hypot(x - s.x0 - t * s.dx, y - s.y0 - t * s.dy);
+          if (d < best) {
+            best = d;
+            along = (s.start + t * s.len) / total;
+          }
+        }
+        if (best >= reach) continue;
+        let amount = depth * Math.pow(1 - best / reach, curve);
+        if (taper) amount *= Math.sin(Math.PI * along);
+        height[y * w + x] -= amount;
+      }
+    }
+  };
+
+  // bumps: big soft swells up or down
+  const bumps = Math.round(rand(10, 16));
+  for (let i = 0; i < bumps; i++) {
+    const cx = rand(0, w);
+    const cy = rand(0, h);
+    const r = rand(60, 180) * u;
+    const lift = rand(-1, 1) * r * 0.035;
+    const x0 = Math.max(0, Math.floor(cx - r * 2.5));
+    const x1 = Math.min(w - 1, Math.ceil(cx + r * 2.5));
+    const y0 = Math.max(0, Math.floor(cy - r * 2.5));
+    const y1 = Math.min(h - 1, Math.ceil(cy + r * 2.5));
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const d2 = ((x - cx) ** 2 + (y - cy) ** 2) / (r * r);
+        height[y * w + x] += lift * Math.exp(-d2);
+      }
+    }
+  }
+
+  // folds: one roughly up and down, sometimes one across. as the card's
+  // been folded and flattened again, the crease is a shallow sharp valley
+  // that runs far out to the sides
+  const fx = rand(0.3, 0.7) * w;
+  const tilt = rand(-0.04, 0.04) * w;
+  crease(
+    [
+      [fx - tilt, -5],
+      [fx + tilt, h + 5],
+    ],
+    rand(90, 140) * u,
+    rand(7, 10) * u,
+  );
+  if (Math.random() < 0.6) {
+    const fy = rand(0.35, 0.65) * h;
+    const lean = rand(-0.06, 0.06) * h;
+    crease(
+      [
+        [-5, fy - lean],
+        [w + 5, fy + lean],
+      ],
+      rand(70, 110) * u,
+      rand(5, 8) * u,
+    );
+  }
+
+  // wrinkles: a wandering zigzag of short straight bits, some with a
+  // little branch off the middle
+  const zigzag = (x, y, angle, steps) => {
+    const pts = [[x, y]];
+    for (let i = 0; i < steps; i++) {
+      angle += rand(-0.3, 0.3);
+      const len = rand(30, 90) * u;
+      x += Math.cos(angle) * len;
+      y += Math.sin(angle) * len;
+      pts.push([x, y]);
+    }
+    return pts;
+  };
+  const wrinkle = (pts, size) => {
+    const reach = rand(12, 26) * u * size;
+    const sign = Math.random() < 0.5 ? 1 : -1; // valley or ridge
+    crease(pts, reach, sign * reach * rand(0.04, 0.08), { taper: true });
+  };
+  const count = Math.round(rand(18, 28));
+  for (let i = 0; i < count; i++) {
+    const angle = rand(0, Math.PI * 2);
+    const pts = zigzag(rand(0, w), rand(0, h), angle, Math.round(rand(2, 5)));
+    wrinkle(pts, 1);
+    if (Math.random() < 0.4) {
+      const [bx, by] = pts[Math.floor(pts.length / 2)];
+      const turn = rand(0.5, 1.2) * (Math.random() < 0.5 ? -1 : 1);
+      wrinkle(zigzag(bx, by, angle + turn, Math.round(rand(2, 3))), 0.7);
+    }
+  }
+
+  // light it: each point's slope -> how much more or less it faces the
+  // light than flat paper does
+  const [lx, ly, lz] = LIGHT_DIR;
+  const data = new Uint8ClampedArray(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const gx = (height[x < w - 1 ? i + 1 : i] - height[x > 0 ? i - 1 : i]) / 2;
+      const gy =
+        (height[y < h - 1 ? i + w : i] - height[y > 0 ? i - w : i]) / 2;
+      const facing = (-gx * lx - gy * ly + lz) / Math.hypot(gx, gy, 1);
+      const shade = (facing - lz) * SHADE_GAIN;
+      const o = i * 4;
+      if (shade < 0) {
+        data[o + 3] = Math.min(150, -shade * 255); // shadow
+      } else {
+        data[o] = data[o + 1] = data[o + 2] = 255;
+        data[o + 3] = Math.min(120, shade * 255 * 0.8); // light
+      }
+    }
+  }
+  crumpled = { w, h, data };
+  return crumpled;
+}
+
+// the same lighting as a canvas, made once, to draw over the card
+let crumpleCanvas = null;
+function wrinkleCanvas() {
+  if (crumpleCanvas) return crumpleCanvas;
+  const { w, h, data } = wrinklePixels();
+  crumpleCanvas = document.createElement("canvas");
+  crumpleCanvas.width = w;
+  crumpleCanvas.height = h;
+  crumpleCanvas.getContext("2d").putImageData(new ImageData(data, w, h), 0, 0);
+  return crumpleCanvas;
+}
+
+function drawWrinkles(ctx, strength) {
+  ctx.save();
+  ctx.globalAlpha = strength;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(wrinkleCanvas(), 0, 0, WIDTH, HEIGHT);
+  ctx.restore();
+}
+
+// for the svg: the lighting as a png, stretched over the card
+function wrinklesSvg(strength) {
+  const url = wrinkleCanvas().toDataURL("image/png");
+  return `<image href="${url}" x="0" y="0" width="${WIDTH}" height="${HEIGHT}" preserveAspectRatio="none" opacity="${num3(strength)}"/>`;
 }
 
 // the card's outline (the corner cut off), as a path to fill or clip with
@@ -340,22 +512,21 @@ function drawBlank({ paper, ink, label, date, texture = "none", cols, rows }) {
 
   // the paper grain, blended over the paper and its printing (so the ink
   // looks printed into it too), only inside the card's outline
+  // wrinkles + folds go under it, so the grain sits over them too
   const amount = TEXTURES[texture] || 0;
   if (amount) {
     ctx.save();
     cardPath(ctx);
     ctx.clip();
-    ctx.globalAlpha = amount * 0.5;
+    drawWrinkles(ctx, WRINKLE_STRENGTH[texture] || 0);
+    ctx.globalAlpha = amount * 0.25;
     ctx.drawImage(paperGrain(), 0, 0);
     ctx.restore();
   }
   return blank;
 }
 
-// what goes in a hole, from the "holes" setting:
-//   clear  see-through (a real hole)
-//   color  filled with one color (holeColor)
-//   photo  filled with that spot's real color from the picture
+// hole gui settings
 function holeFill(i, { hole, holeColor, rgb }) {
   if (hole === "color") return holeColor;
   if (hole === "photo" && rgb)
@@ -363,8 +534,6 @@ function holeFill(i, { hole, holeColor, rgb }) {
   return null; // see-through
 }
 
-// the whole card: the blank card, then the holes cut out (or filled).
-// holes = null draws a blank (unpunched) card
 export function drawCard(canvas, holes, options) {
   if (canvas.width !== WIDTH) canvas.width = WIDTH;
   if (canvas.height !== HEIGHT) canvas.height = HEIGHT;
@@ -390,17 +559,15 @@ export function drawCard(canvas, holes, options) {
   }
 }
 
-// the same card as a vector (svg): the card is one shape, its outline with
-// the corner cut off and every hole cut out of it (fill-rule evenodd), so
-// the holes and corner are real openings, not white or black boxes.
-// the printing is real text. sized to a real punch card (7⅜" × 3¼"), so it
-// prints at actual size.
 const esc = (t) =>
   String(t).replace(
     /[&<>"]/g,
     (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch],
   );
 const num = (n) => Math.round(n * 10) / 10;
+const num3 = (n) => Math.round(n * 1000) / 1000; // for faint opacities
+
+// what gets exported to the svg
 
 export function cardSvg(holes, options) {
   const { paper, ink, label, date } = options;
@@ -410,11 +577,9 @@ export function cardSvg(holes, options) {
   const holeW = num(CELL_W * 0.6);
   const holeH = num(CELL_H * 0.8);
 
-  // the card's outline, then one little rectangle per hole. filled holes
-  // (a color, or the picture's pixels) are drawn into the openings
   let d = `M${CUT} 0H${WIDTH}V${HEIGHT}H0V${CUT}Z`;
-  let oneColor = ""; // all the holes of one color: a single shape
-  let pixels = ""; // each hole its own color
+  let oneColor = "";
+  let pixels = "";
   holes?.forEach((punched, i) => {
     if (!punched) return;
     const x = num(MARGIN_X + ((i % COLS) + 0.5) * CELL_W - holeW / 2);
@@ -437,9 +602,7 @@ export function cardSvg(holes, options) {
   const columnNumbers = xs
     .map((x, c) => `<text x="${x}" y="${num(TOP - 14 * S)}">${c + 1}</text>`)
     .join("");
-  // a row of digits as one text: only the spots that aren't punched, each
-  // with its own x. (spaces for the holes don't work: viewers collapse runs
-  // of spaces, which slides the digits after a gap onto the holes)
+
   const rows = Array.from({ length: ROWS }, (_, r) => {
     const y = num(TOP + (r + 0.5) * CELL_H + 1);
     const kept = xs.filter((_, c) => !holes?.[r * COLS + c]);
@@ -449,11 +612,7 @@ export function cardSvg(holes, options) {
   }).join("");
 
   const font = `font-family="Roboto Mono, monospace" font-weight="500"`;
-  // the paper grain as an svg filter, built like the canvas one: noise
-  // (feTurbulence), turned into dark flecks (black, see-through where the
-  // noise is light) and light flecks (white, see-through where it's
-  // dark), laid over the card, then kept only where the card is (so the
-  // holes + cut corner stay open)
+
   const amount = (TEXTURES[options.texture] || 0) * 0.5;
   const k = num(amount * 1.7); // how fast a fleck gets solid
   const half = num(amount * 0.85);
@@ -468,6 +627,14 @@ export function cardSvg(holes, options) {
 `
     : "";
   const grainAttr = amount ? ` filter="url(#paper-grain)"` : "";
+  // wrinkles + folds, over the printing like on the canvas, clipped to the
+  // card (and kept out of the holes)
+  const crumple = WRINKLE_STRENGTH[options.texture] || 0;
+  const wrinkleLayer = crumple
+    ? `<clipPath id="card-shape"><path d="${d}" clip-rule="evenodd"/></clipPath>
+<g clip-path="url(#card-shape)">${wrinklesSvg(crumple)}</g>
+`
+    : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="7.375in" height="3.25in" viewBox="0 0 ${WIDTH} ${HEIGHT}">
 <title>${esc(label)} ${esc(date)}</title>
@@ -480,5 +647,5 @@ ${filled}
 <g font-size="${numberSize(grid)}" text-anchor="middle">${columnNumbers}</g>
 <g font-size="${digitSize(grid)}" text-anchor="middle" opacity="0.55">${rows}</g>
 </g>
-</svg>`;
+${wrinkleLayer}</svg>`;
 }

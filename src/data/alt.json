@@ -1,4 +1,7 @@
 {
+  "work_imgs/punchcard_project/punchcard1.webp": "a pink webcam punch card dated 12/19/2026: a grid of numbered columns where punched purple squares form a webcam portrait, signed made by @luvlycomputer",
+  "work_imgs/punchcard_project/punchcard2.webp": "a white webcam punch card titled 'me on da computer', with pink punched squares and blue numbers forming a webcam image",
+  "work_imgs/punchcard_project/punchcard3.webp": "a white webcam punch card titled 'luvly computer', with black punched squares over faint blue numbered columns forming a webcam image",
   "work_imgs/luvcomputer_imgs/merlin/low.glb": "interactive 3D scan of a laptop from the computers.json archive that you can rotate and zoom",
   "work_imgs/luvcomputer_imgs/computer_gif.webp": "screen recording of the computers.json site: 3D-scanned laptops in a grid on a blue page, each labeled with its owner's name, under an ascii drawing of a human and a computer",
   "work_imgs/luvcomputer_imgs/compu_tutorial.webp": "github readme titled 'How to Archive Your Computer!' showing a 3D-scanned sticker-covered laptop and a list of free tools: Polycam, your phone, a flatbed scanner, Blender, and MeshLab",

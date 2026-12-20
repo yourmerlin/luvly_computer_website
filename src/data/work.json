@@ -329,6 +329,41 @@
     }
   },
   {
+    "title": "punchcard.txt",
+    "media": "work_imgs/punchcard_project/punchcard1.webp",
+    "links": "",
+    "github": "",
+    "timeline": "in-progress",
+    "tools": [
+      "creative coding",
+      "javascript",
+      "computational design",
+      "ui/ux",
+      "computational photography",
+      "react.js"
+    ],
+    "description": {
+      "description_text": [],
+      "description_media": [
+        "work_imgs/punchcard_project/punchcard1.webp",
+        "work_imgs/punchcard_project/punchcard2.webp",
+        "work_imgs/punchcard_project/punchcard3.webp"
+      ]
+    },
+    "context": {
+      "context_text": [],
+      "context_media": []
+    },
+    "process": {
+      "process_text": [],
+      "process_media": []
+    },
+    "reflection": {
+      "reflection_text": [],
+      "reflection_media": []
+    }
+  },
+  {
     "title": "please, verify your identity",
     "media": "work_imgs/please_verify.webp",
     "links": "",
