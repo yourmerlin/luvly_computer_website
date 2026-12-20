@@ -98,6 +98,7 @@
   background-color: var(--bg-color);
 }
 .play-zoom-media {
+  animation: play-fade-in 0.2s ease-out; /* a quick pop in, no trail */
   flex: 1;
   min-width: 0; /* lets the flex box shrink so wide pieces can't push it out */
   height: 100%;
@@ -164,6 +165,12 @@
 .play-zoom.play-zoom-blur {
   background-color: color-mix(in srgb, var(--bg-color) 20%, transparent);
   backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-zoom-media {
+    animation: none;
+  }
 }
 
 /*  ---------- mobile / touch screens ----------  */

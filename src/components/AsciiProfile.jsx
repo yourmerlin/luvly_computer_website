@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTheme } from "../theme.jsx";
 import asset from "../asset.js";
 
-// me_wizard_profile.jpg drawn only with 0s and 1s.
+// me_wizard_profile.webp drawn only with 0s and 1s.
 // each cell gets an "ink" value from the photo: more ink = a bigger glyph,
 // a thicker stroke, more opacity, and a "0" instead of a "1".
 // edges in the photo get extra weight so the face/hat read with some depth,
@@ -234,7 +234,7 @@ export default function AsciiProfile({ active = true, onCard = false }) {
     }
 
     const img = new Image();
-    img.src = asset("main_imgs/me_wizard_profile.jpg");
+    img.src = asset("main_imgs/me_wizard_profile.webp");
     Promise.all([img.decode(), document.fonts?.ready]).then(() => {
       if (cancelled) return;
       grid = sampleImage(img);

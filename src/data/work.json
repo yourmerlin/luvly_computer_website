@@ -2,7 +2,7 @@
   {
     "title": "computers.json",
     "media": "work_imgs/luvcomputer_imgs/merlin/low.glb",
-    "thumbnail": "work_imgs/luvcomputer_imgs/computerarchive.gif",
+    "thumbnail": "work_imgs/luvcomputer_imgs/computerarchive.webp",
     "links": "iluvmy.computer",
     "github": "https://github.com/yourmerlin/computer_archive",
     "timeline": "2 weeks(October 2026)",
@@ -14,43 +14,104 @@
       "webGL",
       "react three fiber"
     ],
-    "description": "People have long archived technology, but there’s no in-between place where you can see the fine details of physical objects online. Computers.json is a public archive of people’s personal computers that doubles as a communal space on the web. ",
-
+    "description": "People have long archived technology, but there’s no in-between place where you can see the fine details of physical objects online. Computers.json is a public archive of people’s personal computers that doubles as a communal space on the web.",
+    "context": {
+      "context_title": "inspiration + context",
+      "context_sections": [
+        {
+          "text": [
+            "We already archive images, websites, and videos on the web, where they live in software. The Wayback Machine, for example, takes you to a place, a period of time, that no longer exists on the web: those old 2000s websites we all yearn for."
+          ],
+          "media": [
+            "work_imgs/luvcomputer_imgs/context_2.webp",
+            "work_imgs/luvcomputer_imgs/context_oldinternet1.webp",
+            "work_imgs/luvcomputer_imgs/context_oldinternet2.webp",
+            "work_imgs/luvcomputer_imgs/context_oldinternet3.webp"
+          ],
+          "carousel": true
+        },
+        {
+          "text": [
+            "There are also museums, like the Computer History Museum, where you can actually see the physical objects of older technology. But you have to physically be there."
+          ],
+          "media": [
+            "work_imgs/luvcomputer_imgs/context_1.webp",
+            "work_imgs/luvcomputer_imgs/context_computerhistory1.webp",
+            "work_imgs/luvcomputer_imgs/context_computerhistory2.webp"
+          ],
+          "carousel": true
+        },
+        {
+          "text": [
+            "This collection is much more personal. It becomes a communal, intimate space on the web. It’s not just an archive of products; it tells a story about the person who owns each computer. These intimate details invite others to see the imperfections and personalizations. The wear and tear can still tell a story about where this technology has been, who has used it, and what it’s being used for."
+          ]
+        }
+      ]
+    },
     "process": {
-      "process_steps": [
+      "process_sections": [
         {
-          "text": "I initially 3D scanned the computers with Polycam using photogrammetry.",
-          "media": ["work_imgs/luvcomputer_imgs/polycam_scans.png"]
+          "text": [
+            "I started by thinking about the pipeline: how could I show these computers on the web with as much detail as possible, without compromising too much? I also wanted the archive to be public, so that anyone could submit. That meant designing a pipeline anyone could DIY at home."
+          ],
+          "media": []
         },
         {
-          "text": "Afterwards, I went into MeshLab to clean up the model, fill in the gaps, and optimize it, so that it would retain detail and display well on the web.",
-          "media": ["work_imgs/luvcomputer_imgs/meshlab_optimize.png"]
+          "text": [
+            "This led me to 3D scan the computers using photogrammetry (Polycam or Scaniverse). With the free versions, I was able to get a base 3D model of each computer."
+          ],
+          "media": ["work_imgs/luvcomputer_imgs/polycam_scans.webp"]
         },
         {
-          "text": "My next step was flatbed scanning the surfaces of the computer to capture high-resolution detail.",
-          "media": ["work_imgs/luvcomputer_imgs/blender_uvmapping.png"]
+          "text": [
+            "But how do we get those detailed surfaces? With a flatbed scanner, which you can find at public libraries or universities. Using a high DPI setting, I scanned the surfaces of the computer."
+          ],
+          "media": [
+            "work_imgs/luvcomputer_imgs/process_scan1.webp",
+            "work_imgs/luvcomputer_imgs/process_scan2.webp",
+            "work_imgs/luvcomputer_imgs/process_scan3.webp"
+          ]
         },
         {
-          "text": "Then I took my scans into Blender and applied the flatbed scan textures to the 3D mesh. This created a high-resolution render of a 3D model without expensive equipment.",
-          "media": ["work_imgs/luvcomputer_imgs/blender_uvmapping2.png"]
+          "text": [
+            "Now that I had the two key ingredients for a DIY high-res 3D model, how do you actually combine them and prepare them for the web?",
+            "First, I went into MeshLab to clean up and optimize the model. 3D scans often add extra, random vertices and faces that aren’t needed for the general shape of the computer. MeshLab is free for anyone to use."
+          ],
+          "media": ["work_imgs/luvcomputer_imgs/meshlab_optimize.webp"]
         },
         {
-          "text": "To further optimize the render on the webpage, I created a lower-resolution model that displays when the user first opens the page, which makes it load faster. Users can then choose to view the model in high resolution. Throughout my process, I wanted to keep as much detail in the 3D model as possible without sacrificing my users' experience on the webpage.",
-          "media": ["work_imgs/luvcomputer_imgs/basic_webpage.png"]
+          "text": [
+            "After cleaning up the models, I went into Blender (another free software) to combine my newly optimized 3D model with the high-fidelity surface scans. I selected surfaces of the 3D model and applied a new UV map using the scans. More detailed info on the Blender process is [here](https://github.com/yourmerlin/archiving_our_computers)."
+          ],
+          "media": [
+            "work_imgs/luvcomputer_imgs/blender_uvmapping.webp",
+            "work_imgs/luvcomputer_imgs/blender_uvmapping2.webp"
+          ]
+        },
+        {
+          "text": [
+            "Now that I had these models, I needed a quick yet optimal way to display them on the web, as a broke, busy college student.",
+            "I stored two versions of each model locally and linked them to a JSON file, so they were easy for my frontend to access. Since this would be a repetitive and (in the future) large system, I needed something quick to maintain.",
+            "Why two versions? When the webpage loads, the lower-resolution models display first, so users aren’t waiting a long time or stuck with a slow website. When users select a model, they have the option to see the high-resolution version, where you can see all the details.",
+            "At every step of this process, I wanted to consider the user: from being able to participate in the archive, to the design, to software optimization. This project is a labor of love that I hope to grow on a larger scale."
+          ]
         }
       ]
     },
     "reflection": {
       "reflection_text": [
-        "This project taught me a lot about optimizing 3D models and sparked my interest in computer graphics. People loved it, especially the community aspect. Although it started as a quick class project, I want to keep developing the website. I’ve made an open-source tutorial of my process so others can scan and submit their own computers, and I’m working to grow the archive. A good archive should be as full as possible, and I especially want to collect more weird, funky computers.",
+        "This project taught me a lot about optimizing 3D models and sparked my interest in computer graphics. People loved it, especially the community aspect. Although it started as a quick class project, I want to keep developing the website. I’ve made an open-source tutorial of my process so others can scan and submit their own computers, and I’m working to grow the archive. A good archive should be as full as possible, and I especially want to collect more weird, funky computers. My future plan is to get funding to pay for storage and create a better pipeline for individuals to submit models.",
         "That feels especially timely now that cyberdecks are back and computers are being hidden inside everyday products. I’m interested in how computing keeps changing in this new technological world, and in how a computer can be a far more personal, intimate object than the standard flat rectangle. This project was my attempt to bridge that gap by showing how people personalize their computers and the relationships they have with them."
       ],
-      "reflection_media": ["work_imgs/luvcomputer_imgs/computer_reflection.png"]
+      "reflection_media": [
+        "work_imgs/luvcomputer_imgs/computer_reflection.webp",
+        "work_imgs/luvcomputer_imgs/compu_tutorial.webp"
+      ]
     }
   },
   {
     "title": "then i <br/>",
-    "media": "work_imgs/then_i_break/reflection_imgs/thenibreak_live.gif",
+    "media": "work_imgs/then_i_break/reflection_imgs/thenibreak_live.webp",
     "models": {
       "label": "click to see 3D models!",
       "title": "3D models from the data visualization",
@@ -135,7 +196,7 @@
       ],
       "description_media": [
         "work_imgs/then_i_break/reflection_imgs/full_game.webp",
-        "work_imgs/then_i_break/game_2.png"
+        "work_imgs/then_i_break/game_2.webp"
       ]
     },
     "interactive": {
@@ -162,13 +223,13 @@
         "The biggest lesson was the cost of interpreted vs compiled languages. Interpreted languages are easier to read and write, but you give up control over memory. C++ is harder to reason about, but because it's compiled beforehand instead of translated while it runs, it's much faster."
       ],
       "process_media": [
-        "work_imgs/then_i_break/process_imgs/process1.gif",
-        "work_imgs/then_i_break/process_imgs/process2.gif",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261201_144853_447.jpg",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261201_174639_181.jpg",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261203_120742_394.jpg",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261203_123617_210.jpg",
-        "work_imgs/then_i_break/process_imgs/process3.gif"
+        "work_imgs/then_i_break/process_imgs/process1.webp",
+        "work_imgs/then_i_break/process_imgs/process2.webp",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261201_144853_447.webp",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261201_174639_181.webp",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261203_120742_394.webp",
+        "work_imgs/then_i_break/process_imgs/screenshot_20261203_123617_210.webp",
+        "work_imgs/then_i_break/process_imgs/process3.webp"
       ]
     },
     "reflection": {
@@ -176,18 +237,17 @@
         "Why the effort? I had a vision of what burnout actually feels like, and Processing couldn't get me there. Re-rendering the model took at least a minute. If the whole point is my live heartbeat controlling the body, even updating every 5 seconds didn't do the idea justice. You need to watch the breakdown happen in real time, and see that its effects are everlasting."
       ],
       "reflection_media": [
-        "work_imgs/then_i_break/reflection_imgs/thenibreak_live2.gif",
-        "work_imgs/then_i_break/reflection_imgs/live_screen3.jpg",
-        "work_imgs/then_i_break/reflection_imgs/live_screen2.png",
-        "work_imgs/then_i_break/data-visualization.png",
-        "work_imgs/then_i_break/data-visualization2.png"
+        "work_imgs/then_i_break/reflection_imgs/thenibreak_live2.webp",
+        "work_imgs/then_i_break/reflection_imgs/live_screen3.webp",
+        "work_imgs/then_i_break/reflection_imgs/live_screen2.webp",
+        "work_imgs/then_i_break/data-visualization.webp",
+        "work_imgs/then_i_break/data-visualization2.webp"
       ]
     }
   },
-
   {
     "title": "preserve.wardrobe",
-    "media": "work_imgs/preserve_wardrobe/node_connections.gif",
+    "media": "work_imgs/preserve_wardrobe/node_connections.webp",
     "links": "",
     "github": "",
     "timeline": "1.5 Months (Apr-May 2026)",
@@ -195,41 +255,40 @@
     "description": {
       "description_text": "A fashion search engine, digital closet, and community home all in one. Rooted in curation rather than overconsumption, it’s for those who love fashion beyond aesthetics. Inspired by 2000s outfit-generator games, Myspace, and early Pinterest, it brings the play of the old internet into a modern context, with node-based boards and an open sandbox for experimenting with your closet. ",
       "description_media": [
-        "work_imgs/preserve_wardrobe/node_connections.gif",
-        "work_imgs/preserve_wardrobe/node_hover.gif",
-        "work_imgs/preserve_wardrobe/node_collections.gif",
-        "work_imgs/preserve_wardrobe/profile_interact.gif"
+        "work_imgs/preserve_wardrobe/node_connections.webp",
+        "work_imgs/preserve_wardrobe/node_hover.webp",
+        "work_imgs/preserve_wardrobe/node_collections.webp",
+        "work_imgs/preserve_wardrobe/profile_interact.webp"
       ]
     },
-
     "process": {
       "process_steps": [
         {
           "text": "Research: I begin by researching old website design and 2000s outfit-generator games to find which UI/UX elements made the web feel playful.",
           "media": [
-            "work_imgs/preserve_wardrobe/2000sOutfit.jpg",
-            "work_imgs/preserve_wardrobe/myspaceinspo.jpg"
+            "work_imgs/preserve_wardrobe/2000sOutfit.webp",
+            "work_imgs/preserve_wardrobe/myspaceinspo.webp"
           ]
         },
         {
           "text": "Sketch: I work quickly by sketching wireframes, focusing on how the system will look and how its parts will interact.",
           "media": [
-            "work_imgs/preserve_wardrobe/Wireframes1.png",
-            "work_imgs/preserve_wardrobe/Wireframes2.png",
-            "work_imgs/preserve_wardrobe/Wireframes3.png"
+            "work_imgs/preserve_wardrobe/Wireframes1.webp",
+            "work_imgs/preserve_wardrobe/Wireframes2.webp",
+            "work_imgs/preserve_wardrobe/Wireframes3.webp"
           ]
         },
         {
           "text": "Iterate: I keep refining these sketches, testing ideas, cutting what doesn’t work, and redrawing until the interactions feel right. Because the sketches are quick, I can go through many versions without getting attached to any one.",
           "media": [
-            "work_imgs/preserve_wardrobe/Wireframes4.png",
-            "work_imgs/preserve_wardrobe/Wireframes5.jpg",
-            "work_imgs/preserve_wardrobe/Wireframes6.jpg"
+            "work_imgs/preserve_wardrobe/Wireframes4.webp",
+            "work_imgs/preserve_wardrobe/Wireframes5.webp",
+            "work_imgs/preserve_wardrobe/Wireframes6.webp"
           ]
         },
         {
           "text": "Build: With my technical background, I can turn these sketches into working designs with ease. Building often shows new ideas, so I loop back to sketching as needed.",
-          "media": ["work_imgs/preserve_wardrobe/Wireframes7.jpg"]
+          "media": ["work_imgs/preserve_wardrobe/Wireframes7.webp"]
         }
       ]
     },
@@ -239,17 +298,16 @@
         "Still, the core concepts came across to my audience. People enjoyed how experimental the interface was and felt it clearly communicated the app’s message. Overall, I want to keep iterating on this project and hopefully scale it to a larger context."
       ],
       "reflection_media": [
-        "work_imgs/preserve_wardrobe/node_connections.gif",
-        "work_imgs/preserve_wardrobe/node_hover.gif",
-        "work_imgs/preserve_wardrobe/node_collections.gif",
-        "work_imgs/preserve_wardrobe/profile_interact.gif"
+        "work_imgs/preserve_wardrobe/node_connections.webp",
+        "work_imgs/preserve_wardrobe/node_hover.webp",
+        "work_imgs/preserve_wardrobe/node_collections.webp",
+        "work_imgs/preserve_wardrobe/profile_interact.webp"
       ]
     }
   },
-
   {
     "title": "please, verify your identity",
-    "media": "work_imgs/please_verify.gif",
+    "media": "work_imgs/please_verify.webp",
     "links": "",
     "github": "",
     "timeline": "2 Weeks (July 2026)",
@@ -269,8 +327,8 @@
     "process": {
       "process_text": "Facial recognition systems focus on three main components on your face to determine whether the face can or can not be captured. Using the same computer vision systems, I used it to direct where the glitch-bending distortion will happen on the image. I was able to create a portrait without revealing those three key components that are used to detect a face. Making it readable to a human eye that the portrait is from a real human face but not to an algorithm.",
       "process_media": [
-        "work_imgs/please_verify/figma_moodboard.png",
-        "work_imgs/please_verify/figma_interfaces.png"
+        "work_imgs/please_verify/figma_moodboard.webp",
+        "work_imgs/please_verify/figma_interfaces.webp"
       ]
     },
     "reflection": {
@@ -279,9 +337,9 @@
         "Writing the Python glitch-bending pipeline gave me a glimpse into computer graphics: how colors and pixels are stored and rendered on the screen. It has also made me curious about less common file formats, like OBJ files, as tools to glitch-bend next."
       ],
       "reflection_media": [
-        "work_imgs/please_verify/facescan_pleaseverify.gif",
-        "work_imgs/please_verify/gallerypan_pleaseverify.gif",
-        "work_imgs/please_verify/galleryClicked_pleaseverify.gif",
+        "work_imgs/please_verify/facescan_pleaseverify.webp",
+        "work_imgs/please_verify/gallerypan_pleaseverify.webp",
+        "work_imgs/please_verify/galleryClicked_pleaseverify.webp",
         "work_imgs/please_verify/pleaseverifyuridentity.webm"
       ]
     }

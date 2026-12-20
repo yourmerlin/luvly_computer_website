@@ -1,8 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import asset from "../asset.js";
 import ModelViewer, { isModel } from "./ModelViewer.jsx";
-import { openFrom } from "../windowOpen.js";
 
 import altText from "../data/alt.json";
 
@@ -66,19 +65,13 @@ export function Media({ path, zoomed = false }) {
 export function useZoom(items = [], { page = false, blur = false } = {}) {
   const [zoomed, setZoomed] = useState(null); // index into group, or null
   const [group, setGroup] = useState(items); // the pieces the arrows flip through
-  const source = useRef(null); // what was clicked to open it
-  const layerRef = useRef(null);
-  const zoom = (path, from = items, el = null) => {
+  // (a third argument, the clicked element, is still accepted but unused:
+  // images just pop in, with no "window opening" trail)
+  const zoom = (path, from = items) => {
     const list = from.includes(path) ? from : [path];
-    source.current = el;
     setGroup(list);
     setZoomed(list.indexOf(path));
   };
-  const isOpen = zoomed !== null;
-  // grows out of the clicked piece when it opens (not when flipping)
-  useLayoutEffect(() => {
-    if (isOpen) openFrom(source.current, layerRef.current);
-  }, [isOpen]);
   // wraps around: back from the first goes to the last
   const step = (by) => setZoomed((i) => (i + by + group.length) % group.length);
   const hasArrows = group.length > 1;
@@ -99,7 +92,6 @@ export function useZoom(items = [], { page = false, blur = false } = {}) {
   const layer =
     zoomed === null ? null : (
       <div
-        ref={layerRef}
         className={[
           "play-zoom",
           page && "play-zoom-page",

@@ -9,11 +9,31 @@ const asList = (value) => [].concat(value || []).filter(Boolean);
 
 // a section is { <name>_text, <name>_media } (plain text also works),
 // or { <name>_steps: [{ text, media }] } where each paragraph goes with
-// its own pieces. stepOf[i] says which step media piece i belongs to.
+// its own pieces (one carousel, the text swaps as you scroll it). stepOf[i]
+// says which step media piece i belongs to.
+// or { <name>_sections: [{ text, media }] }: the section is broken into
+// parts, each part's writing with its own pieces right under it.
+// <name>_title (optional) replaces the heading, e.g. "inspiration + context"
 export function readSection(value, name) {
   if (!value) return { text: [], media: [], stepOf: null };
   if (typeof value === "string" || Array.isArray(value)) {
     return { text: asList(value), media: [], stepOf: null };
+  }
+  const title = value[`${name}_title`];
+  const parts = value[`${name}_sections`];
+  if (Array.isArray(parts)) {
+    const list = parts.map((part) => ({
+      text: asList(part.text),
+      media: asList(part.media),
+      carousel: Boolean(part.carousel), // its pieces in a carousel instead
+    }));
+    return {
+      title,
+      parts: list,
+      text: list.flatMap((part) => part.text),
+      media: list.flatMap((part) => part.media),
+      stepOf: null,
+    };
   }
   const steps = value[`${name}_steps`];
   if (Array.isArray(steps)) {
@@ -27,13 +47,38 @@ export function readSection(value, name) {
         stepOf.push(s);
       });
     });
-    return { text, media, stepOf };
+    return { title, text, media, stepOf };
   }
   return {
+    title,
     text: asList(value[`${name}_text`]),
     media: asList(value[`${name}_media`]),
     stepOf: null,
   };
+}
+
+// writing can hold links written like [the text](https://...)
+function withLinks(text) {
+  const out = [];
+  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let match;
+  while ((match = pattern.exec(text))) {
+    out.push(text.slice(last, match.index));
+    out.push(
+      <a
+        key={match.index}
+        href={match[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {match[1]}↗
+      </a>,
+    );
+    last = pattern.lastIndex;
+  }
+  out.push(text.slice(last));
+  return out;
 }
 
 function fullUrl(url) {
@@ -310,6 +355,50 @@ function Section({ heading, children, media }) {
   );
 }
 
+// a section broken into parts: each part's writing (on the right, like
+// any section), then its own pieces full width under it (two or more sit
+// side by side, or in a carousel if the part has
+// "carousel": true), then the next part. the heading only shows once, at top
+function PartsSection({ name, heading, parts, zoom }) {
+  return (
+    <section
+      className={`project-detail-section project-detail-parts project-detail-${name}`}
+    >
+      {parts.map((part, k) => (
+        <div className="project-detail-part" key={k}>
+          {part.text.length > 0 && (
+            <div className="project-detail-split">
+              {k === 0 ? heading : <span aria-hidden="true" />}
+              <div className="project-detail-text">
+                {part.text.map((text) => (
+                  <p key={text}>{withLinks(text)}</p>
+                ))}
+              </div>
+            </div>
+          )}
+          {part.carousel && part.media.length > 0 && (
+            <div className="project-detail-part-carousel">
+              {/* the one in the middle is sharp, the ones on either
+                  side sink back blurred (like the process carousels) */}
+              <Carousel items={part.media} zoom={zoom} />
+            </div>
+          )}
+          {!part.carousel && part.media.length > 0 && (
+            <div
+              className="project-detail-part-media"
+              style={{ "--count": Math.min(part.media.length, 3) }}
+            >
+              {part.media.map((path) => (
+                <Piece key={path} path={path} zoom={zoom} group={part.media} />
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 // a section made of steps: only the text for the piece in the middle of the
 // carousel shows, and it swaps as you scroll through the pieces
 function StepSection({ heading, section, zoom }) {
@@ -376,7 +465,8 @@ export default function ProjectDetail({ project }) {
   ]);
   const has = (s) => s.text.length > 0 || s.media.length > 0;
 
-  const paragraphs = (list) => list.map((text) => <p key={text}>{text}</p>);
+  const paragraphs = (list) =>
+    list.map((text) => <p key={text}>{withLinks(text)}</p>);
 
   return (
     <>
@@ -477,6 +567,7 @@ export default function ProjectDetail({ project }) {
               );
             }
             if (!has(s)) return null;
+            const label = s.title || name;
             const heading = href ? (
               <h3>
                 <a
@@ -485,12 +576,23 @@ export default function ProjectDetail({ project }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {name} ↗
+                  {label} ↗
                 </a>
               </h3>
             ) : (
-              <h3>{name}</h3>
+              <h3>{label}</h3>
             );
+            if (s.parts) {
+              return (
+                <PartsSection
+                  key={name}
+                  name={name}
+                  heading={heading}
+                  parts={s.parts}
+                  zoom={zoom}
+                />
+              );
+            }
             if (s.stepOf && s.media.length > 0) {
               return (
                 <StepSection

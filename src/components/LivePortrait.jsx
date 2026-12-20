@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import AsciiProfile from "./AsciiProfile.jsx";
 import asset from "../asset.js";
 
-const PHOTO = "main_imgs/me_wizard_profile.jpg";
+const PHOTO = "main_imgs/me_wizard_profile.webp";
 const SIZE = 800; // the photo is 800 x 800
 // the stages it moves through, there and back again. px = how big each
 // pixel is (1 = the plain photo); the last stage is the 0s-and-1s version
