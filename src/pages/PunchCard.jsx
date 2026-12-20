@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Page from "../components/Page.jsx";
 import { useTheme } from "../theme.jsx";
-import { cardSvg, drawCard, punch, sample } from "../punchcard.js";
+import { COLS, ROWS, cardSvg, drawCard, punch, sample } from "../punchcard.js";
 
 const FRAME_MS = 80; // how often the live card redraws (~12 times a second)
 const DITHERS = [0, 8, 16, 32, 64]; // bayer sizes (0 = no dither)
+const TEXTURE_CHOICES = [
+  ["none", "none"],
+  ["subtle", "subtle"],
+  ["heavy", "heavy"],
+];
 const HOLES = [
   ["clear", "see-through"],
   ["color", "color"],
@@ -40,6 +45,21 @@ const COLORS = {
   light: { paper: "#0005d0", ink: "#ffffff" },
 };
 
+// every setting's starting value (what "reset settings" goes back to)
+const DEFAULTS = {
+  threshold: 0.5,
+  dither: 32,
+  invert: false,
+  zoom: 1.4,
+  hole: "clear",
+  holeColor: "#0005d0",
+  paper: null, // null = the theme's colors
+  ink: null,
+  texture: "none",
+  cols: COLS,
+  rows: ROWS,
+};
+
 const today = () =>
   new Date().toLocaleDateString("en-US", {
     year: "numeric",
@@ -56,19 +76,62 @@ export default function PunchCard() {
   // the frozen picture itself (a photo, or a copy of the last camera
   // frame), kept so zoom can re-crop it after punching
   const stillRef = useRef(null);
-  const zoomRef = useRef(1.4);
+  const zoomRef = useRef(DEFAULTS.zoom);
   const [status, setStatus] = useState("idle"); // idle, starting, live, frozen, error
   const [error, setError] = useState("");
-  const [threshold, setThreshold] = useState(0.5);
-  const [dither, setDither] = useState(32); // bayer size, 0 = none
-  const [invert, setInvert] = useState(false);
-  const [zoom, setZoom] = useState(1.4); // crops in, so a face fills more holes
+  const [threshold, setThreshold] = useState(DEFAULTS.threshold);
+  const [dither, setDither] = useState(DEFAULTS.dither); // bayer size, 0 = none
+  const [invert, setInvert] = useState(DEFAULTS.invert);
+  const [zoom, setZoom] = useState(DEFAULTS.zoom); // crops in, so a face fills more holes
   useEffect(() => {
     zoomRef.current = zoom;
   }, [zoom]);
-  const [hole, setHole] = useState("clear"); // what fills the holes
-  const [holeColor, setHoleColor] = useState("#0005d0");
+  const [hole, setHole] = useState(DEFAULTS.hole); // what fills the holes
+  const [holeColor, setHoleColor] = useState(DEFAULTS.holeColor);
+  // the card (paper) + its printing (ink): null = follow the light / dark
+  // theme, a color once someone picks one
+  const [paper, setPaper] = useState(DEFAULTS.paper);
+  const [ink, setInk] = useState(DEFAULTS.ink);
+  const [texture, setTexture] = useState(DEFAULTS.texture); // paper grain
+  // how many holes across + down. kept in a ref too, for the camera loop
+  const [cols, setCols] = useState(DEFAULTS.cols);
+  const [rows, setRows] = useState(DEFAULTS.rows);
+  const gridRef = useRef({ cols: COLS, rows: ROWS });
+  useEffect(() => {
+    gridRef.current = { cols, rows };
+  }, [cols, rows]);
   const [name, setName] = useState("");
+
+  // "reset settings": every control back to its default (the picture and
+  // the name stay). off while nothing has been changed
+  const current = {
+    threshold,
+    dither,
+    invert,
+    zoom,
+    hole,
+    holeColor,
+    paper,
+    ink,
+    texture,
+    cols,
+    rows,
+  };
+  const changed = Object.keys(DEFAULTS).some((k) => current[k] !== DEFAULTS[k]);
+  const resetSettings = () => {
+    setThreshold(DEFAULTS.threshold);
+    setDither(DEFAULTS.dither);
+    setInvert(DEFAULTS.invert);
+    setZoom(DEFAULTS.zoom);
+    setHole(DEFAULTS.hole);
+    setHoleColor(DEFAULTS.holeColor);
+    setPaper(DEFAULTS.paper);
+    setInk(DEFAULTS.ink);
+    setTexture(DEFAULTS.texture);
+    setCols(DEFAULTS.cols);
+    setRows(DEFAULTS.rows);
+  };
+  const themeColors = COLORS[theme] || COLORS.dark;
   const [date, setDate] = useState(today);
 
   // the settings + colors in one place, read by the drawing loop
@@ -80,21 +143,45 @@ export default function PunchCard() {
       invert,
       hole,
       holeColor,
+      paper,
+      ink,
+      texture,
+      cols,
+      rows,
       theme,
       date,
       name,
     };
-  }, [threshold, dither, invert, hole, holeColor, theme, date, name]);
+  }, [
+    threshold,
+    dither,
+    invert,
+    hole,
+    holeColor,
+    paper,
+    ink,
+    texture,
+    cols,
+    rows,
+    theme,
+    date,
+    name,
+  ]);
 
   // everything drawCard / cardSvg need, from the current settings
   const cardOptions = () => {
     const s = settings.current;
+    const themed = COLORS[s.theme] || COLORS.dark;
     return {
-      ...(COLORS[s.theme] || COLORS.dark),
+      paper: s.paper || themed.paper,
+      ink: s.ink || themed.ink,
       label: labelFor(s.name),
       date: s.date,
       hole: s.hole,
       holeColor: s.holeColor,
+      texture: s.texture,
+      cols: s.cols,
+      rows: s.rows,
       rgb: lumRef.current?.rgb,
     };
   };
@@ -157,6 +244,7 @@ export default function PunchCard() {
         video.videoHeight,
         true,
         zoomRef.current,
+        gridRef.current,
       );
       draw();
     };
@@ -174,22 +262,27 @@ export default function PunchCard() {
     invert,
     hole,
     holeColor,
+    paper,
+    ink,
+    texture,
+    cols,
+    rows,
     theme,
     date,
     name,
     draw,
   ]);
 
-  // zooming a frozen card: re-crop the kept picture
+  // zooming a frozen card, or changing its grid: re-crop the kept picture
   useEffect(() => {
     const still = stillRef.current;
     if (status !== "frozen" || !still) return;
     const { source, mirror } = still;
     const w = source.naturalWidth || source.width;
     const h = source.naturalHeight || source.height;
-    lumRef.current = sample(source, w, h, mirror, zoom);
+    lumRef.current = sample(source, w, h, mirror, zoom, { cols, rows });
     draw();
-  }, [zoom, status, draw]);
+  }, [zoom, cols, rows, status, draw]);
 
   // leaving the page turns the camera off
   useEffect(() => stopCamera, []);
@@ -221,6 +314,7 @@ export default function PunchCard() {
         img.naturalHeight,
         false,
         zoomRef.current,
+        gridRef.current,
       );
       setError("");
       setDate(today());
@@ -350,6 +444,36 @@ export default function PunchCard() {
               onChange={(e) => setZoom(Number(e.target.value))}
             />
           </label>
+          <label className="punch-setting">
+            <span>
+              columns · <span className="punch-value">{cols}</span>
+            </span>
+            <input
+              type="range"
+              className="punch-slider"
+              min="20"
+              max="240"
+              step="4"
+              value={cols}
+              style={fill(cols, 20, 240)}
+              onChange={(e) => setCols(Number(e.target.value))}
+            />
+          </label>
+          <label className="punch-setting">
+            <span>
+              rows · <span className="punch-value">{rows}</span>
+            </span>
+            <input
+              type="range"
+              className="punch-slider"
+              min="12"
+              max="120"
+              step="2"
+              value={rows}
+              style={fill(rows, 12, 120)}
+              onChange={(e) => setRows(Number(e.target.value))}
+            />
+          </label>
           <div className="punch-setting">
             <span>bayer dither</span>
             <Choice
@@ -377,6 +501,49 @@ export default function PunchCard() {
               />
             )}
           </div>
+          <div className="punch-setting">
+            <span>card colors</span>
+            <div className="punch-colors">
+              <label className="punch-color-pick">
+                <input
+                  type="color"
+                  className="punch-color"
+                  value={paper || themeColors.paper}
+                  onChange={(e) => setPaper(e.target.value)}
+                />
+                card
+              </label>
+              <label className="punch-color-pick">
+                <input
+                  type="color"
+                  className="punch-color"
+                  value={ink || themeColors.ink}
+                  onChange={(e) => setInk(e.target.value)}
+                />
+                text
+              </label>
+              {(paper || ink) && (
+                <button
+                  className="punch-reset"
+                  onClick={() => {
+                    setPaper(null);
+                    setInk(null);
+                  }}
+                >
+                  reset
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="punch-setting">
+            <span>paper grain</span>
+            <Choice
+              label="paper grain"
+              options={TEXTURE_CHOICES}
+              value={texture}
+              onChange={setTexture}
+            />
+          </div>
           <label className="punch-setting punch-check">
             <input
               type="checkbox"
@@ -385,6 +552,16 @@ export default function PunchCard() {
             />
             <span>invert (punch the light spots)</span>
           </label>
+          <div className="punch-setting">
+            <span />
+            <button
+              className="punch-reset punch-reset-all"
+              onClick={resetSettings}
+              disabled={!changed}
+            >
+              ↺ reset settings
+            </button>
+          </div>
         </div>
 
         <p className="punch-status" role="status">

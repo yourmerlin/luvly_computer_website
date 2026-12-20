@@ -90,7 +90,7 @@
         },
         {
           "text": [
-            "Now that I had these models, I needed a quick yet optimal way to display them on the web, as a broke, busy college student.",
+            "Now that I had these models, I needed a quick yet optimal way to display them on the web, on a student’s budget and schedule.",
             "I stored two versions of each model locally and linked them to a JSON file, so they were easy for my frontend to access. Since this would be a repetitive and (in the future) large system, I needed something quick to maintain.",
             "Why two versions? When the webpage loads, the lower-resolution models display first, so users aren’t waiting a long time or stuck with a slow website. When users select a model, they have the option to see the high-resolution version, where you can see all the details.",
             "At every step of this process, I wanted to consider the user: from being able to participate in the archive, to the design, to software optimization. This project is a labor of love that I hope to grow on a larger scale."
@@ -210,31 +210,54 @@
       "label": "click to view + interact"
     },
     "context": {
-      "context_text": [
-        "How it works: I wear an Apple Watch that sends my heart rate to Pulsoid, which streams my BPM live and keeps a history I can export as a .csv. So the piece can react to me in the moment and also look back over a longer stretch of time.",
-        "Live: you pick a character (a 3D scan of my body) and it reads my heart rate as it happens. While my BPM is above 90, the body keeps glitching, going from clean to fully broken in about 4 minutes. When my heart rate drops back to 90 or below, the glitching stops but doesn't undo itself. The damage stays until it's reset."
-      ],
-      "context_media": []
+      "context_title": "inspiration + context",
+      "context_sections": [
+        {
+          "text": [
+            "This piece grew out of two earlier projects. In the first, please, verify your identity, I used computer vision to direct where a custom glitch-bending pipeline distorted JPEG images. In the second, overconsumed, I connected real-life sensor input to the web through a heart rate sensor wired to an Arduino. I love bridging real-world sensors with software and the web, and this project brings both ideas together."
+          ],
+          "media": [
+            "work_imgs/please_verify/pleaseverifyuridentity.webm",
+            "play_imgs/creative_tech/overconsuming.webm"
+          ]
+        }
+      ]
     },
     "process": {
-      "process_text": [
-        "I started by researching OBJ files, one of the most readable 3D formats: each row is just a point in space. My first attempt was in Processing (Java) for its 3D libraries, but I was only rewriting strings in a text file, not really controlling the vertices and faces, and I couldn't re-render fast enough to keep up in real time.",
-        "So I taught myself C++ and dove into computer graphics and memory management. Compiling ahead of time made re-rendering these large models fast, and gave me full control over how the vertices and faces distort. Geometry and fragment shaders split the work into layers, which meant learning a lot of matrices, linear algebra and geometry. These models are really just a lot of math the computer interprets.",
-        "The biggest lesson was the cost of interpreted vs compiled languages. Interpreted languages are easier to read and write, but you give up control over memory. C++ is harder to reason about, but because it's compiled beforehand instead of translated while it runs, it's much faster."
-      ],
-      "process_media": [
-        "work_imgs/then_i_break/process_imgs/process1.webp",
-        "work_imgs/then_i_break/process_imgs/process2.webp",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261201_144853_447.webp",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261201_174639_181.webp",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261203_120742_394.webp",
-        "work_imgs/then_i_break/process_imgs/screenshot_20261203_123617_210.webp",
-        "work_imgs/then_i_break/process_imgs/process3.webp"
+      "process_sections": [
+        {
+          "text": [
+            "I originally planned to work in three.js, since JavaScript is the language I know best and there's a lot of documentation and research on working in 3D. While researching OBJ files, I found them much more readable than other 3D file formats, which can involve more matrices.",
+            "My first attempt in JavaScript took a very long time to render, because it had to re-render the whole mesh every time it went through a “pass”: rewriting and rearranging the lines of the file based on their vertices, vertex normals, vertex textures and faces. With so much detail in the mesh, it wasn't fast enough to render in real time, and I wasn't satisfied with how little control I had over the mesh itself."
+          ],
+          "media": ["work_imgs/then_i_break/process_imgs/process1.webp"]
+        },
+        {
+          "text": [
+            "After more research and advice from my peers, I decided to learn C++ and OpenGL (a graphics library) for their speed, direct memory management, and finer control over the actual vertices and faces of the mesh. I spent the next 2 weeks learning C++ and refreshing my linear algebra and geometry, with help from LearnOpenGL, learncpp, and lots of YouTube videos explaining the concepts.",
+            "Why learn the fundamentals when you could have AI do it for you? I'm a very curious person who loves to challenge myself, and learning a new, difficult skill felt fun. My previous experience is in frontend development, which mostly uses interpreted languages. Compiled languages are much more abstract: you need a basic understanding of memory management and how the computer actually works.",
+            "My first attempt at controlling the 3D model was writing geometry and fragment shaders. Typical glitch-bending rearranges the pixels in an image and shifts its colors, and the same process applies to 3D files. Although I was working with OBJs, I loaded them through the Assimp library, which converts any 3D file format into one general structure."
+          ],
+          "media": [
+            "work_imgs/then_i_break/process_imgs/process2.webp",
+            "work_imgs/then_i_break/process_imgs/screenshot_20261201_144853_447.webp",
+            "work_imgs/then_i_break/process_imgs/screenshot_20261201_174639_181.webp",
+            "work_imgs/then_i_break/process_imgs/screenshot_20261203_120742_394.webp",
+            "work_imgs/then_i_break/process_imgs/screenshot_20261203_123617_210.webp",
+            "work_imgs/then_i_break/process_imgs/process3.webp"
+          ]
+        },
+        {
+          "text": [
+            "How it works: I wear an Apple Watch that sends my heart rate to Pulsoid, which streams my BPM live and keeps a history I can export as a .csv. So the piece can react to me in the moment and also look back over a longer stretch of time.",
+            "Live: you pick a character (a 3D scan of my body) and it reads my heart rate as it happens. While my BPM is above 90, the body keeps glitching, going from clean to fully broken in about 4 minutes. When my heart rate drops back to 90 or below, the glitching stops but doesn't undo itself. The damage stays until it's reset."
+          ]
+        }
       ]
     },
     "reflection": {
       "reflection_text": [
-        "Why the effort? I had a vision of what burnout actually feels like, and Processing couldn't get me there. Re-rendering the model took at least a minute. If the whole point is my live heartbeat controlling the body, even updating every 5 seconds didn't do the idea justice. You need to watch the breakdown happen in real time, and see that its effects are everlasting."
+        "Why the effort? I had a vision of what burnout actually feels like, and JavaScript couldn't get me there. Re-rendering the model took at least a minute. If the whole point is my live heartbeat controlling the body, even updating every 5 seconds didn't do the idea justice. You need to watch the breakdown happen in real time, and see that its effects are everlasting."
       ],
       "reflection_media": [
         "work_imgs/then_i_break/reflection_imgs/thenibreak_live2.webp",

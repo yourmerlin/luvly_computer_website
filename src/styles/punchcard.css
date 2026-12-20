@@ -92,6 +92,13 @@
 .punch-setting {
   display: contents; /* its two parts sit in the grid's two columns */
 }
+/* a slider's number in its label (columns · 160): always 3 digits wide,
+   so the label (and the whole grid column) doesn't change width while
+   dragging, which would shift every control sideways */
+.punch-value {
+  display: inline-block;
+  min-width: 3ch;
+}
 .punch-setting > div,
 .punch-setting > input {
   justify-self: start;
@@ -212,6 +219,43 @@
   padding: 0;
   border: 2px solid var(--text-color);
   background: transparent;
+}
+/* card colors: two labeled pickers (card, text) and a reset back to the
+   theme's colors */
+.punch-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.punch-color-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.punch-reset {
+  padding: 0.25rem 0.6rem;
+  border: 2px solid var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+.punch-reset:not(:disabled):hover,
+.punch-reset:not(:disabled):focus-visible {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+/* "reset settings", under all the controls. faded while nothing's changed */
+.punch-reset-all {
+  justify-self: start;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.9rem;
+}
+.punch-reset:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .punch-learn {
   margin-top: 0.5rem;

@@ -550,14 +550,14 @@ export default function ProjectDetail({ project }) {
           {[
             ["description", description, null, true],
             ["context", context, null, true],
-            ["interactive"],
             ["process", process],
+            ["interactive"],
             ["reflection", reflection],
             ["gallery", gallery],
             ...galleries,
           ].map(([name, s, href, single]) => {
             // an interactive piece (its own little site) people can open
-            // and play with: after the context, so the page explains how
+            // and play with: after the process, so the page explains how
             // it works before you try it
             if (name === "interactive") {
               return (
